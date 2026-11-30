@@ -213,6 +213,7 @@ for (const d of CAT_DIRS) {
     const id = f.replace(".html", "");
     const html = readFileSync(join(dir, f), "utf8");
     if (!entries.find(e => e.id === id)) problems.push(`${d}/${f}: STALE page, no catalog entry`);
+    if (entries.find(e => e.id === id)?.redirect) continue; // an archived move merged into another keeps only a redirect page (s03 -> s08)
     if (!html.includes('dir="rtl"')) problems.push(`${id}: page not RTL`);
     if (!html.includes("assets/status.js")) problems.push(`${id}: approval layer missing`);
     if (!html.includes("assets/vault.css")) problems.push(`${id}: stylesheet missing`);
