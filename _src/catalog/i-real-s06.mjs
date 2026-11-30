@@ -72,7 +72,7 @@ const tierHtml = (t, i) => `<li class="tk card ${t.cls}${t.feat ? " feat" : ""} 
 // ───────── CSS ─────────
 const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/google-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
 .cwrap{container-type:inline-size}
-.q{--paper:#F5EBDC;--paper-2:#EADCC4;--paper-3:#DDCBAA;--ink:#16120F;--ink-2:#2A241F;--ink-3:#0B0907;
+.q{--paper:#FFFFFF;--paper-2:#EADCC4;--paper-3:#DDCBAA;--ink:#16120F;--ink-2:#2A241F;--ink-3:#0B0907;
  --cobalt:#2B3FD6;--cobalt-d:#2233B8;--cobalt-w:#2536BC;--tomato:#EE4B2B;--tomato-d:#D93F20;--yellow:#FFD60A;--yellow-d:#EDC400;
  --muted:#554A40;--mutedd:#D8CFC2;--field:#9A8F83;--err:#FF9B85;--ring:#2B3FD6;
  --hh:72px;--th:56px;--sec:112px;--gut:clamp(20px,5cqi,72px);--ease:${EASE};
@@ -201,7 +201,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .qt figcaption b{font-size:15px;font-weight:600;line-height:1.3}
 .q .qt figcaption span{font-size:13px;line-height:1.3;color:var(--muted)}
 /* רגע החתימה: קיר הפוסטרים */
-.q .wall{padding-block:var(--sec);background:var(--paper-2)}
+.q .wall{padding-block:var(--sec);background:#F2F2F1}
 .q .wall .head,.q .wall .wall-foot{padding-inline:var(--gut);margin-inline:auto;max-width:1320px}
 .q .wall .head{margin-bottom:40px}
 .q .wall .head>div{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:680px}
@@ -264,7 +264,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .gl h3{font-size:20px}
 .q .gl p{font-size:16px;line-height:1.55;color:var(--muted)}
 /* כרטיסים: צילום שחוצה את הגבול ולוחות כרטיס עם ניקוב */
-.q .tix{background:var(--paper-2);padding-bottom:var(--sec)}
+.q .tix{background:#F2F2F1;padding-bottom:var(--sec)}
 .q .tix-band{position:relative;height:clamp(360px,54svh,560px);background:var(--ink);overflow:hidden}
 .q .tix-band img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .q .tix-head{position:absolute;inset-inline:var(--gut);bottom:176px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
@@ -285,7 +285,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .tk-list .ico{translate:0 2px}
 .q .tk-stub{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 32px;margin-top:auto;background:var(--cobalt-d);transition:background .3s var(--ease)}
 .q .tk.feat .tk-stub{background:var(--ink-3)}
-.q .tk-stub::before,.q .tk-stub::after{content:"";position:absolute;top:-16px;width:32px;height:32px;border-radius:50%;background:var(--paper-2)}
+.q .tk-stub::before,.q .tk-stub::after{content:"";position:absolute;top:-16px;width:32px;height:32px;border-radius:50%;background:#F2F2F1}
 .q .tk-stub::before{inset-inline-start:-16px}.q .tk-stub::after{inset-inline-end:-16px}
 .q .tk-price{display:flex;align-items:baseline;gap:6px;line-height:1}
 .q .tk-price .amt{font-size:56px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -558,7 +558,7 @@ const base = {
   en: "Maximalism", group: "אמירה וקיצון",
   when: "מוזיקה, פסטיבלים ואירועים, אופנה ווינטג', קונספט סטורים, ברים ושווקי אוכל, קמפיינים שחיים על אנרגיה ועל תרבות. עסק שמוכר חוויה ושמותר לו להיות רועש, כשיש לו צילום אמיתי של אנשים וצבע.",
   no: "פיננסים, משפט, בריאות, ייעוץ ומערכות שבהן העומס נקרא כחוסר רצינות. לא לכלי עבודה יומיומיים, לא לאתר שמבקש מהגולש לקרוא הרבה, ולא כשאין צילום חזק: בלי תמונות טובות זה רק רעש צבעוני.",
-  recipe: `פלטה: נייר #F5EBDC (הרקע, אף פעם לא לבן) · נייר-2 #EADCC4 ובהובר נייר-3 #DDCBAA · דיו #16120F (שחור חם) · דיו-2 #2A241F לשדות
+  recipe: `פלטה: נייר לבן #FFFFFF (הרקע; בז' רק בקופסאות) · נייר-2 #EADCC4 ובהובר נייר-3 #DDCBAA · דיו #16120F (שחור חם) · דיו-2 #2A241F לשדות
 שלושה צבעים חזקים, לכל אחד תפקיד: קובלט #2B3FD6 (מבנה: הירו, פוטר, כרטיסי יום ראשון) · עגבנייה #EE4B2B (חום ואנשים: רצועות, פסי סימון, יום שישי) · צהוב #FFD60A = CTA בלבד, ורק על משטח כהה
 טקסט: דיו על נייר 15.8 · muted #554A40 על נייר 7.3 · לבן על קובלט 7.5 · צהוב על קובלט 5.3 · דיו על עגבנייה 5.0 (לבן על עגבנייה 3.7, לכן עגבנייה לא נושאת טקסט לבן ולא נושאת כפתור צהוב)
 צורה: אפס רדיוס. ריבוע, פס ורצועה הם החומר; העיגול היחיד הוא המדבקה והניקוב בכרטיס. קצה עבה מותר רק כפס של 8px בצבע תפקיד (חלק מהחומר), ולא כמסגרת
@@ -569,8 +569,8 @@ const base = {
   sig: "קולאז' הירו בפראלקס: שכבות שנעות במהירויות שונות בגלילה, כשכותרת הרצועות חוצה את הצילום · קיר הפוסטרים: שלוש שורות נעות בכיוונים מנוגדים, כל לילה בצבע משלו, עם עצירה ויישור ב-hover · מילת המותג כצל טון על טון בהירו ובפוטר · כרטיסים עם ניקוב שעולים על צילום ברוחב מלא · צבע אחד לכל תפקיד: הצהוב רק ב-CTA.",
   avoid: "הכל צועק, ואז כלום לא נשמע: אחרי כל שיא בא סקשן נייר · מדבקות קליפ-ארט אקראיות ופיצוצים · גרדיאנט קשת · טקסט ישירות על צילום עמוס (כאן: רצועה אטומה או כרטיס) · צהוב כרקע או על נייר (ניגודיות 1.2) · עגבנייה עם טקסט לבן · בלובים · פונט תצוגה צעקני שמחליף את הקומפוזיציה · פוסטרים שאי אפשר לקרוא מרוב תנועה, ולכן קיר שעוצר, מושהה ונגלל במגע.",
   qa: ["הצהוב מופיע רק על כפתור CTA ורק על משטח כהה", "אחרי כל סקשן עוצמה בא סקשן הפוגה על נייר", "כל טקסט על צילום יושב על רצועה או כרטיס אטומים", "פראלקס רק על transform, כתיבה ל-DOM רק כשהערך המעוגל משתנה", "סרט ושורות הפוסטרים עוצרים בכפתור, ב-hover, מחוץ למסך וב-reduced-motion", "ההירו נכנס כולו במסך בדסקטופ ובטלפון", "שלושה משקלים בלבד, בלי ריווח חיובי בעברית"],
-  engine: "ניגודיות (נמדד 15.10.2026): דיו על נייר 15.8, על נייר-2 13.8 · muted #554A40 על נייר 7.3, על נייר-2 6.4, על נייר-3 5.4 · לבן על קובלט 7.5, על קובלט כהה 9.4 · צהוב על קובלט 5.3, על דיו 13.2 · דיו על צהוב 13.2 · דיו על עגבנייה 5.0 · נייר על דיו 15.8 · שדות: גבול #9A8F83 על דיו 5.6. עגבנייה על נייר 3.1 ועל קובלט 2.0, ולכן היא לעולם לא נושאת טקסט קטן וגם לא נשענת על קובלט. הפונט Google Sans בלבד. הסרט והשורות עוצרים במתג עצירת האנימציות בסרגל הנגישות (WCAG 2.2.2, בלי כפתור בעמוד); בטלפון השורות נגללות במגע. הכל נראה בלי JS.",
-  agent: "עצב בסגנון מקסימליסטי מכוון: רקע נייר חם, שלושה צבעים חזקים עם תפקיד לכל אחד (קובלט למבנה, עגבנייה לחום ולאנשים, צהוב ל-CTA בלבד), Google Sans בשלושה משקלים, אפס רדיוס, צילום אמיתי וצבעוני של אנשים שמודפס על נייר בזוויות קטנות, קולאז' הירו בפראלקס, כותרת על רצועות צבע אטומות, מילת מותג ענקית טון על טון, וקיר פוסטרים נע שעוצר ב-hover. אחרי כל סקשן עוצמה בא סקשן נייר שקט, הטופס נקי, והצהוב לעולם לא על נייר.",
+  engine: "ניגודיות (נמדד 15.10.2026 על הרקע הקודם; על הרקע הלבן טקסט כהה רק עולה): דיו על נייר 15.8, על נייר-2 13.8 · muted #554A40 על נייר 7.3, על נייר-2 6.4, על נייר-3 5.4 · לבן על קובלט 7.5, על קובלט כהה 9.4 · צהוב על קובלט 5.3, על דיו 13.2 · דיו על צהוב 13.2 · דיו על עגבנייה 5.0 · נייר על דיו 15.8 · שדות: גבול #9A8F83 על דיו 5.6. עגבנייה על נייר 3.1 ועל קובלט 2.0, ולכן היא לעולם לא נושאת טקסט קטן וגם לא נשענת על קובלט. הפונט Google Sans בלבד. הסרט והשורות עוצרים במתג עצירת האנימציות בסרגל הנגישות (WCAG 2.2.2, בלי כפתור בעמוד); בטלפון השורות נגללות במגע. הכל נראה בלי JS.",
+  agent: "עצב בסגנון מקסימליסטי מכוון: רקע לבן, שלושה צבעים חזקים עם תפקיד לכל אחד (קובלט למבנה, עגבנייה לחום ולאנשים, צהוב ל-CTA בלבד), Google Sans בשלושה משקלים, אפס רדיוס, צילום אמיתי וצבעוני של אנשים שמודפס על נייר בזוויות קטנות, קולאז' הירו בפראלקס, כותרת על רצועות צבע אטומות, מילת מותג ענקית טון על טון, וקיר פוסטרים נע שעוצר ב-hover. אחרי כל סקשן עוצמה בא סקשן נייר שקט, הטופס נקי, והצהוב לעולם לא על נייר.",
   mobile: "ההדר: הניווט נעלם והכפתור הצהוב נשאר. ההירו מרוכז אנכית ונכנס כולו במסך: צילום בזווית עם מדבקה ושדה נקודות, כותרת הרצועות שעולה עליו, והכפתור ברוחב מלא. הסרט נשאר. שורות הפוסטרים נגללות במגע עם snap, והכרטיסים בעמודה. הטופס בעמודה אחת עם בחירות של 44px.",
   fonts: [],
 };
