@@ -325,7 +325,7 @@ ${cell("באדג'", `<span class="badge">מומלץ</span>`)}${cell("צ'יפ", `
 const base = {
   cat: "style", area: "doctrine", status: "מאושר", runway: false, tech: "שפת עיצוב · רמת סטודיו",
   en: "Editorial Minimalism", group: "אמירה וקיצון",
-  when: "פרימיום, פורטפוליו, SaaS מקצועי, חנויות ומערכות, כשהתוכן הוא הכוכב. עור ברירת המחדל.",
+  when: "פרימיום, פורטפוליו, SaaS מקצועי, חנויות ומערכות, כשהתוכן הוא הכוכב.",
   no: "מוצרים עתירי פיצ'רים שדורשים גילוי מהיר, ומותגים שצריכים רעש.",
   recipe: `זה העור המלא storeos-quiet (skins/storeos-quiet.md). הדמו כאן הוא העור עצמו, מכויל ל-Google Sans:
 accent #4A6EF6 · accent-text #3552D8 · btn-solid #3B5BDB (גם הרקע של רצועת ה-CTA: לבן על accent נותן 4.3 ונופל מ-AA) · tint-12 / tint-4 (color-mix)
