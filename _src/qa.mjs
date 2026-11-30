@@ -85,6 +85,16 @@ for (const e of entries) {
       if (new RegExp(hex, "i").test(live)) problems.push(`${e.id}: token literal ${hex} in CSS, use var(${tok})`);
     }
   }
+  // 1ב) no pause or stop button in any demo (Liav 4.11, 18.11 and 30.11.2026: "only if I said otherwise"; design-dna engine/motion.md 2א).
+  //     A move taken from the vault must not bring one. Exception: b88, the audio player the visitor starts (the button is the player). data-pause-ok="<reason>" when Liav asked.
+  if (e.id !== "b88") {
+    const H = (e.html || "") + "\n" + (e.js || "");
+    for (const m of H.matchAll(/<button\b[^>]*>[\s\S]*?<\/button>|createElement\(["']button["']\)[^;]*;[^\n]*/gi)) {
+      const t = m[0];
+      if (/data-pause-ok/.test(t)) continue;
+      if (/pause|השהי|השהה|עציר|עצור|\bstop\b|video-toggle|hero-?toggle|motion-toggle|marquee-toggle/i.test(t)) { problems.push(`${e.id}: pause/stop button in the demo (engine/motion.md 2a: never, unless Liav asked: data-pause-ok)`); break; }
+    }
+  }
   // 2א) רשימת החובה של פוטר (23.9.2026): חוקי הפוטר ישבו בחמישה קבצים, ובכל פרויקט נשכח אחר. כל פוטר במאגר עומד בכולם.
   if (e.cat === "footer") {
     const H = e.html || "";
