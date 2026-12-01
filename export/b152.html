@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>B152 · תהליך בטורים שהגלילה פותחת אחד אחרי השני</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap" rel="stylesheet">
+
+<style>
+/* ===== טוקנים. בפרויקט אמיתי מוחקים את הבלוק הזה והרכיב יורש את הטוקנים שלכם. ===== */
+:root{
+  --gutter: clamp(24px, 5vw, 96px);
+  --fs-h1: clamp(26px, 1.6vw + 0.5rem, 40px);
+  --fs-h2: clamp(28px, 1.9vw + 0.5rem, 52px);
+  --fs-demo: clamp(36px, 3vw + 0.5rem, 76px);
+  --fs-body: clamp(17px, 0.6vw + 0.7rem, 22px);
+  --sec: clamp(120px, 12vw, 260px);
+  --gap: clamp(16px, 1.6vw, 36px);
+  --ink: #16182b;
+  --muted: #6a6d85;
+  --bg: #f7f7fa;
+  --line: #e4e4ee;
+  --accent: #4a3aff;
+  --card: #fff;
+  --accent-ink: #fff;
+  --r: 14px;
+}
+*{box-sizing:border-box}
+/* כמו בכל פרויקט של התורה: מה שנכנס מהצד לא פותח גלילה אופקית (30.9.2026, g17 כיווץ את כל העמוד בטלפון) */
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Heebo",system-ui,sans-serif;font-size:var(--fs-body);line-height:1.35;color:var(--ink);background:var(--bg)}
+img{max-width:100%}
+
+
+/* ===== הרכיב ===== */
+/* מחלקות עזר של המאגר שהרכיב הזה משתמש בהן */
+.stage{padding:var(--sec, clamp(120px, 12vw, 260px)) var(--gutter, clamp(24px, 5vw, 96px));position:relative}
+.stage.tight{padding-block:clamp(48px,5vw,90px)}
+.stage.full{padding-inline:0}
+
+/* B152 · תהליך בטורים שהגלילה פותחת אחד אחרי השני */
+.pc{--d:0;position:relative;background:color-mix(in srgb,var(--ink, #16182b) calc(var(--d) * 100%),var(--bg, #f7f7fa));color:color-mix(in srgb,var(--bg, #f7f7fa) calc(var(--d) * 100%),var(--ink, #16182b))}
+.pc-pin{display:grid;gap:clamp(24px,3vw,40px);padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px)}
+.pc-hd{display:grid;gap:12px}
+.pc-k{margin:0;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--accent, #4a3aff)}
+.pc-hd h2{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.pc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.pc-c{display:grid;align-content:start;gap:16px;min-width:0;overflow:hidden;padding:clamp(20px,2vw,28px);border-radius:clamp(16px,1.8vw,24px);background:color-mix(in srgb,var(--card, #fff) calc(100% - var(--d) * 100%),color-mix(in srgb,var(--bg, #f7f7fa) 10%,var(--ink, #16182b)));transition:background-color .4s cubic-bezier(.2,.6,.2,1)}
+.pc-b{display:grid;justify-items:start;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.pc-b:focus-visible{outline:2px solid var(--accent, #4a3aff);outline-offset:4px;border-radius:6px}
+.pc-n{font-size:15px;font-weight:700;color:var(--accent, #4a3aff);font-variant-numeric:tabular-nums}
+.pc-t{font-size:clamp(20px,1.8vw,26px);font-weight:800;line-height:1.2}
+.pc-body{display:grid;gap:12px}
+.pc-body p{margin:0;font-size:var(--fs-body, clamp(17px, 0.6vw + 0.7rem, 22px));line-height:1.6;opacity:.8}
+.pc-body .pc-m{font-size:15px;font-weight:700;opacity:1}
+.pc-f{margin:0;overflow:hidden;border-radius:12px;aspect-ratio:16/10}
+.pc-f img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-bar{display:none}
+.pc.is-pin{height:340vh}
+.pc.is-pin .pc-pin{position:sticky;top:0;height:100vh;height:100svh;align-content:center}
+.pc.is-pin .pc-row{grid-template-columns:2.8fr 1fr 1fr 1fr;height:min(62vh,560px);transition:grid-template-columns .8s cubic-bezier(.76,0,.24,1)}
+.pc.is-pin .pc-c{grid-template-rows:auto minmax(0,1fr)}
+.pc.is-pin .pc-body{width:clamp(280px,30vw,460px);align-content:start;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s cubic-bezier(.2,.6,.2,1),transform .35s cubic-bezier(.2,.6,.2,1),visibility 0s .35s}
+.pc.is-pin .pc-c.is-a .pc-body{opacity:1;visibility:visible;transform:none;transition:opacity .6s cubic-bezier(.2,.6,.2,1) .25s,transform .6s cubic-bezier(.2,.6,.2,1) .25s,visibility 0s}
+.pc.is-pin .pc-f{aspect-ratio:auto;height:clamp(120px,22vh,240px)}
+.pc.is-pin .pc-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pc-bar i{height:3px;border-radius:2px;overflow:hidden;background:color-mix(in srgb,currentColor 18%,transparent)}
+.pc-bar b{display:block;height:100%;background:var(--accent, #4a3aff);transform:scaleX(0);transform-origin:right}
+.pc.is-list .pc-row{grid-template-columns:minmax(0,1fr)}
+.pc.is-list .pc-c{transition:background-color .4s cubic-bezier(.2,.6,.2,1),box-shadow .4s cubic-bezier(.2,.6,.2,1)}
+.pc.is-list .pc-c.is-a{box-shadow:inset 0 0 0 2px var(--accent, #4a3aff)}
+@media(prefers-reduced-motion:reduce){.pc.is-pin .pc-row,.pc.is-pin .pc-body,.pc.is-pin .pc-c.is-a .pc-body,.pc-c{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="stage full"><section class="pc" data-pc>
+  <div class="pc-pin">
+    <header class="pc-hd"><p class="pc-k">איך זה עובד</p><h2>ארבעה צעדים, ואתר באוויר</h2></header>
+    <div class="pc-row" data-order>
+      <article class="pc-c is-a">
+        <button class="pc-b" type="button" aria-expanded="true"><span class="pc-n">01</span><span class="pc-t">שיחת היכרות</span></button>
+        <div class="pc-body"><p>חצי שעה בטלפון: מה העסק מוכר, למי, ומה האתר צריך לעשות בשבילו. יוצאים ממנה עם רשימה קצרה של מה שחסר.</p><p class="pc-m">סיכום כתוב באותו יום</p><figure class="pc-f"><img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/real/s07/paper-stack.webp" width="1100" height="1100" alt="יד על ערימת נייר" loading="lazy" decoding="async" draggable="false"></figure></div>
+      </article>
+      <article class="pc-c">
+        <button class="pc-b" type="button" aria-expanded="true"><span class="pc-n">02</span><span class="pc-t">סקיצה ראשונה</span></button>
+        <div class="pc-body"><p>תוך שבוע מקבלים עמוד בית אמיתי בדפדפן, עם הטקסטים שלכם ולא עם מילוי זמני. מעירים ישר על המסך.</p><p class="pc-m">קישור אחד, בטלפון ובמחשב</p><figure class="pc-f"><img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/real/s07/ink-hands.webp" width="1000" height="1000" alt="ידיים פורשות דיו כתום" loading="lazy" decoding="async" draggable="false"></figure></div>
+      </article>
+      <article class="pc-c">
+        <button class="pc-b" type="button" aria-expanded="true"><span class="pc-n">03</span><span class="pc-t">בנייה ותיקונים</span></button>
+        <div class="pc-body"><p>שאר העמודים נבנים על אותה שפה. כל הערה נכנסת לרשימה אחת, וכל תיקון מסומן כשהוא מוכן.</p><p class="pc-m">שני סבבי תיקונים כלולים</p><figure class="pc-f"><img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/real/s01/bench-hands.webp" width="1500" height="1000" alt="ידיים מנקות מצלמה במברשת" loading="lazy" decoding="async" draggable="false"></figure></div>
+      </article>
+      <article class="pc-c">
+        <button class="pc-b" type="button" aria-expanded="true"><span class="pc-n">04</span><span class="pc-t">עלייה לאוויר</span></button>
+        <div class="pc-body"><p>דומיין, טפסים שמגיעים ישר לטלפון, ובדיקה במכשירים אמיתיים לפני שמכריזים.</p><p class="pc-m">חודש ליווי אחרי ההשקה</p><figure class="pc-f"><img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/real/s06/hands.webp" width="2560" height="1400" alt="ידיים מורמות מול השמש" loading="lazy" decoding="async" draggable="false"></figure></div>
+      </article>
+    </div>
+    <div class="pc-bar" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</section></div>
+
+
+<script>
+(function(){
+function cl(v,a,b){return Math.max(a,Math.min(b,v));}
+function ss(a,b,x){const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t);}
+function prog(el){const r=el.getBoundingClientRect(),d=r.height-innerHeight;return d>0?cl(-r.top/d,0,1):0;}
+function runner(root,fn){let raf=0,seen=false;
+  const go=function(){if(seen&&!raf)raf=requestAnimationFrame(function(t){raf=0;if(fn(t))go();});};
+  new IntersectionObserver(function(es){seen=es[0].isIntersecting;go();},{rootMargin:"25% 0px"}).observe(root);
+  addEventListener("scroll",go,{passive:true});addEventListener("resize",go);return go;}
+const root=document.querySelector("[data-pc]");
+if(!root)return;   // בלי JS כל השלבים פתוחים
+const row=root.querySelector(".pc-row"),cols=[...root.querySelectorAll(".pc-c")],bars=[...root.querySelectorAll(".pc-bar b")],n=cols.length;
+const wide=matchMedia("(min-width:900px)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+root.classList.add(wide?"is-pin":"is-list");
+let act=-1,over=-1,overT=0,raf=0;
+function setA(i){if(i===act)return;act=i;
+  cols.forEach(function(c,j){c.classList.toggle("is-a",j===i);c.querySelector(".pc-b").setAttribute("aria-expanded",wide?String(j===i):"true");});
+  if(wide)row.style.gridTemplateColumns=cols.map(function(c,j){return j===i?"2.8fr":"1fr";}).join(" ");}
+function upd(){raf=0;
+  const r=root.getBoundingClientRect(),e=cl(1-r.top/innerHeight,0,1);
+  root.style.setProperty("--d",(1-ss(.3,.95,e)).toFixed(3));
+  if(over>=0&&performance.now()-overT>500&&!cols[over].contains(document.activeElement))over=-1;
+  if(wide){const p=prog(root);bars.forEach(function(b,i){b.style.transform="scaleX("+cl(p*n-i,0,1).toFixed(3)+")";});
+    setA(over>=0?over:Math.min(n-1,Math.floor(p*n)));}
+  else{let best=0,bd=1e9;cols.forEach(function(c,i){const q=c.getBoundingClientRect(),dd=Math.abs(q.top+q.height/2-innerHeight/2);if(dd<bd){bd=dd;best=i;}});setA(best);}}
+function req(){if(!raf)raf=requestAnimationFrame(upd);}
+cols.forEach(function(c,i){
+  if(fine)c.addEventListener("pointermove",function(){over=i;overT=performance.now();req();});
+  c.addEventListener("focusin",function(){over=i;overT=performance.now();req();});
+  c.querySelector(".pc-b").addEventListener("click",function(){
+    const r=root.getBoundingClientRect();let top;
+    if(wide)top=scrollY+r.top+(r.height-innerHeight)*((i+.5)/n);
+    else{const q=c.getBoundingClientRect();top=scrollY+q.top+q.height/2-innerHeight/2;}
+    over=-1;scrollTo({top:top,behavior:still?"auto":"smooth"});});});
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
+upd();
+})();
+</script>
+</body>
+</html>
