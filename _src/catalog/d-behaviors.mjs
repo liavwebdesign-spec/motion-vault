@@ -163,7 +163,7 @@ document.querySelectorAll(".main-cta").forEach(el=>io.observe(el));`,
   js:``, runway:false
 },
 {
-  id:"b11", cat:"behavior", name:"נקודת דופק (Pulse)", tech:"CSS keyframes", status:"מאושר",
+  id:"b11", archived:true, archiveNote:"בארכיון מ-3.12.2026 באישור ליאב: נקודה פועמת היא סימן AI שנאסר (4.11.2026)", cat:"behavior", name:"נקודת דופק (Pulse)", tech:"CSS keyframes", status:"מאושר",
   desc:"נקודה ירוקה עם גלי דופק. אינדיקטור חי שמושך תשומת לב בעדינות.",
   when:"זמין עכשיו, שידור חי, סטטוס מערכת.",
   css:`.pulse-row{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 22px}

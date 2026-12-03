@@ -637,6 +637,9 @@ if (untagged.length) console.log(`place: ${untagged.length} פריטים עוד 
 // its old address stays alive as a redirect so a saved link does not break
 const REDIRECTS = entries.filter(e => e.redirect);
 for (const r of REDIRECTS) entries.splice(entries.indexOf(r), 1);
+// an archived move (not a style: those are still shown as inspiration) is not listed, exported or offered. Its source stays in the
+// catalog and its old demo page stays on its address; removing archived:true brings it back (b11, 3.12.2026)
+for (const r of entries.filter(e => e.archived && e.cat !== "style")) entries.splice(entries.indexOf(r), 1);
 // השורות של "איפה ומתי" לעמוד הפריט, להנחיה לסוכן ולמניפסט: אותו מקור לכולם
 function placeRows(e) {
   const p = PLACE[e.id];
