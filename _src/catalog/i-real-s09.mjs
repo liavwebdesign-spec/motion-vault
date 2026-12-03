@@ -68,7 +68,6 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 /* eyebrow: אחד לכל העמוד */
 .q .eyebrow{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border-radius:var(--r-pill);background:#fff;font-size:var(--fs-ui);font-weight:500;line-height:1;color:var(--ink)}
-.q .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 .q :is(.slab,.conv-card) .eyebrow{background:var(--surface-2)}
 /* כפתורים: שלוש רמות, ארבעה מצבים. הבאדג' העגול בקצה החץ הוא החתימה */
 .q .btn{display:inline-flex;align-items:center;gap:16px;min-height:56px;padding:8px;padding-inline-start:28px;border:0;border-radius:var(--r-pill);background:var(--accent);color:#fff;font:inherit;font-size:var(--fs-ui);font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;
@@ -185,8 +184,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
 .q .stat{grid-column:span 4;display:flex;flex-direction:column;gap:12px;min-height:clamp(220px,18cqi,340px)}
 .q .stat .num{display:flex;align-items:baseline;gap:8px;margin-top:auto;font-size:var(--fs-num);line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.q .stat .lbl{display:flex;align-items:center;gap:8px;color:var(--muted)}
-.q .stat .lbl i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.q .stat .lbl{display:flex;align-items:center;color:var(--muted)}
 .q .video{grid-column:span 5;display:flex;flex-direction:column;gap:16px;overflow:hidden;min-height:clamp(300px,24cqi,440px)}
 .q .video>*{position:relative;z-index:1}
 .q .video h3{margin-top:auto;font-size:var(--fs-h2);line-height:1.15;max-width:12em}
@@ -348,7 +346,7 @@ const HTML = `<div class="cwrap sk-s09"><div class="q">
 <main id="main">
 <section class="hero"><div class="hero-grid">
 <div class="hero-copy">
-<span class="eyebrow o" style="--d:.1s"><i></i>מרפאת ילדים ומשפחה · רמת גן</span>
+<span class="eyebrow o" style="--d:.1s">מרפאת ילדים ומשפחה · רמת גן</span>
 <h1 class="o" style="--d:.18s">רופא לילד שלכם,<br><em>באותו יום</em></h1>
 <p class="lead o" style="--d:.26s">רופאי ילדים, רופא משפחה ואחות במרפאה אחת. קובעים תור בטלפון, נכנסים בלי המתנה ארוכה, והסיכום מחכה באפליקציה.</p>
 <div class="ctas o" style="--d:.34s"><a class="btn" href="#book"><span>לקבוע תור</span><i class="bd">${I.arrow}</i></a><a class="lnk" href="#book">לראות שעות פנויות להיום${I.arrow}</a></div>
@@ -361,17 +359,17 @@ const HTML = `<div class="cwrap sk-s09"><div class="q">
 </div>
 </div></section>
 <section class="proof" id="proof">
-<div class="head reveal"><span class="eyebrow"><i></i>למה אצלנו</span><h2>פחות המתנה, יותר זמן עם הרופא</h2><p class="lead">המרפאה בנויה סביב השעה שקבעתם. הרישום, התזכורות והסיכום קורים בטלפון, וכל הזמן במרפאה נשאר לילד.</p></div>
+<div class="head reveal"><span class="eyebrow">למה אצלנו</span><h2>פחות המתנה, יותר זמן עם הרופא</h2><p class="lead">המרפאה בנויה סביב השעה שקבעתם. הרישום, התזכורות והסיכום קורים בטלפון, וכל הזמן במרפאה נשאר לילד.</p></div>
 <div class="bento">
-<article class="card stat reveal" style="--i:0"><div class="st-top"><span class="ic">${I.heart}</span></div><b class="num"><span data-count="8">8</span></b><span class="lbl"><i></i>תחומי רפואה במרפאה אחת</span></article>
-<article class="card w stat reveal" style="--i:1"><div class="st-top"><span class="ic">${I.clock}</span></div><b class="num">22:00</b><span class="lbl"><i></i>שעת סגירה בימי חול</span></article>
-<article class="card stat reveal" style="--i:2"><div class="st-top"><span class="ic">${I.cal}</span></div><b class="num"><span data-count="6">6</span></b><span class="lbl"><i></i>ימים בשבוע, כולל שישי בבוקר</span></article>
+<article class="card stat reveal" style="--i:0"><div class="st-top"><span class="ic">${I.heart}</span></div><b class="num"><span data-count="8">8</span></b><span class="lbl">תחומי רפואה במרפאה אחת</span></article>
+<article class="card w stat reveal" style="--i:1"><div class="st-top"><span class="ic">${I.clock}</span></div><b class="num">22:00</b><span class="lbl">שעת סגירה בימי חול</span></article>
+<article class="card stat reveal" style="--i:2"><div class="st-top"><span class="ic">${I.cal}</span></div><b class="num"><span data-count="6">6</span></b><span class="lbl">ימים בשבוע, כולל שישי בבוקר</span></article>
 <article class="card dk video reveal"><span class="orb" aria-hidden="true"></span><div class="st-top"><span class="ic">${I.video}</span></div><h3>לא חייבים להגיע למרפאה</h3><p>שיעול, פריחה, שאלה על תרופה: רופא על המסך באותו יום, ומרשם דיגיטלי שמגיע ישר לבית המרקחת.</p><a class="lnk" href="#plans">איך עובד ביקור וידאו${I.arrow}</a></article>
 <article class="card w checks reveal"><div class="st-top"><div class="head3"><h3>מה מקבלים בכל ביקור</h3><p class="body">הכול כלול בעלות הביקור, בלי תוספות.</p></div></div><ul class="cl">${li("בדיקה מלאה אצל רופא או רופאה")}${li("סיכום ביקור מסודר באפליקציה")}${li("מרשם דיגיטלי לכל בית מרקחת")}${li("תזכורת לחיסונים לפי גיל הילד")}${li("הודעת מעקב אחרי יומיים")}${li("אחות זמינה בוואטסאפ")}</ul></article>
 </div>
 </section>
 <section class="sig" id="steps"><div class="slab">
-<div class="sig-head reveal"><div class="txt"><span class="eyebrow"><i></i>איך זה עובד</span><h2>ככה נראה ביקור אצלנו</h2><p class="lead">ארבעה שלבים. בכל אחד ברור מה קורה עכשיו ומה בא אחריו.</p></div>
+<div class="sig-head reveal"><div class="txt"><span class="eyebrow">איך זה עובד</span><h2>ככה נראה ביקור אצלנו</h2><p class="lead">ארבעה שלבים. בכל אחד ברור מה קורה עכשיו ומה בא אחריו.</p></div>
 <div class="sig-count" aria-hidden="true"><span class="is-on">01<small> / 04</small></span><span>02<small> / 04</small></span><span>03<small> / 04</small></span><span>04<small> / 04</small></span></div></div>
 <div class="steps">
 <div class="steps-visual" aria-hidden="true">
@@ -397,7 +395,7 @@ const HTML = `<div class="cwrap sk-s09"><div class="q">
 </div>
 </div></section>
 <section class="offer" id="plans">
-<div class="head reveal"><span class="eyebrow"><i></i>מסלולים</span><h2>בחרו מה נוח למשפחה שלכם</h2><p class="lead">כל המסלולים כוללים את האפליקציה, התזכורות והסיכומים. ההבדל הוא בכמה פעמים אתם צריכים אותנו.</p></div>
+<div class="head reveal"><span class="eyebrow">מסלולים</span><h2>בחרו מה נוח למשפחה שלכם</h2><p class="lead">כל המסלולים כוללים את האפליקציה, התזכורות והסיכומים. ההבדל הוא בכמה פעמים אתם צריכים אותנו.</p></div>
 <div class="plans">
 <article class="card w plan on-w reveal" style="--i:0"><div class="top"><h3>ביקור חד פעמי</h3><div class="price"><b><span class="cur">₪</span>290</b><small>לביקור</small></div></div><ul>${li("רופא ילדים או רופא משפחה")}${li("סיכום ומרשם באפליקציה")}${li("תור לאותו יום, לפי זמינות")}</ul><a class="btn b2" href="#book"><span>לקבוע ביקור</span><i class="bd">${I.arrow}</i></a></article>
 <article class="card dk plan reveal" style="--i:1"><div class="top"><span class="chip acc">למשפחות עם ילדים קטנים</span><h3>מנוי משפחתי</h3><div class="price"><b><span class="cur">₪</span>119</b><small>לחודש</small></div></div><ul>${li("ביקורי וידאו ללא הגבלה")}${li("שני ביקורי מרפאה בשנה לכל ילד")}${li("אחות זמינה בוואטסאפ")}${li("תזכורות חיסונים לכל הילדים")}</ul><a class="btn bw" href="#book"><span>להצטרף למנוי</span><i class="bd">${I.arrow}</i></a></article>
@@ -406,7 +404,7 @@ const HTML = `<div class="cwrap sk-s09"><div class="q">
 <div class="card inc nh reveal"><span>בכל המסלולים</span><ul><li class="chip">אפליקציה</li><li class="chip">תזכורות חיסונים</li><li class="chip">סיכומי ביקור</li><li class="chip">מרשם דיגיטלי</li><li class="chip">תשלום מהטלפון</li></ul><span class="micro">המחירים כוללים מע"מ</span></div>
 </section>
 <section class="conv" id="book"><div class="conv-card reveal">
-<div class="cv-copy"><span class="eyebrow"><i></i>קביעת תור</span><h2>לא בטוחים מה מתאים לכם?</h2><p class="body">משאירים שם ומספר טלפון, ואחות מחזירה שיחה עד סוף היום. היא עוזרת לבחור רופא ושעה, בלי מכירה ובלי התחייבות.</p>
+<div class="cv-copy"><span class="eyebrow">קביעת תור</span><h2>לא בטוחים מה מתאים לכם?</h2><p class="body">משאירים שם ומספר טלפון, ואחות מחזירה שיחה עד סוף היום. היא עוזרת לבחור רופא ושעה, בלי מכירה ובלי התחייבות.</p>
 <div class="cv-links"><a class="lnk" href="tel:035550142" dir="ltr" style="unicode-bidi:isolate">03-5550142${I.arrow}</a><a class="lnk" href="https://wa.me/97235550142">לשלוח הודעה בוואטסאפ${I.arrow}</a></div></div>
 <form class="form" novalidate onsubmit="return false">
 <div class="fld"><label for="f-name">שם ההורה</label><input id="f-name" class="in" name="name" autocomplete="name" placeholder="איך קוראים לכם" required aria-describedby="f-name-m"><span class="msg" id="f-name-m" role="alert">${I.alert}כתבו את שמכם</span></div>

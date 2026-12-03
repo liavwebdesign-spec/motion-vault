@@ -83,7 +83,7 @@ export default [
 .rb-b{background:color-mix(in oklab,var(--accent) 14%,var(--bg))}
 .rb-txt{display:grid;gap:14px;max-width:40ch;justify-self:center}
 .rb-txt h2{margin:0;font-size:clamp(32px,3.8vw,60px);font-weight:700;line-height:1.08;text-wrap:balance}
-.rb-txt p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
+.rb-txt p{margin:0;color:color-mix(in srgb,var(--muted) 55%,var(--ink));font-size:var(--fs-body);line-height:1.6}
 .rb-photo{margin:0;justify-self:center;width:100%;max-width:560px;aspect-ratio:5/4;max-height:68svh}
 .rb-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:24px}
 .rb-b .rb-photo{order:-1}

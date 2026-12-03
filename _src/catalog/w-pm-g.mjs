@@ -92,7 +92,7 @@ export default [
 .rs-defs{position:absolute;width:0;height:0}
 .rs-w{position:relative;font-size:clamp(76px,13vw,200px);line-height:1}
 .rs-word{margin:0;font-size:1em;font-weight:800;line-height:1.1;letter-spacing:-.01em}
-.rs-ring{position:absolute;top:50%;left:50%;width:1.45em;height:1.45em;translate:-50% -50%;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 36px color-mix(in srgb,var(--accent) 50%,transparent),inset 0 0 28px color-mix(in srgb,var(--accent) 30%,transparent);opacity:0;pointer-events:none}
+.rs-ring{position:absolute;top:50%;left:50%;width:1.45em;height:1.45em;translate:-50% -50%;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
 .rs-ring::after{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
 .rs-tag{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.5}`,
   html:`<div class="stage"><section class="rs" aria-label="אופק, הנהלת חשבונות לעסקים קטנים">

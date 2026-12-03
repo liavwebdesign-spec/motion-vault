@@ -30,9 +30,8 @@ const TOKENS = `/* Google Sans בגודל האמיתי שלו. המאגר מגי
 .q .lead{font-size:17px;line-height:1.58;color:var(--muted);max-width:640px}
 .q .body{font-size:15px;line-height:1.68;color:var(--muted);max-width:640px}
 .q .meta{font-size:13px;font-weight:500;line-height:1.2;color:var(--muted)}
-.q .micro{font-size:12px;line-height:1.2;color:var(--muted)}
+.q .micro{font-size:12px;line-height:1.4;color:var(--muted)}
 .q .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;line-height:1;color:var(--accent-text);background:var(--tint-12);padding:7px 12px;border-radius:var(--r-control)}
-.q .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:1px}
 .q .hl{font-size:12px;font-weight:500;color:var(--accent-text);margin-top:16px}
 .q .muted-bg .body,.q .muted-bg .lead,.q .muted-bg .micro,.q .muted-bg .meta{color:var(--muted-strong)}
 .q .ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--accent);flex:none;display:block}
@@ -188,7 +187,7 @@ const li = (t) => `<li>${I.check}<span>${t}</span></li>`;
 const PAGE_HTML = `<div class="cwrap sk-s05"><div class="q">
 <header class="hd"><a class="logo" href="#">${I.logo}שם העסק</a><nav aria-label="ראשי"><a href="#">מוצר</a><a href="#">מחירים</a><a href="#">לקוחות</a><a href="#">בלוג</a></nav><div class="acts"><a class="login" href="#">התחברות</a><a class="btn sm" href="#">להתחיל</a></div></header>
 <section class="hero"><div class="wrap">
-<span class="eyebrow reveal"><i></i>מערכת ניהול לחנויות קטנות</span>
+<span class="eyebrow reveal">מערכת ניהול לחנויות קטנות</span>
 <h1 class="reveal">כל ההזמנות במקום אחד, בלי גיליונות</h1>
 <p class="lead reveal">מלאי, משלוחים ולקוחות בממשק אחד שקט. מתחילים בעשר דקות, בלי הדרכה ובלי כרטיס אשראי.</p>
 <div class="ctas reveal"><a class="btn lg" href="#">להתחיל בחינם</a><a class="btn b2 lg" href="#">לראות איך זה עובד</a></div>
@@ -200,7 +199,7 @@ ${FRAME_HTML}
 <div class="stat reveal"><b data-count="12" data-suffix=" דק'">12 דק'</b><span class="meta">מהרשמה להזמנה ראשונה</span></div>
 </div></div></section>
 <section class="sec"><div class="wrap">
-<div class="head reveal"><span class="eyebrow"><i></i>למה זה עובד</span><h2>שלושה דברים שהמערכת עושה במקומכם</h2><p class="lead">לא רשימת פיצ'רים. שלוש פעולות שחוזרות כל יום, ושמהיום קורות לבד.</p></div>
+<div class="head reveal"><span class="eyebrow">למה זה עובד</span><h2>שלושה דברים שהמערכת עושה במקומכם</h2><p class="lead">לא רשימת פיצ'רים. שלוש פעולות שחוזרות כל יום, ושמהיום קורות לבד.</p></div>
 <div class="g3">
 <article class="card hv reveal">${I.zap}<h3>הזמנה נכנסת, מדבקה יוצאת</h3><p class="body">כל הזמנה חדשה מקבלת מדבקת משלוח מוכנה להדפסה, עם הכתובת מאומתת מול הדואר.</p></article>
 <article class="card hv reveal">${I.shield}<h3>מלאי שלא משקר</h3><p class="body">הכמות מתעדכנת ברגע המכירה, בכל הערוצים. מוצר שנגמר יורד מהאתר לבד.</p></article>
@@ -214,7 +213,7 @@ ${FRAME_HTML}
 <a class="lnk reveal" href="#">לקרוא איך בנינו את זה${I.arrow}</a>
 </div></section>
 <section class="sec"><div class="wrap">
-<div class="head c reveal"><span class="eyebrow"><i></i>מחירים</span><h2>מחיר אחד לחודש, בלי הפתעות</h2><p class="lead">כל החבילות כוללות את כל הפיצ'רים. ההבדל הוא רק בכמות ההזמנות.</p></div>
+<div class="head c reveal"><span class="eyebrow">מחירים</span><h2>מחיר אחד לחודש, בלי הפתעות</h2><p class="lead">כל החבילות כוללות את כל הפיצ'רים. ההבדל הוא רק בכמות ההזמנות.</p></div>
 <div class="plans">
 <article class="card plan reveal"><h3>קטנה</h3><div class="price"><b>₪89</b><span class="meta">לחודש</span></div><ul>${li("עד 200 הזמנות בחודש")}${li("מדבקות משלוח")}${li("הודעות וואטסאפ")}</ul><a class="btn b2" href="#">להתחיל בחינם</a></article>
 <article class="card plan rec reveal"><span class="badge">הכי נפוצה</span><h3>בינונית</h3><div class="price"><b>₪149</b><span class="meta">לחודש</span></div><ul>${li("עד 1,000 הזמנות בחודש")}${li("מדבקות משלוח")}${li("הודעות וואטסאפ")}${li("חיבור לחשבונית ירוקה")}</ul><a class="btn" href="#">להתחיל בחינם</a></article>
@@ -308,7 +307,7 @@ const DET_HTML = `<div class="cwrap sk-s05"><div class="q"><div class="det">
 ${cell("באדג'", `<span class="badge">מומלץ</span>`)}${cell("צ'יפ", `<span class="chip">${I.check}מדבקות משלוח</span>`)}${cell("צ'יפ מנוטרל", `<span class="chip off">${I.check}אין אצל אחרים</span>`)}</div></div>
 
 <div class="blk"><h3>eyebrow, מספרים, קו הדגשה</h3>
-<div class="rowx">${cell("eyebrow", `<span class="eyebrow"><i></i>למה זה עובד</span>`)}${cell("קו מיקרו-הדגשה", `<p class="hl" style="margin:0">אף אחד אחר לא נותן לכם את זה.</p>`)}</div>
+<div class="rowx">${cell("eyebrow", `<span class="eyebrow">למה זה עובד</span>`)}${cell("קו מיקרו-הדגשה", `<p class="hl" style="margin:0">אף אחד אחר לא נותן לכם את זה.</p>`)}</div>
 <div class="nums"><div><b style="font-size:68px;color:var(--accent)">1,240</b><span class="meta" style="display:block;margin-top:8px">סטט ענק 68 · accent</span></div><div><b style="font-size:36px">₪149</b><span class="meta" style="display:block;margin-top:8px">מחיר 36 · ink</span></div><div><b style="font-size:20px">96%</b><span class="meta" style="display:block;margin-top:8px">KPI 20 · ink</span></div></div>
 <p class="micro">כותרות תמיד ink. accent מופיע בעשרה מקומות סגורים בלבד: כפתור ראשי, אייקונים, מצב אקטיבי, סטט ענק, קו הדגשה, צ'יפ סטט, באדג', רצועת CTA, טבעת פוקוס, V ברשימות.</p></div>
 

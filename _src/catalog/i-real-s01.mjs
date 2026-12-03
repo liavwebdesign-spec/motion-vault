@@ -79,7 +79,6 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:520px}
 .q .micro{font-size:14px;line-height:1.5;color:var(--muted)}
 .q .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;line-height:1.2;color:var(--muted)}
-.q .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:inset 1px 1px 1px rgba(255,255,255,.5),0 0 0 3px rgba(184,39,29,.16);flex:none}
 .q .ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 .q .ico.s{width:20px;height:20px}
 .q .skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:60;background:var(--plate);color:var(--ink);padding:12px 20px;border-radius:var(--r-key);font-weight:500;box-shadow:var(--lift)}
@@ -183,7 +182,6 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .lab{position:relative;isolation:isolate;max-width:1360px;margin-inline:auto;padding:96px 72px;border-radius:48px;background:radial-gradient(900px 600px at 12% 0,#2E2D2A,rgba(46,45,42,0) 70%),var(--night);color:var(--n-ink);box-shadow:inset 1px 1px 0 rgba(255,255,255,.14),inset -1px -1px 0 rgba(0,0,0,.5),6px 12px 32px rgba(52,44,34,.38)}
 .q .lab::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,rgba(255,255,255,0) 1px 3px),var(--grain);background-size:auto,200px;opacity:.55;mix-blend-mode:overlay}
 .q .lab .eyebrow{color:var(--n-mut)}
-.q .lab .eyebrow::before{background:var(--red-hi);box-shadow:0 0 0 3px rgba(240,88,76,.2)}
 .q .lab .lead{color:var(--n-mut)}
 .q .lab :is(a,button,[tabindex]):focus-visible{outline-color:var(--red-hi)}
 .q .lab-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:72px;align-items:center}

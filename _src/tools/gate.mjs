@@ -3,6 +3,7 @@
 //   1. build            (כל העמודים והייצוא)
 //   2. qa               (דוקטרינה סטטית: easing, טוקנים, צבעים, transition על layout)
 //   2ב. numbering <ids> (מספור דקורטיבי וכרטיס תבנית בדמו, qa-checklist 11ב; 20.10.2026)
+//   2ג. ai-tells <ids>  (סימני AI: גלאי ה-slop והסימנים הקטנים; חריג רק ב-ai-tells-ok.json עם נימוק)
 //   3. behave <ids>     (משהו זז? משהו ברח? שגיאת JS?)
 //   4. skins  <ids>     (ניגודיות בארבעה עורות)
 //   5. shots  <ids>     (שלושה מצבי גלילה בדסקטופ ובמובייל, ושגיאות קונסולה)
@@ -35,6 +36,8 @@ step("build", join("..", "build.mjs"));
 step("qa", join("..", "qa.mjs"), [ROOT]);
 const sel = all ? [] : ids;
 step("numbering", "numbering.mjs", all ? ["--all"] : ids);
+// AI tells (slop detector + small marks); a finding passes only when ai-tells-ok.json keeps it with a reason (3.12.2026)
+step("ai-tells", "ai-tells.mjs", all ? ["--all"] : ids);
 step("behave", "behave.mjs", sel);
 step("skins", "skins.mjs", [...sel, "--no-shots"]);
 step("shots", "shots.mjs", [...(all ? ["--all"] : ids), ...(args.includes("--hover") ? ["--hover"] : [])]);

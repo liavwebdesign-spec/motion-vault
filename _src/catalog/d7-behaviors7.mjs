@@ -15,8 +15,7 @@ export default [
 .bgz-sec h3{font-size:clamp(30px,4.4vw,72px);margin:0 auto 14px;font-weight:800;max-width:18ch}
 .bgz-sec p{margin:0 auto;max-width:46ch;color:var(--soft);font-size:17px;line-height:1.6}
 .bgz-sec>div{display:grid;justify-items:center}
-.bgz-tag{font-size:12px;letter-spacing:0;margin-bottom:18px;opacity:.6}
-.bgz-dot{width:10px;height:10px;border-radius:50%;background:currentColor;margin:26px auto 0;opacity:.4}
+.bgz-tag{font-size:12px;letter-spacing:0;margin-bottom:18px}
 .bgz-rail{position:fixed;inset-inline-end:18px;top:50%;transform:translateY(-50%);z-index:20;display:grid;gap:10px}
 .bgz-rail i{display:block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.28;transition:opacity .4s,transform .4s}
 .bgz-rail i.on{opacity:1;transform:scale(1.5)}
@@ -33,16 +32,16 @@ export default [
 @media (prefers-reduced-motion: reduce){.bgz,.bgz.flow{transition-duration:.01ms}}`,
   html:`<div class="bgz">
   <section class="bgz-sec" data-bg="#f7f7fa" data-fg="#16182b" data-soft="#6a6d85">
-    <div><p class="bgz-tag">פרק ראשון</p><h3>מתחילים בהיר</h3><p>גלול למטה. הרקע של העמוד כולו יעבור לצבע של הסקשן הבא, בלי קו מפריד ובלי קפיצה.</p><span class="bgz-dot"></span></div>
+    <div><p class="bgz-tag">פרק ראשון</p><h3>מתחילים בהיר</h3><p>גלול למטה. הרקע של העמוד כולו יעבור לצבע של הסקשן הבא, בלי קו מפריד ובלי קפיצה.</p></div>
   </section>
   <section class="bgz-sec" data-bg="#101322" data-fg="#f2f2f7" data-soft="#a3a6c0">
-    <div><p class="bgz-tag">פרק שני</p><h3>ואז נכנסים לעומק</h3><p>אותו טקסט, אותה פריסה, ורק ערכת הצבע מתחלפת. זה מה שנותן תחושה של מעבר בין פרקים.</p><span class="bgz-dot"></span></div>
+    <div><p class="bgz-tag">פרק שני</p><h3>ואז נכנסים לעומק</h3><p>אותו טקסט, אותה פריסה, ורק ערכת הצבע מתחלפת. זה מה שנותן תחושה של מעבר בין פרקים.</p></div>
   </section>
   <section class="bgz-sec" data-bg="#123b32" data-fg="#f2fbf6" data-soft="#9dc7b6">
-    <div><p class="bgz-tag">פרק שלישי</p><h3>וממשיכים לצבע של המותג</h3><p>בפרויקט אמיתי הצבעים מגיעים מהטוקנים של העור, ולא נכתבים בכל סקשן מחדש.</p><span class="bgz-dot"></span></div>
+    <div><p class="bgz-tag">פרק שלישי</p><h3>וממשיכים לצבע של המותג</h3><p>בפרויקט אמיתי הצבעים מגיעים מהטוקנים של העור, ולא נכתבים בכל סקשן מחדש.</p></div>
   </section>
   <section class="bgz-sec" data-bg="#f4ede3" data-fg="#3a2a1c" data-soft="#8a7561">
-    <div><p class="bgz-tag">פרק רביעי</p><h3>ונוחתים רך</h3><p>המעבר הוא 0.8 שניות. מהר מזה מרגיש כמו הבהוב, ואיטי מזה מרגיש כמו באג.</p><span class="bgz-dot"></span></div>
+    <div><p class="bgz-tag">פרק רביעי</p><h3>ונוחתים רך</h3><p>המעבר הוא 0.8 שניות. מהר מזה מרגיש כמו הבהוב, ואיטי מזה מרגיש כמו באג.</p></div>
   </section>
   <nav class="bgz-rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></nav>
   <div class="bgz-mode" role="group" aria-label="סוג המעבר"><button class="on" data-mode="step">בקפיצה</button><button data-mode="flow">רציף בגלילה</button></div>

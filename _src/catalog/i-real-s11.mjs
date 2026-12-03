@@ -162,6 +162,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .hero h1{max-width:600px}
 .q .hero .lead{color:var(--ink-2)}
 .q .hero{--eb:var(--paper)}
+.q .hero .eyebrow{padding:0;background:none;font-weight:500;font-size:16px}
 .q .ctas{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px;margin-top:8px}
 .q .meta{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:15px;line-height:1.3;color:var(--ink);margin-top:8px}
 .q .meta li{display:flex;align-items:center;gap:8px}

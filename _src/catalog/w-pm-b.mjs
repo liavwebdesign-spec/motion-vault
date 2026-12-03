@@ -389,7 +389,6 @@ export default [
 .sn-bk i:nth-child(4){border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:4px}
 .sn-side{display:grid;gap:14px;align-content:center}
 .sn-st{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.sn-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .sn-card{display:grid;gap:4px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .3s cubic-bezier(.2,.6,.2,1)}
 .sn-card.is-hit{border-color:var(--accent)}
 .sn-lab{font-size:13px;color:var(--muted)}
@@ -413,7 +412,7 @@ export default [
       <div class="sn-bk"><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="sn-side" aria-hidden="true">
-      <div class="sn-st"><i class="sn-dot"></i><span class="sn-sttx">זוהו שלושה שדות</span></div>
+      <div class="sn-st"><span class="sn-sttx">זוהו שלושה שדות</span></div>
       <div class="sn-card is-hit"><span class="sn-lab">ספק</span><span class="sn-val">נגריית אביב בע״מ</span></div>
       <div class="sn-card is-hit"><span class="sn-lab">תאריך החשבונית</span><span class="sn-val">14.10.2026</span></div>
       <div class="sn-card is-hit"><span class="sn-lab">סכום לתשלום</span><span class="sn-val">4,543 ₪</span></div>

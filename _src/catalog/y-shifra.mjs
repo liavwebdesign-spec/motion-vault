@@ -321,7 +321,7 @@ ${K("wl")}
 .wl-scr img.is-p{z-index:1;clip-path:inset(0 0 0 0);transform:none}
 .wl-scr img.is-a{z-index:2;clip-path:inset(0 0 0 0);transform:none}
 .wl-list{list-style:none;margin:0;padding:calc(36vh - 48px) 0}
-.wl-a{display:grid;gap:4px;justify-items:center;text-align:center;padding:clamp(12px,1.4vw,20px) 0;text-decoration:none;color:color-mix(in srgb,var(--ink) 32%,var(--bg));transition:color .4s ${E}}
+.wl-a{display:grid;gap:4px;justify-items:center;text-align:center;padding:clamp(12px,1.4vw,20px) 0;text-decoration:none;color:color-mix(in srgb,var(--ink) 52%,var(--bg));transition:color .4s ${E}}
 .wl-a b{font-size:clamp(30px,4.4vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
 .wl-a span{font-size:15px;font-weight:600;color:var(--muted);opacity:0;transform:translateY(-6px);transition:opacity .4s ${E},transform .4s ${E}}
 .wl-a.is-a{color:var(--ink)}

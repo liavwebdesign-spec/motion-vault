@@ -383,15 +383,12 @@ export default [
 .hm-in{position:relative;display:grid;gap:16px;justify-items:start;max-width:38ch}
 .hm-in::before{content:"";position:absolute;inset:-48px -64px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 96%,transparent) 55%,transparent)}
 .hm-status{display:flex;align-items:center;gap:12px;margin:0;font-size:15px;font-weight:600;color:var(--muted)}
-.hm-dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.hm-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:hm-pulse 2.4s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes hm-pulse{from{transform:scale(1);opacity:.7}to{transform:scale(3);opacity:0}}
 .hm h2{margin:0;font-size:clamp(34px,4.6vw,64px);line-height:1.08;text-wrap:balance}
 .hm-lead{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--muted)}
 .hm-btn{display:inline-flex;align-items:center;padding:14px 28px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;transition:transform .2s cubic-bezier(.2,.6,.2,1)}
 @media (hover:hover) and (pointer:fine){.hm-btn:hover{transform:translateY(-2px)}}
 .hm-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.hm-txt,.hm-cv{transition:none}.hm-dot::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.hm-txt,.hm-cv{transition:none}}
 @media(max-width:767px){.hm{min-height:480px}.hm-in::before{inset:-32px -24px}}`,
   html:`<div class="stage"><section class="hm">
   <div class="hm-art" aria-hidden="true">
@@ -399,7 +396,7 @@ export default [
     <canvas class="hm-cv"></canvas>
   </div>
   <div class="hm-in">
-    <p class="hm-status"><span class="hm-dot" aria-hidden="true"></span>כל המערכות פעילות</p>
+    <p class="hm-status">כל המערכות פעילות</p>
     <h2>ניטור זמינות לאתר ולחנות</h2>
     <p class="hm-lead">בדיקה כל דקה מחמישה אזורים בעולם, והודעה בוואטסאפ ברגע שמשהו משתנה.</p>
     <a class="hm-btn" href="#">להתחיל תקופת ניסיון</a>

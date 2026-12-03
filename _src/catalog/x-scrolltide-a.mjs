@@ -15,9 +15,9 @@ export default [
   note:"**שחזור.** השראה: Scrolltide (1.11.2026), דמות שעוקבת אחרי הסמן. נבנה מאפס: המוצר מודל בלנדר שלנו, והקוד שלנו. **במה זה שונה ממה שיש:** b62 מטה כרטיס שטוח ב-CSS, g67 מסובב תמונה אחת. כאן יש באמת זוויות אחרות של המוצר. **הרשת:** 13 זוויות סיבוב (מ-36 מעלות שמאלה עד 36 ימינה, כל 6) כפול 5 הטיות (מ-12 למטה עד 12 למעלה), רינדור שקוף עם זכוכית שקופה, webp של 600 על 750. סך הכול כ-3 מגה, ולכן נטען רק כשהרכיב מתקרב למסך. **הציור:** קנבס אחד, `drawImage` של התמונה הקרובה למיקום הנוכחי; המיקום נגרר אחרי היעד בהחלקה (`lerp` של 0.08 בכל פריים), כך שגם רשת של 6 מעלות נראית רציפה. **היעד:** מיקום העכבר ביחס למרכז הבקבוק, מנורמל לחצי מסך, ובטלפון גרירה אופקית. אחרי 2.5 שניות בלי תנועה היעד נודד לאט בתנועת שמונה. **הצל** מתחת לבקבוק הוא אליפסה ב-CSS שזזה הפוך לסיבוב. **הלולאה** רצה רק כשהרכיב במסך ונעצרת כשהבקבוק הגיע ליעד. **בלי JS ובהפחתת תנועה:** צילום החזית בלבד, בלי סיבוב. **איך מייצרים למוצר אחר:** התסריט בתיקיית blender מקבל מצב `turn`, תיקייה, רוחב ומספר דגימות; מחליפים את המודל ומריצים. **אסור:** סרטון במקום רצף (קפיצות בגלילה אחורה), או רשת צפופה יותר מכל 4 מעלות (המשקל מוכפל, והעין לא רואה הבדל).",
   libs:[],
   css:`.lu{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);min-height:min(88vh,820px);padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px);border-radius:clamp(20px,2.4vw,32px);background:radial-gradient(120% 90% at 30% 55%,color-mix(in srgb,var(--accent) 10%,var(--bg)),var(--bg) 70%);color:var(--ink);overflow:clip}
-.lu-tx{display:grid;gap:18px;max-width:30rem}
-.lu-k{margin:0;font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
-.lu-tx h1{${H2};font-size:clamp(38px,5vw,72px)}
+.lu-tx{display:grid;gap:18px;max-width:40rem}
+.lu-tx .lu-k{margin:0;font-size:15px;font-weight:700;letter-spacing:.08em;color:color-mix(in srgb,var(--ink) 72%,var(--bg))}
+.lu-tx h1{${H2};font-size:clamp(34px,4vw,58px)}
 .lu-tx p{margin:0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}
 .lu-cta{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .lu-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

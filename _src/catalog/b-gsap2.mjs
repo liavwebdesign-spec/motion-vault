@@ -248,7 +248,7 @@ else{addEventListener("load",first);setTimeout(first,3000)}`,
 .st1,.st2{color:#fff;font-size:var(--fs-demo);font-weight:700;max-width:20ch;padding-inline:var(--gutter)}
 .scene.gsap-live .st1,.scene.gsap-live .st2{position:absolute}
 /* המדיה בגודל הסופי. הגלולה שממנה היא נפתחת היא חיתוך (--pill מ-1 ל-0) ו-scale, בלי להנפיש גובה או רדיוס */
-.smedia{--pill:0;--pill-h:22vw;--pill-r:24px;position:relative;z-index:2;width:60vw;height:82vh;background:linear-gradient(135deg,#7048e8,#22b8cf);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700}
+.smedia{--pill:0;--pill-h:22vw;--pill-r:24px;position:relative;z-index:2;width:60vw;height:82vh;background:var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent-ink);font-size:24px;font-weight:700}
 .scene.gsap-live .smedia{clip-path:inset(calc((100% - var(--pill-h)) / 2 * var(--pill)) 0px round calc(var(--pill-r) + (500vw - var(--pill-r)) * var(--pill)))}
 @media(max-width:767px){.smedia{width:88vw;height:62vh;--pill-h:40vw;--pill-r:20px}}
 /* בלי GSAP ובהפחתת תנועה: בלי נעילה, שתי הכותרות ואז המדיה, זו מתחת לזו */
@@ -330,7 +330,7 @@ else{addEventListener("load",first);setTimeout(first,3000)}`,
 /* הקו באורך הרצועה עצמה, כך שהוא נגמר בתחנה האחרונה בכל מספר תחנות */
 .tline-rail,.tline{position:absolute;top:calc(130px + 8px);inset-inline:0;height:2px}
 .tline-rail{background:#e6e8f2}
-.tline{background:linear-gradient(270deg,#3b5bdb,#22b8cf);transform-origin:100% 50%;will-change:transform}`,
+.tline{background:var(--accent);transform-origin:100% 50%;will-change:transform}`,
   html:`<div class="hwrap"><div class="hcont">
 <div class="tline-rail"></div><div class="tline"></div>
 <div class="step"><div class="dot"></div><h3>אפיון</h3><p>מבינים את העסק</p></div>

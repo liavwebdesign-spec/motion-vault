@@ -19,7 +19,7 @@ export default [
 .zt-front{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
 .zt-front rect{fill:var(--bg)}
 .zt-front text{font-weight:900;font-size:120px;fill:#000;font-family:inherit}
-.zt-hint{position:absolute;bottom:26px;inset-inline:0;text-align:center;font-size:13px;color:var(--muted);display:none}
+.zt-hint{position:absolute;bottom:26px;inset-inline:0;text-align:center;font-size:13px;color:color-mix(in srgb,var(--bg) 64%,var(--ink));display:none}
 .zt.mv-on{height:230vh}
 .zt.mv-on .zt-front,.zt.mv-on .zt-hint{display:block}
 @media(max-width:767px){.zt.mv-on{height:180vh}.zt-front text{font-size:88px}}`,

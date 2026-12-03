@@ -235,6 +235,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .fl-txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .q .incl{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px;margin-top:8px}
 .q .incl li{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.q .incl h3{font-size:17px}
 .q .incl p{font-size:15px;line-height:1.55;color:var(--muted)}
 .q .fl-vis{justify-self:center;width:min(100%,380px)}
 .q .fl-vis .pic{aspect-ratio:5/6}
@@ -439,7 +440,7 @@ const HTML = `<div class="cwrap sk-s12"><div class="q" id="s12-top">
 <section class="sec fleet" id="s12-fleet" aria-labelledby="s12-fl-h"><div class="wrap">
 <div class="fleet-top">
 <div class="fl-txt reveal"><span class="eyebrow">${I.keyS}הצי</span><h2 id="s12-fl-h">שלושה כלי רכב, ובכל אחד כבר יש מיטה ומטבחון</h2><p class="lead">כל רכב נקרא על שם הצבע שלו. בוחרים לפי מספר הישנים, ואת כל השאר אנחנו כבר סידרנו.</p>
-<ul class="incl">${INCL.map(x => `<li>${x[0]}<h4>${x[1]}</h4><p>${x[2]}</p></li>`).join("")}</ul></div>
+<ul class="incl">${INCL.map(x => `<li>${x[0]}<h3>${x[1]}</h3><p>${x[2]}</p></li>`).join("")}</ul></div>
 <div class="fl-vis reveal"><figure class="pic"><img src="${IMG}van-door.webp" width="1000" height="1200" alt="שתי נשים בקמפר לבן עם דלת פתוחה, אחת מחזיקה רדיו קסטות ישן" loading="lazy" decoding="async"></figure></div>
 </div>
 <ul class="vans">${VANS.map(vanHtml).join("")}</ul>

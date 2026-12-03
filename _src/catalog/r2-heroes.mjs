@@ -1269,7 +1269,6 @@ ${FRAME_CSS}
 /* a fact, not decoration: when the next opening is */
 .h27-tag{position:absolute;inset-block-end:20px;inset-inline-start:20px;display:flex;align-items:center;gap:10px;margin:0;padding:10px 16px;border-radius:999px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;
   box-shadow:0 12px 32px -12px color-mix(in srgb,var(--ink) 40%,transparent)}
-.h27-tag i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 @media (prefers-reduced-motion:reduce){.h27-vis,.h27-vis img{transition-duration:.01ms!important;transition-delay:0s!important}}
 /* phone: the face first, as a band; the facts sit in one row */
 @media (max-width:860px){.h27h{grid-template-columns:1fr;gap:20px;min-height:0;padding:72px 20px 28px}
@@ -1293,13 +1292,13 @@ ${FRAME_CSS}
     </div>
     <div class="h27-vis">
       ${PIC("dive/portrait.webp", "מאיה, סטייליסטית, עם משקפי שמש עגולים", { pri: true })}
-      <p class="h27-tag rv"><i aria-hidden="true"></i>פנויה לשתי לקוחות חדשות בנובמבר</p>
+      <p class="h27-tag rv">פנויה לשתי לקוחות חדשות בנובמבר</p>
     </div>
   </section>
 </div>`,
   js:`${REVEAL_JS}
 enter(document.getElementById("h27"));`,
-  note:"כשהעסק הוא אדם אחד, הפנים הם ההוכחה הראשונה, ולכן הדיוקן גדול ובמסך הראשון. השורה הראשונה היא היכרות בקול שלה ובפונט התצוגה, וה-h3 שמתחתיה הוא ההבטחה, כך שהכותרת עדיין אומרת מה מקבלים ולא רק מי זאת. שלוש העובדות הן מספרים עם מילים (שנים, ארונות, משך המפגש) ולא מספור, ואין בהן כרטיסים או קווים. הדיוקן בצורת קשת למעלה, והוא נחשף מלמטה למעלה עם זום עדין; על הדיוקן תווית זמינות, שהיא עובדה ולא קישוט (הנקודה בצבע המותג, בלי הבהוב). בטלפון הדיוקן הופך לרצועה למעלה, עם הפנים במרכז החיתוך, ושני הכפתורים חולקים שורה." + NOTE_TAIL
+  note:"כשהעסק הוא אדם אחד, הפנים הם ההוכחה הראשונה, ולכן הדיוקן גדול ובמסך הראשון. השורה הראשונה היא היכרות בקול שלה ובפונט התצוגה, וה-h3 שמתחתיה הוא ההבטחה, כך שהכותרת עדיין אומרת מה מקבלים ולא רק מי זאת. שלוש העובדות הן מספרים עם מילים (שנים, ארונות, משך המפגש) ולא מספור, ואין בהן כרטיסים או קווים. הדיוקן בצורת קשת למעלה, והוא נחשף מלמטה למעלה עם זום עדין; על הדיוקן תווית זמינות, שהיא עובדה ולא קישוט (טקסט בלבד, בלי נקודה לידו). בטלפון הדיוקן הופך לרצועה למעלה, עם הפנים במרכז החיתוך, ושני הכפתורים חולקים שורה." + NOTE_TAIL
 },
 {
   id:"h29", cat:"hero", name:"הירו המלצה ככותרת", tech:"CSS · JS", status:"מאושר-עין", runway:false,
@@ -1634,11 +1633,9 @@ enter(document.getElementById("h31"));`,
 .h33-list{display:flex;flex-direction:column;gap:2px;margin:0 -14px;padding:0;list-style:none}
 .h33-it{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-size:16px;text-align:start;cursor:pointer;transition:background-color .25s ${E}}
 /* the same small circle as the point on the photo, so the two read as one thing */
-.h33-it::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .25s ${E},background-color .25s ${E}}
 .h33-it b{flex:1;font-weight:600}
 .h33-it span{font-size:15px;color:var(--muted);white-space:nowrap}
 .h33-it.hot,.h33-it[aria-expanded="true"]{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.h33-it.hot::before,.h33-it[aria-expanded="true"]::before{background:var(--accent);opacity:1}
 .h33-it:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* the frame has a fixed shape, so x and y stay plain percent of the photo: --o and --f map them through the crop (object-position 53%).
    Its width also obeys the screen height, so the whole hero fits the first screen */
@@ -1674,7 +1671,7 @@ enter(document.getElementById("h31"));`,
 .h33-card a{align-self:flex-start;margin-top:8px;font-size:15px;font-weight:700;color:inherit;text-underline-offset:4px}
 @keyframes h33-pop{from{opacity:0;translate:-50% 8px}}
 @keyframes h33-in{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.h33-hs,.h33-dot,.h33-hs svg,.h33-it,.h33-it::before{transition-duration:.01ms!important;transition-delay:0s!important}.h33-dot::before,.h33-card{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.h33-hs,.h33-dot,.h33-hs svg,.h33-it{transition-duration:.01ms!important;transition-delay:0s!important}.h33-dot::before,.h33-card{animation:none!important}}
 /* phone: the pitch, then a wider crop around the island (every point moved by the same crop), then the list as two columns;
    the card is a bar across the photo, at the bottom or the top by where its point is */
 @media (max-width:860px){.h33h{grid-template-columns:1fr;gap:20px;padding:72px 20px 24px}
@@ -1685,7 +1682,7 @@ enter(document.getElementById("h31"));`,
   .h33-fr>img{object-position:60% 50%;border-radius:20px}
   .h33-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .h33-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 -10px}
-  .h33-it{flex-wrap:wrap;gap:2px 8px;padding:8px 10px;font-size:14px}.h33-it span{flex-basis:100%;padding-inline-start:16px;font-size:13px}
+  .h33-it{flex-wrap:wrap;gap:2px 8px;padding:8px 10px;font-size:14px}.h33-it span{flex-basis:100%;font-size:13px}
   .h33-card,.h33-spot[data-pos="up"] .h33-card{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:12px 14px;gap:2px;translate:none;animation-name:h33-in}
   .h33-card a{margin-top:4px}
   .h33-spot[data-ph="top"] .h33-card{top:12px;bottom:auto}}`,

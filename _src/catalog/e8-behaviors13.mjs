@@ -88,7 +88,7 @@ export default [
 .pr2-price small{font-size:14px;font-weight:500;color:var(--muted)}
 .pr2-card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px;color:var(--muted)}
 .pr2-card li::before{content:"✓";color:#2b8a3e;font-weight:700;margin-inline-end:8px}
-.pr2-card li.no{opacity:.5}
+.pr2-card li.no{color:var(--muted)}
 .pr2-card li.no::before{content:"✕";color:var(--muted);font-weight:500}
 .pr2-card .gbtn{margin-top:auto;width:100%}
 .pr2-card:not(.best) .gbtn{background:var(--bg);color:var(--ink);border:1px solid var(--line)}

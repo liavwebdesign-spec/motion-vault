@@ -171,7 +171,6 @@ ${OFF_JS}
 .st-list li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-st{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:12px;font-weight:600;white-space:nowrap}
 .st-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 8px 28px color-mix(in srgb,var(--ink) 18%,transparent)}
-.st-chip i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--accent)}
 .st-c1{inset-block-start:16%;inset-inline-end:-28px}
 .st-c2{inset-block-start:54%;inset-inline-start:-28px}
 .st-c3{inset-block-end:-20px;inset-inline-end:14%}
@@ -206,9 +205,9 @@ ${OFF_JS}
 ${ST_ROWS.map(([t, n, s]) => `          <li><time>${t}</time><span>${n}</span><b class="st-st">${s}</b></li>`).join("\n")}
         </ul>
       </div>
-      <span class="st-chip st-c1"><i></i>הזמנה חדשה: 4 סועדים ב-21:00</span>
-      <span class="st-chip st-c2"><i></i>מקדמה של 200 ₪ התקבלה</span>
-      <span class="st-chip st-c3"><i></i>תזכורת נשלחה ל-12 סועדים</span>
+      <span class="st-chip st-c1">הזמנה חדשה: 4 סועדים ב-21:00</span>
+      <span class="st-chip st-c2">מקדמה של 200 ₪ התקבלה</span>
+      <span class="st-chip st-c3">תזכורת נשלחה ל-12 סועדים</span>
     </div>
   </div>
 </section></div>`,

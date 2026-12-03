@@ -87,7 +87,6 @@ export default [
 .h1h .hlead{max-width:46ch}
 .h1-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font-size:14px}
 .h1-trust span{display:inline-flex;align-items:center;gap:8px}
-.h1-trust i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
 .h1-vis{width:min(1000px,100%);margin-top:16px;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 40px 80px color-mix(in srgb,var(--ink) 22%,transparent);
   clip-path:inset(0 0 0 0 round 18px 18px 0 0);transition:clip-path .9s ${E}}
 .open-anim .h1-vis{clip-path:inset(0 0 100% 0 round 18px 18px 0 0);animation:h1v-fs 0s 2.5s forwards}
@@ -105,7 +104,7 @@ export default [
     <h3 class="rv">מספרים שמסבירים את עצמם, ולא דוח שאף אחד לא פותח</h3>
     <p class="hlead rv">ליווי חודשי לבעלי עסקים: תזרים, תמחור והחלטות, בשפה שאפשר להסביר בה לשותף.</p>
     <div class="hcta rv"><a class="hbtn" href="#h1">לשיחת היכרות</a><a class="hbtn ghost" href="#h1">איך זה עובד</a></div>
-    <div class="h1-trust rv"><span><i></i>מלווים 40 חברות</span><span><i></i>דוח חודשי עד ה-10</span><span><i></i>בלי התחייבות לשנה</span></div>
+    <div class="h1-trust rv"><span>מלווים 40 חברות</span><span>דוח חודשי עד ה-10</span><span>בלי התחייבות לשנה</span></div>
     <div class="h1-vis">${IMG("demo-b.jpg", "צילום מהמשרד")}</div>
   </section>
 </div>`,
@@ -291,10 +290,7 @@ enter(document.getElementById("h5"));`,
 .h6-num span{font-size:14px;color:var(--muted)}
 .h6-img{padding:0;min-height:150px}
 .h6-img img{width:100%;height:100%;object-fit:cover;display:block}
-.h6-live{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
-.h6-live i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent);animation:h6p 2.4s ${E} infinite}
-@keyframes h6p{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion:reduce){.h6-live i{animation:none}}
+.h6-live{display:flex;align-items:center;font-size:15px;font-weight:600}
 @media (max-width:860px){.h6h{grid-template-columns:1fr;padding:96px 20px 48px}.h6-main{grid-row:auto;min-height:0;padding:28px}}`,
   html:`${OPEN_GATE}
 <div class="hf">${TOP(true)}
@@ -307,12 +303,12 @@ enter(document.getElementById("h5"));`,
     </div>
     <div class="h6-card h6-num rv"><b>6 דק׳</b><span>זמן ממוצע לבניית סידור שבועי</span></div>
     <div class="h6-card h6-img rv">${IMG("demo-b.jpg", "צילום מהמערכת")}</div>
-    <div class="h6-card rv" style="grid-column:1/-1"><span class="h6-live"><i></i>14 עובדים מסומנים במשמרת עכשיו</span></div>
+    <div class="h6-card rv" style="grid-column:1/-1"><span class="h6-live">14 עובדים מסומנים במשמרת עכשיו</span></div>
   </section>
 </div>`,
   js:`${REVEAL_JS}
 enter(document.getElementById("h6"));`,
-  note:"בנטו נופל כשכל התאים באותו גודל ובאותו סוג תוכן. כאן כל תא הוא סוג אחר: מסר, נתון, צילום, מצב חי, והכרטיס הראשי תופס שתי שורות כדי שתהיה היררכיה ולא רשת. הנקודה הפועמת היא ההבדל בין ״מערכת״ ל״צילום מסך״: היא מרמזת שמשהו קורה עכשיו. היא כבויה ב-reduced-motion. במובייל הכל נערם לעמודה, והכרטיס הראשי מאבד את הגובה הכפוי." + NOTE_TAIL
+  note:"בנטו נופל כשכל התאים באותו גודל ובאותו סוג תוכן. כאן כל תא הוא סוג אחר: מסר, נתון, צילום, מצב חי, והכרטיס הראשי תופס שתי שורות כדי שתהיה היררכיה ולא רשת. ההבדל בין ״מערכת״ ל״צילום מסך״ הוא נתון שמנוסח בהווה (״מסומנים במשמרת עכשיו״), בלי נקודה פועמת לידו. במובייל הכל נערם לעמודה, והכרטיס הראשי מאבד את הגובה הכפוי." + NOTE_TAIL
 },
 {
   id:"h7", cat:"hero", name:"הירו עם שאלון ניתוב", tech:"CSS · JS", status:"ממתין", runway:false,
@@ -334,8 +330,7 @@ enter(document.getElementById("h6"));`,
 /* reduced motion: the swap is a plain fade, no slide */
 @media (prefers-reduced-motion:reduce){.h7h.swapping .h7-swap>*{transform:none}}
 .h7-list{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
-.h7-list li{display:flex;align-items:center;gap:8px}
-.h7-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.h7-list li{display:flex;align-items:center}
 /* phone: the question takes its own line, so the two answers sit side by side at the same width */
 @media (max-width:760px){.h7h{padding:96px 20px 48px;gap:24px}.h7-q p{flex-basis:100%}.h7-opt{flex:1 1 40%}}`,
   html:`${OPEN_GATE}

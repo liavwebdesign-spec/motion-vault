@@ -88,7 +88,7 @@ function detail(slot, bay) {
     g = [["הספק זמין", `עד ${MAXKW} קילוואט`], ["החשבון", `על שם דירה ${b.apt}`], ["עלות", "רק אחרי טעינה"]];
     note = "כשרכב יתחבר, העמדה תקבל חלק מההספק של הבניין, לפי מי שכבר בטעינה.";
   }
-  return `<div class="d-head"><span class="kick"><i></i>חניה ${b.n} · דירה ${b.apt} · ${s.t}</span><span class="dchip">${chip}</span></div>`
+  return `<div class="d-head"><span class="kick">חניה ${b.n} · דירה ${b.apt} · ${s.t}</span><span class="dchip">${chip}</span></div>`
     + `<p class="d-big">${big}</p><p class="d-sub">${sub}</p>`
     + `<dl class="d-grid">${g.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>`
     + `<p class="d-note">${note}</p>`;
@@ -144,7 +144,6 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .t-p{font-size:16px;line-height:1.55;color:var(--muted);max-width:56ch}
 .q .micro{font-size:13px;line-height:1.45;color:var(--muted)}
 .q .kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;line-height:1.3;color:var(--muted)}
-.q .kick i{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
 .q .stat{font-size:clamp(56px,6.4cqi,96px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .q .unit{font-size:clamp(18px,1.6cqi,22px);line-height:1.2;font-weight:600}
 .q .ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
@@ -223,10 +222,8 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .tile.h2{grid-row:span 2}
 .q .tile.ink{background:var(--ink);color:#fff}
 .q .tile.ink .kick,.q .tile.ink .micro,.q .tile.ink .t-p{color:var(--on-ink)}
-.q .tile.ink .kick i{background:var(--acc-on-ink)}
 .q .tile.acc{background:var(--acc);color:#fff}
 .q .tile.acc .kick,.q .tile.acc .micro,.q .tile.acc .t-p{color:#fff}
-.q .tile.acc .kick i{background:#fff}
 .q .tile.soft{background:var(--soft)}
 @media (hover:hover) and (pointer:fine){
 .q .tile.card:not(.ink):not(.acc):not(.soft):not(.t-photo):not(.bay):hover{transform:translateY(-2px);box-shadow:var(--shadow)}
@@ -270,6 +267,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .t-chart .t-p b{font-weight:600;color:var(--ink)}
 .q .t-cta{justify-content:space-between;align-items:flex-start}
 .q .t-cta h3{max-width:12ch}
+.q .t-cta h2{max-width:12ch;font-size:clamp(19px,1.7cqi,24px);line-height:1.3}
 .q .t-cta .t-p{font-size:15px;line-height:1.45}
 .q .t-cta .btn{white-space:normal;text-align:center;line-height:1.2;padding:10px 20px;max-width:100%}
 /* מספרים על הקרקע */
@@ -377,8 +375,6 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .t-sup{justify-content:space-between}
 .q .sup-big{display:flex;align-items:center;gap:10px;font-size:clamp(18px,1.6cqi,22px);line-height:1.25;font-weight:600}
 .q .nw{white-space:nowrap}
-.q .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
-.q .dot.on{background:var(--acc)}
 /* בדיקת בניין: בלוק שקט, והצילום עולה מעל הלוח */
 .q .visit{padding:0 var(--gut) var(--sec)}
 .q .offer.sec{padding-bottom:calc(var(--sec) * .5 + var(--lift))}
@@ -488,28 +484,28 @@ const HTML = `<div class="cwrap sk-s10"><div class="q" id="s10-top">
 <main id="s10-main">
 
 <section class="hero" id="s10-how" aria-labelledby="s10-h1"><div class="board">
-<article class="tile card t-hero w2 h2 oi" style="--i:0"><span class="kick"><i></i>עמדות טעינה לבניינים משותפים</span>
+<article class="tile card t-hero w2 h2 oi" style="--i:0"><span class="kick">עמדות טעינה לבניינים משותפים</span>
 <div class="body"><h1 id="s10-h1">עמדת טעינה לכל חניה, וכל דייר משלם על מה שהטעין</h1>
 <p class="lead">אנחנו מתכננים את החשמל בבניין, מתקינים עמדה ליד כל חניה ומחייבים כל דייר לפי הצריכה שלו. הוועד לא צריך לנהל כלום.</p>
 <div class="ctas"><a class="btn" href="#s10-visit">לבדוק את הבניין שלי</a><a class="lnk" href="#s10-lot">איך זה עובד${I.arrow}</a></div></div></article>
 <figure class="tile card t-photo h2 oi" style="--i:1"><img src="${IMG}resident.webp" width="1100" height="1650" alt="דיירת מדברת בטלפון ליד רכב לבן שמחובר לעמדת טעינה, בכניסה לבניין מגורים" fetchpriority="high" decoding="async"><figcaption class="cap">מחברים בערב, והחשבון מחכה בסוף החודש</figcaption></figure>
-<article class="tile card ink t-num oi" style="--i:2"><span class="kick"><i></i>מהחתימה לטעינה</span>
+<article class="tile card ink t-num oi" style="--i:2"><span class="kick">מהחתימה לטעינה</span>
 <p class="fig"><span class="stat">7</span><span class="unit">ימי עבודה</span></p>
 <p class="t-p">מההצעה החתומה ועד הטעינה הראשונה, בבניין עם לוח חשמל תקין</p><p class="micro">נתון לדוגמה</p></article>
-<article class="tile card t-live oi" style="--i:3"><span class="kick"><i></i>החניון עכשיו</span>
+<article class="tile card t-live oi" style="--i:3"><span class="kick">החניון עכשיו</span>
 <div class="lv-big"><b data-live-n>${DS.nC}</b><span data-live-t>מתוך 6 עמדות בטעינה</span></div>
 <div class="pips" data-live-pips role="img" aria-label="מצב שש העמדות בבניין לדוגמה">${pips(DEFAULT_SLOT)}</div>
 <p class="micro">בניין לדוגמה, נתוני הדגמה</p></article>
 <figure class="tile card t-quote w2 oi" style="--i:4">${I.chatL}<blockquote>אחרי שנתיים של דיונים בוועד, העמדה הותקנה בשבוע. בסוף החודש מגיע דף אחד עם כל טעינה, ואף אחד לא צריך לרדוף אחרי כסף.</blockquote>
 <figcaption><b>דנה אפשטיין</b><span>דיירת בבניין לדוגמה · ציטוט להדגמה</span></figcaption></figure>
-<article class="tile card t-chart oi" style="--i:5"><span class="kick"><i></i>צריכה בבניין, לפי יום</span>
+<article class="tile card t-chart oi" style="--i:5"><span class="kick">צריכה בבניין, לפי יום</span>
 <div><div class="bars" role="img" aria-label="צריכה בקוט״ש לפי יום, ראשון עד שבת: 118, 132, 141, 127, 109, 62, 71">${bars}</div><div class="wk" aria-hidden="true">${wlabels}</div></div>
 <p class="t-p">ביום שלישי נטענו הכי הרבה: <b class="nw">141 קוט״ש</b>. נתוני דוגמה, שבוע אחד.</p></article>
-<article class="tile card acc t-cta oi" style="--i:6"><h3>כמה חניות יש בבניין שלכם?</h3><p class="t-p">בדיקה ראשונית תוך יום עבודה, בלי התחייבות</p><a class="btn on-acc sm" href="#s10-visit">מתחילים${I.arrow}</a></article>
+<article class="tile card acc t-cta oi" style="--i:6"><h2>כמה חניות יש בבניין שלכם?</h2><p class="t-p">בדיקה ראשונית תוך יום עבודה, בלי התחייבות</p><a class="btn on-acc sm" href="#s10-visit">מתחילים${I.arrow}</a></article>
 </div></section>
 
 <section class="proof" aria-label="מספרים"><div class="wrap">
-<span class="kick reveal"><i></i>בבניינים שכבר מחוברים</span>
+<span class="kick reveal">בבניינים שכבר מחוברים</span>
 <div class="nums">
 <div class="num reveal" style="--i:0"><b><span data-count="112">112</span></b><span>בניינים מחוברים</span></div>
 <div class="num reveal" style="--i:1"><b><span data-count="1840">1,840</span></b><span>עמדות פעילות</span></div>
@@ -520,13 +516,13 @@ const HTML = `<div class="cwrap sk-s10"><div class="q" id="s10-top">
 
 <section class="lot sec" id="s10-lot" aria-labelledby="s10-lot-h">
 <div class="lot-head">
-<div class="head reveal"><span class="kick"><i></i>החניון החי</span><h2 id="s10-lot-h">החניון של בניין אחד, בארבע שעות ביום</h2><p class="lead">ללוח החשמל של הבניין יש הספק אחד לטעינה. המערכת מחלקת אותו בין מי שמחובר באותו רגע. בחרו שעה, ולחצו על חניה כדי לראות מה קורה בה.</p></div>
+<div class="head reveal"><span class="kick">החניון החי</span><h2 id="s10-lot-h">החניון של בניין אחד, בארבע שעות ביום</h2><p class="lead">ללוח החשמל של הבניין יש הספק אחד לטעינה. המערכת מחלקת אותו בין מי שמחובר באותו רגע. בחרו שעה, ולחצו על חניה כדי לראות מה קורה בה.</p></div>
 <div class="tctl reveal"><span class="micro" id="s10-tctl">שעה ביום</span><div class="tseg" role="group" aria-labelledby="s10-tctl">${SLOTS.map((s, i) => `<button type="button" data-slot="${i}" aria-pressed="${i === DEFAULT_SLOT}">${s.t}<small>${s.nm}</small></button>`).join("")}</div></div>
 </div>
 <div class="board lot" data-lot>
 <section class="tile card ink t-detail w2 h2 reveal" style="--i:0" aria-label="פירוט החניה שנבחרה"><div class="d-wrap" data-detail aria-live="polite">${detail(DEFAULT_SLOT, DEFAULT_BAY)}</div></section>
 ${[0, 1, 2, 3].map(i => bayHtml(DS.bays[i], i % 2 + 1, i === DEFAULT_BAY, true)).join("")}
-<section class="tile card t-power w2 reveal" style="--i:1" aria-label="חלוקת ההספק של הבניין"><div class="pw-txt"><span class="kick"><i></i>הספק הבניין</span><p class="pw-big"><b data-pw-used>${num(DS.used)}</b><span>מתוך ${CAP} קילוואט בשימוש</span></p><p class="t-p">הבניין מקצה ${CAP} קילוואט לטעינה, והמערכת מחלקת אותם בין מי שמחובר. כך הלוח לא מתפרק, ואף אחד לא מתעורר לרכב ריק.</p></div>
+<section class="tile card t-power w2 reveal" style="--i:1" aria-label="חלוקת ההספק של הבניין"><div class="pw-txt"><span class="kick">הספק הבניין</span><p class="pw-big"><b data-pw-used>${num(DS.used)}</b><span>מתוך ${CAP} קילוואט בשימוש</span></p><p class="t-p">הבניין מקצה ${CAP} קילוואט לטעינה, והמערכת מחלקת אותם בין מי שמחובר. כך הלוח לא מתפרק, ואף אחד לא מתעורר לרכב ריק.</p></div>
 <div class="pw-bars" data-pw-bars role="img" aria-label="הספק לכל חניה, בקילוואט">${pbars}</div></section>
 ${[4, 5].map(i => bayHtml(DS.bays[i], i % 2 + 1, i === DEFAULT_BAY, true)).join("")}
 </div>
@@ -534,30 +530,30 @@ ${[4, 5].map(i => bayHtml(DS.bays[i], i % 2 + 1, i === DEFAULT_BAY, true)).join(
 </section>
 
 <section class="breath" aria-labelledby="s10-br-h"><div class="br-in">
-<div class="br-txt reveal"><span class="kick"><i></i>אחריות</span><h2 id="s10-br-h">הוועד לא צריך להבין חשמל, מספיק שיהיה מי שאחראי</h2><p class="lead">כל עמדה מותקנת על ידי חשמלאי מוסמך ומחוברת למונה משלה. אם משהו מפסיק לעבוד, מתקשרים אלינו ולא לוועד.</p><a class="lnk" href="#s10-offer">מה כלול בהתקנה${I.arrow}</a></div>
+<div class="br-txt reveal"><span class="kick">אחריות</span><h2 id="s10-br-h">הוועד לא צריך להבין חשמל, מספיק שיהיה מי שאחראי</h2><p class="lead">כל עמדה מותקנת על ידי חשמלאי מוסמך ומחוברת למונה משלה. אם משהו מפסיק לעבוד, מתקשרים אלינו ולא לוועד.</p><a class="lnk" href="#s10-offer">מה כלול בהתקנה${I.arrow}</a></div>
 <figure class="br-pic reveal" style="--i:1"><img src="${IMG}lot-paint.webp" width="1600" height="1067" alt="סימון חניה לרכב חשמלי, מצויר בלבן על אספלט שחור" loading="lazy" decoding="async"></figure>
 </div></section>
 
 <section class="offer sec" id="s10-offer" aria-labelledby="s10-of-h">
-<div class="wrap"><div class="head reveal"><span class="kick"><i></i>מה כלול</span><h2 id="s10-of-h">מחיר אחד לעמדה, בלי הפתעות לוועד</h2><p class="lead">מה משלמים בהתקנה, מה משלמים כל חודש, ומה לא משלמים בכלל.</p></div></div>
+<div class="wrap"><div class="head reveal"><span class="kick">מה כלול</span><h2 id="s10-of-h">מחיר אחד לעמדה, בלי הפתעות לוועד</h2><p class="lead">מה משלמים בהתקנה, מה משלמים כל חודש, ומה לא משלמים בכלל.</p></div></div>
 <div class="board">
-<article class="tile card ink t-price w2 h2 reveal" style="--i:0"><span class="kick"><i></i>לכל עמדה</span>
+<article class="tile card ink t-price w2 h2 reveal" style="--i:0"><span class="kick">לכל עמדה</span>
 <div class="price-row"><span class="stat">3,900 ₪</span><span class="unit">התקנה חד פעמית</span></div>
 <p class="plus">ועוד 29 ₪ לחודש על ניהול, חיוב לדייר ותמיכה</p>
 <ul class="ticks">${li(I.check, "בדיקת לוח ותשתית")}${li(I.check, "עמדה עם מונה מובנה")}${li(I.check, "התקנה על ידי חשמלאי מוסמך")}${li(I.check, "אחריות לשנתיים")}</ul>
 <div class="foot"><a class="btn inv" href="#s10-visit">לקבל הצעה לבניין</a><span class="micro">מחירי דוגמה, כולל מע״מ</span></div></article>
-<article class="tile card t-step reveal" style="--i:1"><span class="kick"><i></i>שלב 1</span><h3>בדיקת תשתית</h3><p class="t-p">חשמלאי מגיע, בודק את הלוח ואת הקו ומוסר דוח כתוב. בלי עלות ובלי התחייבות.</p></article>
+<article class="tile card t-step reveal" style="--i:1"><span class="kick">שלב 1</span><h3>בדיקת תשתית</h3><p class="t-p">חשמלאי מגיע, בודק את הלוח ואת הקו ומוסר דוח כתוב. בלי עלות ובלי התחייבות.</p></article>
 <figure class="tile card t-photo reveal" style="--i:2"><img src="${IMG}install.webp" width="1200" height="1067" alt="חשמלאי עם משקפי מגן מחבר כבלים בקופסת חיבורים על קיר לבן" loading="lazy" decoding="async"><figcaption class="cap">בדיקת הלוח לפני ההצעה</figcaption></figure>
-<article class="tile card soft t-num reveal" style="--i:1"><span class="kick"><i></i>עד ההצעה</span><p class="fig"><span class="stat">3</span><span class="unit">ימים</span></p><p class="t-p">עד שההצעה הכתובה מגיעה לוועד</p><p class="micro">נתון לדוגמה</p></article>
-<article class="tile card t-step reveal" style="--i:2"><span class="kick"><i></i>שלב 2</span><h3>הצעה כתובה לוועד</h3><p class="t-p">מסמך אחד: מה מותקן, מי משלם, ומה קורה כשדייר עובר דירה.</p></article>
-<article class="tile card t-gives w2 reveal" style="--i:0"><span class="kick"><i></i>מה הדייר מקבל</span><ul class="gives">${li(I.receipt, "דף חודשי עם כל טעינה והסכום שלה")}${li(I.bell, "הודעה בטלפון כשהטעינה נגמרת")}${li(I.wallet, "חשבון על שמו, בלי להעביר כסף דרך הוועד")}</ul></article>
-<article class="tile card soft t-sup reveal" style="--i:1"><span class="kick"><i></i>תמיכה בוואטסאפ</span><p class="sup-big"><span class="dot on" data-sup-dot></span><span data-sup-t>עונים עכשיו</span></p><p class="t-p">ראשון עד חמישי <span class="nw">08:00 עד 20:00</span>, שישי עד <span class="nw">13:00</span></p></article>
+<article class="tile card soft t-num reveal" style="--i:1"><span class="kick">עד ההצעה</span><p class="fig"><span class="stat">3</span><span class="unit">ימים</span></p><p class="t-p">עד שההצעה הכתובה מגיעה לוועד</p><p class="micro">נתון לדוגמה</p></article>
+<article class="tile card t-step reveal" style="--i:2"><span class="kick">שלב 2</span><h3>הצעה כתובה לוועד</h3><p class="t-p">מסמך אחד: מה מותקן, מי משלם, ומה קורה כשדייר עובר דירה.</p></article>
+<article class="tile card t-gives w2 reveal" style="--i:0"><span class="kick">מה הדייר מקבל</span><ul class="gives">${li(I.receipt, "דף חודשי עם כל טעינה והסכום שלה")}${li(I.bell, "הודעה בטלפון כשהטעינה נגמרת")}${li(I.wallet, "חשבון על שמו, בלי להעביר כסף דרך הוועד")}</ul></article>
+<article class="tile card soft t-sup reveal" style="--i:1"><span class="kick">תמיכה בוואטסאפ</span><p class="sup-big"><span data-sup-t>עונים עכשיו</span></p><p class="t-p">ראשון עד חמישי <span class="nw">08:00 עד 20:00</span>, שישי עד <span class="nw">13:00</span></p></article>
 <article class="tile card acc t-cta reveal" style="--i:2"><h3>מתחילים בבדיקת תשתית</h3><p class="t-p">היא בלי עלות</p><a class="btn on-acc sm" href="#s10-visit">לבדיקה${I.arrow}</a></article>
 </div></section>
 
 <section class="visit" id="s10-visit" data-cta-end aria-labelledby="s10-vs-h"><div class="vpanel reveal">
 <div class="v-body">
-<div class="head"><span class="kick"><i></i>בדיקת בניין</span><h2 id="s10-vs-h">בודקים את הבניין שלכם</h2><p class="lead">משאירים שם וטלפון ואומרים כמה חניות יש. חוזרים אליכם תוך יום עבודה עם תשובה על הלוח, על ההספק ועל המחיר.</p></div>
+<div class="head"><span class="kick">בדיקת בניין</span><h2 id="s10-vs-h">בודקים את הבניין שלכם</h2><p class="lead">משאירים שם וטלפון ואומרים כמה חניות יש. חוזרים אליכם תוך יום עבודה עם תשובה על הלוח, על ההספק ועל המחיר.</p></div>
 <form class="form" novalidate>
 <div class="row">
 <div class="fld"><label for="s10-name">שם מלא</label><input class="in" id="s10-name" name="name" autocomplete="name" required aria-describedby="s10-name-m"><span class="msg" id="s10-name-m">${I.alert}איך נקרא לכם?</span></div>
@@ -612,7 +608,7 @@ function ft(m){var h=Math.floor(m/60),mm=m%60;return(h<10?"0":"")+h+":"+(mm<10?"
 var h=HRS[n.d],open=!!h&&n.m>=h[0]&&n.m<h[1],txt;
 if(open){txt="עונים עכשיו, עד "+ft(h[1])}else{var k,dd,hh;for(k=0;k<8;k++){dd=(n.d+k)%7;hh=HRS[dd];if(hh&&(k>0||n.m<hh[0]))break}
 txt="חוזרים "+(k===0?"היום":k===1?"מחר":"ביום "+DAY[dd])+" ב-"+ft(HRS[dd][0])}
-var st=$("[data-sup-t]"),sd=$("[data-sup-dot]");if(st)st.textContent=txt;if(sd)sd.classList.toggle("on",open);
+var st=$("[data-sup-t]");if(st)st.textContent=txt;
 var hour=Math.floor(n.m/60),si=hour>=5&&hour<11?0:hour>=11&&hour<17?1:hour>=17&&hour<22?2:hour===22&&n.m%60<30?2:3;
 var S=LOT.slots[si],ln=$("[data-live-n]"),pp=$("[data-live-pips]");
 if(ln&&pp&&si!==${DEFAULT_SLOT}){ln.textContent=S.nC;pp.innerHTML=S.bays.map(function(b){return'<i class="pip is-'+b.c+'"></i>'}).join("")}}

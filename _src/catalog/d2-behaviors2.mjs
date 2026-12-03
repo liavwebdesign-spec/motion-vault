@@ -9,7 +9,6 @@ export default [
 .hud-sec:nth-child(odd){background:var(--card)}
 /* בלי ריווח אותיות על העברית («על המסך»); רק המספר מקבל ריווח */
 .hud{position:fixed;bottom:22px;left:22px;z-index:60;display:flex;align-items:center;gap:12px;background:#111;color:#fff;border-radius:999px;padding:10px 16px;font-size:12px;letter-spacing:0;opacity:0;visibility:hidden}
-.hud i{width:6px;height:6px;border-radius:50%;background:#c6ff4a}
 .hud b{font-variant-numeric:tabular-nums;font-weight:600;display:inline-block;min-width:3ch;text-align:left;direction:ltr;letter-spacing:.08em}`,
   html:`<div class="hud-wrap">
   <section class="hud-sec" data-n="001">סקשן ראשון</section>
@@ -18,7 +17,7 @@ export default [
   <section class="hud-sec" data-n="004">סקשן רביעי</section>
   <section class="hud-sec" data-n="005">סקשן חמישי</section>
 </div>
-<div class="hud" aria-hidden="true">על המסך <i></i> <b>000</b></div>`,
+<div class="hud" aria-hidden="true">על המסך <b>000</b></div>`,
   js:`(function(){
   // בלי הספרייה התג פשוט לא מופיע: הוא אינדיקטור בלבד, והכותרות עצמן נושאות את המידע
   if(typeof gsap==="undefined"||typeof ScrollTrigger==="undefined")return;

@@ -92,7 +92,7 @@ export default [
   when:"מסעדות, קליניקות, נדל\"ן, אולמות, סטודיו, חנויות. בכל אתר שיש בו תמונות שאנשים ירצו לראות גדול.",
   libs:[],
   css:`.gl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-inline:var(--gutter)}
-.gl button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;aspect-ratio:1;position:relative}
+.gl button{border:0;padding:0;font:inherit;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;aspect-ratio:1;position:relative}
 .gl .ph{position:absolute;inset:0;border-radius:0;font-size:22px;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
 /* הזום רק בעכבר (אחרת נתקע אחרי נגיעה) ורק בלי העדפת תנועה מופחתת */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference){.gl button:hover .ph{transform:scale(1.06)}}

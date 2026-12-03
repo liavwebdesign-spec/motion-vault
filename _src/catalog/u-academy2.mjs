@@ -44,7 +44,6 @@ export default [
 .bn-bar{height:var(--ph);display:flex;justify-content:center}
 .bn-bar-in{width:var(--pw);display:flex;align-items:center;justify-content:space-between;padding-inline:20px 6px}
 .bn-where{display:flex;align-items:center;gap:8px;min-width:0;height:24px;overflow:hidden;font-size:15px;font-weight:600}
-.bn-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .bn-label{display:block;white-space:nowrap}
 .bn-label.roll{animation:bn-roll .4s cubic-bezier(.2,.6,.2,1)}
 @keyframes bn-roll{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
@@ -77,7 +76,7 @@ export default [
           <a class="bn-cta" href="#bn-s5" style="--i:4">לתיאום פגישת היכרות</a>
         </div>
         <div class="bn-bar"><div class="bn-bar-in">
-          <span class="bn-where"><span class="bn-dot" aria-hidden="true"></span><span class="bn-label">ראשי</span></span>
+          <span class="bn-where"><span class="bn-label">ראשי</span></span>
           <button class="bn-btn" type="button" aria-expanded="false" aria-controls="bn-card" aria-label="פתיחת התפריט"><i></i><i></i></button>
         </div></div>
       </div>
@@ -150,7 +149,7 @@ export default [
 .sa-q{display:flex;align-items:baseline;gap:16px;width:100%;padding:10px 0;margin-block:-10px;border:0;background:none;font:inherit;color:inherit;text-align:start;cursor:pointer}
 .sa-q:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:6px}
 .sa-n{flex:none;width:24px;font-size:15px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;transition:color .35s}
-.sa-t{font-size:clamp(22px,2vw,34px);font-weight:600;line-height:1.15;color:color-mix(in srgb,var(--ink) 40%,var(--bg));transition:color .4s cubic-bezier(.2,.6,.2,1)}
+.sa-t{font-size:clamp(22px,2vw,34px);font-weight:600;line-height:1.15;color:color-mix(in srgb,var(--ink) 52%,var(--bg));transition:color .4s cubic-bezier(.2,.6,.2,1)}
 .sa-item.on .sa-t{color:var(--ink)}
 .sa-item.on .sa-n{color:var(--ink)}
 /* הפס הוא המידע (כמה נשאר מהשלב), לא קישוט: הוא קיים רק מתחת לשלב הפתוח. מתחת לכל שלב הוא היה ארבעה קווים ברצף */

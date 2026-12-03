@@ -214,7 +214,7 @@ export default [
    נכנסת מתחתיה והטקסט נראה כאילו הוא חופף להירו. --fu-bar נמדד מהתפריט עצמו ב-JS. */
 .fu-body{padding:calc(var(--fu-bar,92px) + clamp(30px,6vw,80px)) var(--gutter) 20vh;
   max-width:min(760px,92vw);margin-inline:auto}
-.fu-body h3{font-size:clamp(22px,3vw,36px);margin:0 0 12px}
+.fu-body h2{font-size:clamp(22px,3vw,36px);margin:0 0 12px}
 .fu-body p{color:var(--muted);font-size:17px;line-height:1.8;margin:0 0 22px}
 @media(max-width:700px){.fu-links{display:none}}`,
   html:`<div class="fu-scope">
@@ -229,7 +229,7 @@ export default [
   </div>
   <div class="fu-gap"></div>
   <div class="fu-body">
-    <h3>מה קורה כאן</h3>
+    <h2>מה קורה כאן</h2>
     <p>הירו לא נעלם ולא מוחלף בתפריט אחר. אותו אלמנט מתכווץ עד לגובה רצועה, והכותרת יוצאת ממנו תוך כדי. זה מה שגורם למעבר להרגיש כמו תנועה אחת ולא כמו שני מצבים.</p>
     <p>הגובה הסופי נמדד מהתפריט עצמו ולא מוזן כמספר קבוע, ולכן זה מחזיק גם כשמשנים לוגו, פונט או ריפוד.</p>
     <p>גלול חזרה למעלה כדי לראות את זה נפתח בחזרה.</p>

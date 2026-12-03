@@ -16,7 +16,7 @@ export default [
 .stk-card:nth-child(2){background:var(--accent);color:var(--accent-ink)}
 .stk-card:nth-child(3){background:#0b7285}
 .stk-card:nth-child(4){background:#c2255c}
-.stk-num{font-size:13px;letter-spacing:.16em;opacity:.7}
+.stk-num{font-size:13px;letter-spacing:.16em;opacity:.9}
 .stk-card h3{font-size:clamp(26px,3.4vw,52px);margin:14px 0 10px;font-weight:800;max-width:20ch}
 .stk-card p{margin:0;max-width:52ch;font-size:clamp(15px,1.4vw,18px);line-height:1.6;opacity:.86}
 .stk-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;font-size:14px;opacity:.85}

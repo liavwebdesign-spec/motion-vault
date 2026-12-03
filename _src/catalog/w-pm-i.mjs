@@ -37,9 +37,7 @@ export default [
 .fl-bob{display:block}
 .fl-chip{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:600;white-space:nowrap;
   box-shadow:0 10px 24px -14px color-mix(in oklab,var(--ink) 50%,transparent)}
-.fl-chip i{display:block;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .fl-chip.is-acc{background:var(--accent);color:var(--accent-ink)}
-.fl-chip.is-acc i{background:var(--accent-ink)}
 .fl-far .fl-chip{padding:6px 12px;font-size:13px}
 .fl-near .fl-chip{padding:14px 24px;font-size:19px}
 .fl-ph{display:block;width:calc(var(--w) * var(--k));aspect-ratio:var(--ar);border-radius:16px;overflow:hidden;background:var(--card);
@@ -63,23 +61,23 @@ export default [
   html:`<div class="stage"><section class="fl">
   <div class="fl-layers" aria-hidden="true">
     <div class="fl-layer fl-far">
-      <span class="fl-it" style="--x:38%;--y:4%;--mx:38%;--my:3%;--r:-3deg"><span class="fl-bob"><span class="fl-chip"><i></i>עוגיות שוקולד</span></span></span>
-      <span class="fl-it fl-m0" style="--x:64%;--y:10%;--r:4deg"><span class="fl-bob"><span class="fl-chip"><i></i>לחמניות</span></span></span>
-      <span class="fl-it fl-m0" style="--x:9%;--y:88%;--r:3deg"><span class="fl-bob"><span class="fl-chip"><i></i>פוקאצ׳ה</span></span></span>
-      <span class="fl-it fl-m0" style="--x:46%;--y:92%;--r:-3deg"><span class="fl-bob"><span class="fl-chip"><i></i>עוגת גבינה</span></span></span>
+      <span class="fl-it" style="--x:38%;--y:4%;--mx:38%;--my:3%;--r:-3deg"><span class="fl-bob"><span class="fl-chip">עוגיות שוקולד</span></span></span>
+      <span class="fl-it fl-m0" style="--x:64%;--y:10%;--r:4deg"><span class="fl-bob"><span class="fl-chip">לחמניות</span></span></span>
+      <span class="fl-it fl-m0" style="--x:9%;--y:88%;--r:3deg"><span class="fl-bob"><span class="fl-chip">פוקאצ׳ה</span></span></span>
+      <span class="fl-it fl-m0" style="--x:46%;--y:92%;--r:-3deg"><span class="fl-bob"><span class="fl-chip">עוגת גבינה</span></span></span>
     </div>
     <div class="fl-layer fl-mid">
       <span class="fl-it" style="--x:14%;--y:8%;--mx:6%;--my:4%;--r:4deg"><span class="fl-bob"><span class="fl-ph" style="--w:168px;--ar:4/3"><img src="../assets/media/real/s14/cafe-window.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async"></span></span></span>
       <span class="fl-it" style="--x:76%;--y:66%;--mx:62%;--my:80%;--r:-5deg"><span class="fl-bob"><span class="fl-ph" style="--w:176px;--ar:6/5"><img src="../assets/media/real/s14/hero-bread.webp" alt="" width="1600" height="1333" loading="lazy" decoding="async"></span></span></span>
-      <span class="fl-it" style="--x:5%;--y:30%;--mx:36%;--my:13%;--r:-5deg"><span class="fl-bob"><span class="fl-chip is-acc"><i></i>לחם מחמצת</span></span></span>
-      <span class="fl-it" style="--x:27%;--y:82%;--mx:34%;--my:86%;--r:3deg"><span class="fl-bob"><span class="fl-chip"><i></i>קרואסון חמאה</span></span></span>
-      <span class="fl-it fl-m0" style="--x:62%;--y:86%;--r:-4deg"><span class="fl-bob"><span class="fl-chip is-acc"><i></i>חלה בשישי</span></span></span>
-      <span class="fl-it fl-m0" style="--x:81%;--y:50%;--r:3deg"><span class="fl-bob"><span class="fl-chip"><i></i>בורקס גבינה</span></span></span>
+      <span class="fl-it" style="--x:5%;--y:30%;--mx:36%;--my:13%;--r:-5deg"><span class="fl-bob"><span class="fl-chip is-acc">לחם מחמצת</span></span></span>
+      <span class="fl-it" style="--x:27%;--y:82%;--mx:34%;--my:86%;--r:3deg"><span class="fl-bob"><span class="fl-chip">קרואסון חמאה</span></span></span>
+      <span class="fl-it fl-m0" style="--x:62%;--y:86%;--r:-4deg"><span class="fl-bob"><span class="fl-chip is-acc">חלה בשישי</span></span></span>
+      <span class="fl-it fl-m0" style="--x:81%;--y:50%;--r:3deg"><span class="fl-bob"><span class="fl-chip">בורקס גבינה</span></span></span>
     </div>
     <div class="fl-layer fl-near">
       <span class="fl-it" style="--x:3%;--y:50%;--mx:4%;--my:77%;--r:-6deg"><span class="fl-bob"><span class="fl-ph" style="--w:240px;--ar:5/4"><img src="../assets/media/real/s14/croissants.webp" alt="" width="1250" height="1000" loading="lazy" decoding="async"></span></span></span>
       <span class="fl-it" style="--x:79%;--y:6%;--mx:70%;--my:2%;--r:5deg"><span class="fl-bob"><span class="fl-ph" style="--w:200px;--ar:5/6"><img src="../assets/media/real/s14/baker-hands.webp" alt="" width="1100" height="1320" loading="lazy" decoding="async"></span></span></span>
-      <span class="fl-it fl-m0" style="--x:86%;--y:84%;--r:-3deg"><span class="fl-bob"><span class="fl-chip"><i></i>קפה שחור</span></span></span>
+      <span class="fl-it fl-m0" style="--x:86%;--y:84%;--r:-3deg"><span class="fl-bob"><span class="fl-chip">קפה שחור</span></span></span>
     </div>
   </div>
   <div class="fl-in">
@@ -156,7 +154,7 @@ export default [
 .pf-in{position:relative;display:grid;gap:16px;justify-items:start;max-width:min(40ch,100%)}
 .pf-k{margin:0;font-size:15px;font-weight:600;color:var(--muted)}
 .pf h2{margin:0;font-size:clamp(36px,5vw,72px);line-height:1.06;text-wrap:balance}
-.pf-lead{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--muted)}
+.pf-lead{margin:0;font-size:var(--fs-body);line-height:1.6;color:color-mix(in srgb,var(--muted) 55%,var(--ink))}
 .pf-btn{display:inline-flex;align-items:center;padding:14px 28px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;transition:transform .2s cubic-bezier(.2,.6,.2,1)}
 @media (hover:hover) and (pointer:fine){.pf-btn:hover{transform:translateY(-2px)}}
 .pf-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}

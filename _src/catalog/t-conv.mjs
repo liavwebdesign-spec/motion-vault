@@ -216,8 +216,6 @@ export default [
   color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s ${E},transform .18s ${E}}
 .mb-talk:active{transform:scale(.96)}
 .sheet-open .mb-talk{background:var(--ink);color:var(--bg)}
-.mb-dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
-.is-open-now .mb-dot{background:#2f9e5b;box-shadow:0 0 0 3px color-mix(in srgb,#2f9e5b 22%,transparent)}
 /* the sheet grows out of the button that opened it */
 .mb-sheet{position:absolute;bottom:calc(100% + 10px);inset-inline-end:12px;width:min(300px,calc(100cqw - 24px));padding:8px;border-radius:20px;background:var(--card);
   box-shadow:0 24px 56px color-mix(in srgb,var(--ink) 22%,transparent),0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);
@@ -240,9 +238,9 @@ ${phonePage("cv1", "", sec("שירותים", "תכנון מלא, מהקיר וע
   sec("תהליך", "שלושה מפגשים עד תוכנית", "סיור, קונספט, תוכנית עבודה. בלי הפתעות בדרך.") + sec("שאלות", "כמה זמן לוקח פרויקט?", "דירה של ארבעה חדרים: בערך שלושה חודשים מהסיור ועד המסירה."))}
   <div class="mbar cv1-bar" data-mbar data-hours='${HOURS}' role="region" aria-label="יצירת קשר מהירה">
     <a class="cx-btn mb-go" href="#cv1-end">השאירו פרטים</a>
-    <button class="mb-talk" type="button" aria-expanded="false" aria-controls="cv1-sheet"><i class="mb-dot" aria-hidden="true"></i>דברו איתנו</button>
+    <button class="mb-talk" type="button" aria-expanded="false" aria-controls="cv1-sheet">דברו איתנו</button>
     <div class="mb-sheet" id="cv1-sheet">
-      <p class="mb-status"><i class="mb-dot" aria-hidden="true"></i><span data-live>פתוח עכשיו</span></p>
+      <p class="mb-status"><span data-live>פתוח עכשיו</span></p>
       <ul>
         <li style="--i:0"><a data-wa href="https://wa.me/972500000000">${I.wa}<span><b>וואטסאפ</b><small>בדרך כלל עונים תוך שעה</small></span></a></li>
         <li style="--i:1"><a href="tel:+972500000000">${I.tel}<span><b>שיחה</b><small dir="ltr">050-000-0000</small></span></a></li>
@@ -822,11 +820,7 @@ a.t7-c{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 10%,transparent
 .f8-tel{display:none}
 .is-final .f8-tel{display:inline-flex}
 /* waiting for the network is not an action the visitor can take: the button says so and steps back */
-[data-state="offline"] .f8-btn{background:color-mix(in srgb,var(--ink) 8%,var(--bg));color:var(--ink);cursor:default}
-/* offline: a slow breathing dot says "waiting", not "broken" */
-.f8-wait{display:none;width:8px;height:8px;border-radius:50%;background:var(--muted);animation:f8-breathe 1.6s ${E} infinite}
-[data-kind="offline"] .f8-wait{display:block}
-@keyframes f8-breathe{50%{opacity:.25}}`,
+[data-state="offline"] .f8-btn{background:color-mix(in srgb,var(--ink) 8%,var(--bg));color:var(--ink);cursor:default}`,
   html:`<div class="cx cxw"><div class="cxw-in f8" id="cv8" data-state="idle" data-keep>
   <div class="cx-demo" role="group" aria-label="הדמיה: מה השרת עושה"><span>השרת:</span><button type="button" data-mode="ok" aria-pressed="false">עונה</button><button type="button" data-mode="fail" aria-pressed="true">נופל</button><button type="button" data-mode="offline" aria-pressed="false">אין חיבור</button></div>
   <h2 class="f8-h">בואו נדבר על הפרויקט</h2>
@@ -839,7 +833,7 @@ a.t7-c{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 10%,transparent
     <div class="f8-panel" data-panel data-kind="error" aria-live="polite"><div><div class="f8-box">
       <span class="f8-ic"><span class="i-err">${I.alert}</span><span class="i-off">${I.wifi}</span><span class="i-ok">${I.check}</span></span>
       <b data-msg></b>
-      <p><svg class="f8-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/></svg><i class="f8-wait" aria-hidden="true"></i><span data-sub></span></p>
+      <p><svg class="f8-ring" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/></svg><span data-sub></span></p>
       <div class="f8-acts"><a class="cx-btn is-ghost" data-wa href="https://wa.me/972500000000" target="_blank" rel="noopener">${I.wa}לשלוח בוואטסאפ</a><a class="cx-btn is-ghost f8-tel" href="tel:+972500000000">${I.tel}להתקשר</a></div>
     </div></div></div>
   </form>
@@ -898,7 +892,7 @@ a.t7-c{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 10%,transparent
   form.addEventListener("submit",function(e){e.preventDefault();tries=0;submit();});
   addEventListener("online",function(){if(waiting&&online()){waiting=false;submit();}});
 })();`,
-  note:"הגרסה הבנאלית: הודעה אדומה \"שגיאה, נסה שוב מאוחר יותר\", ומי שכתב פסקה שלמה מוותר. כאן שום נפילה לא עולה ליד. (1) כל הקלדה נשמרת כטיוטה (localStorage), ולכן גם רענון או סוללה שנגמרה לא מוחקים. הטיוטה נמחקת רק אחרי הצלחה, ושדה עם data-nokeep (וגם סיסמה, שדה נסתר ופרטי כרטיס) לא נשמר בה, רק נשלח. (2) אחרי כישלון יש ניסיון חוזר אוטומטי: אחרי 5 שניות, אחר כך אחרי 10, עם טבעת שמתרוקנת וספירה במילים, והכפתור הראשי עצמו הופך ל\"לשלוח עכשיו\" (לא כפתור שני שעושה אותו דבר). (3) בכל שלב, \"לשלוח בוואטסאפ\" פותח הודעה עם אותם פרטים, כך שהגיבוי עולה לגולש לחיצה אחת. (4) בלי חיבור הטופס לא נכשל, הוא מחכה: נקודה נושמת, ושליחה עצמית באירוע online. הכפתור שומר על הרוחב שלו בכל המצבים ולא מאפשר שליחה כפולה. אחרי הכישלון השלישי מופיע גם כפתור שיחה, כי מספר בתוך משפט אי אפשר ללחוץ בטלפון. שדה חובה ריק לא נחשב כישלון: הפאנל אומר מה חסר, השדה מסומן ב-aria-invalid, וספירה שרצה נעצרת. aria-busy בזמן השליחה, ו-aria-live על הפאנל, בלי הספירה עצמה, שהייתה מוקראת כל שנייה. מתג ההדמיה לא שייך לטופס: באתר send() הוא ה-fetch שלכם.",
+  note:"הגרסה הבנאלית: הודעה אדומה \"שגיאה, נסה שוב מאוחר יותר\", ומי שכתב פסקה שלמה מוותר. כאן שום נפילה לא עולה ליד. (1) כל הקלדה נשמרת כטיוטה (localStorage), ולכן גם רענון או סוללה שנגמרה לא מוחקים. הטיוטה נמחקת רק אחרי הצלחה, ושדה עם data-nokeep (וגם סיסמה, שדה נסתר ופרטי כרטיס) לא נשמר בה, רק נשלח. (2) אחרי כישלון יש ניסיון חוזר אוטומטי: אחרי 5 שניות, אחר כך אחרי 10, עם טבעת שמתרוקנת וספירה במילים, והכפתור הראשי עצמו הופך ל\"לשלוח עכשיו\" (לא כפתור שני שעושה אותו דבר). (3) בכל שלב, \"לשלוח בוואטסאפ\" פותח הודעה עם אותם פרטים, כך שהגיבוי עולה לגולש לחיצה אחת. (4) בלי חיבור הטופס לא נכשל, הוא מחכה: אייקון של אין חיבור ושורה שאומרת למה, ושליחה עצמית באירוע online. הכפתור שומר על הרוחב שלו בכל המצבים ולא מאפשר שליחה כפולה. אחרי הכישלון השלישי מופיע גם כפתור שיחה, כי מספר בתוך משפט אי אפשר ללחוץ בטלפון. שדה חובה ריק לא נחשב כישלון: הפאנל אומר מה חסר, השדה מסומן ב-aria-invalid, וספירה שרצה נעצרת. aria-busy בזמן השליחה, ו-aria-live על הפאנל, בלי הספירה עצמה, שהייתה מוקראת כל שנייה. מתג ההדמיה לא שייך לטופס: באתר send() הוא ה-fetch שלכם.",
 },
 {
   id:"cv9", cat:"conv", name:"טופס שמתקן בעדינות", tech:"CSS · JS", status:"ממתין", runway:false,

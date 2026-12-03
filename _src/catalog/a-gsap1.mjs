@@ -62,7 +62,7 @@ mask-image:linear-gradient(to top,#000 0%,#000 var(--reveal),transparent calc(va
 mask-image:radial-gradient(circle var(--mask-size) at 50% 50%,#000 0 50%,transparent 50% 100%);
 -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
 -webkit-mask-size:100% 100%;mask-size:100% 100%}
-.maskv .inner{position:absolute;inset:0;background:linear-gradient(135deg,#3b2667,#bc78ec);display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(26px,3vw,46px);font-weight:700}
+.maskv .inner{position:absolute;inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:clamp(26px,3vw,46px);font-weight:700}
 @media(max-width:767px){.maskv{--mask-size:140px}}`,
   html:`<div class="maskv"><div class="inner">המדיה שלך כאן</div></div>`,
   js:`(function(){

@@ -61,7 +61,7 @@ const BG = (o) => {
 .${c}-tx{display:grid;gap:18px;max-width:${o.tw || "32rem"};justify-self:${o.side || "start"};text-align:${o.side === "center" ? "center" : "start"}}
 .${c}-k{margin:0;font-size:15px;font-weight:700;letter-spacing:.04em;color:${dark ? "color-mix(in srgb,var(--bg) 78%,var(--accent))" : "var(--accent)"}}
 .${c}-tx h2{${H1}}
-.${c}-tx p{margin:0;font-size:var(--fs-body);line-height:1.6;color:${dark ? "color-mix(in srgb,var(--bg) 78%,var(--ink))" : "var(--muted)"}}
+.${c}-tx p{margin:0;font-size:var(--fs-body);line-height:1.6;color:${dark ? "color-mix(in srgb,var(--bg) 78%,var(--ink))" : "color-mix(in srgb,var(--ink) 74%,var(--bg))"}}
 .${c}-cta{justify-self:${o.side === "center" ? "center" : "start"};display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:${dark ? "var(--bg)" : "var(--ink)"};color:${dark ? "var(--ink)" : "var(--bg)"};font-weight:700;text-decoration:none}
 .${c}-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}`,
     html:`<div class="stage"><section class="${c}" data-${c}${o.vars ? ` style="${o.vars}"` : ""}>

@@ -14,8 +14,9 @@ export default [
   css:`.bn{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(220px,auto);gap:var(--gap);max-width:1100px;margin-inline:auto}
 .bn-card{position:relative;overflow:hidden;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;isolation:isolate}
 .bn-card.wide{grid-column:span 2}
-.bn-ic{width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;margin-bottom:auto;transform-origin:top right;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
+.bn-ic{color:var(--accent);font-size:28px;line-height:1;font-weight:800;align-self:flex-start;margin-bottom:auto;transform-origin:top right;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
 html[dir="ltr"] .bn-ic{transform-origin:top left}
+.bn-ic svg{display:block;width:30px;height:30px}
 .bn-body{transition:transform .5s cubic-bezier(.2,.6,.2,1)}
 .bn-body h3{margin:0 0 6px;font-size:clamp(18px,1.8vw,24px)}
 .bn-body p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;max-width:38ch}
@@ -161,7 +162,7 @@ html[dir="ltr"] .bn-ic{transform-origin:top left}
 .au-txt{position:relative;z-index:1;max-width:30ch}
 .au-txt h2{margin:0 0 12px;font-size:var(--fs-h2)}
 .au-txt p{margin:0;color:rgba(255,255,255,.92)}
-.au-txt::before{content:"";position:absolute;inset:-40px -60px;background:radial-gradient(closest-side,rgba(7,8,26,.55),transparent);z-index:-1;border-radius:50%}
+.au-txt::before{content:"";position:absolute;inset:-40px -60px;background:radial-gradient(closest-side,rgba(7,8,26,.82) 45%,transparent);z-index:-1;border-radius:50%}
 @media (max-width:767px){.au-b{filter:blur(44px)}}
 @media (prefers-reduced-motion: reduce){.au-b{animation:none}}`,
   html:`<div class="stage tight"><div class="au">

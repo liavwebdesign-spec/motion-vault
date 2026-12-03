@@ -120,8 +120,6 @@ inView(document.getElementById("ft1"),function(){document.getElementById("ft1").
 .ft2-go a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
 .ft2-go svg{width:18px;height:18px}
 .ft2-now{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;font-weight:600}
-.ft2-now i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
-.ft2-now.open i{background:var(--accent)}
 .ft2-hours li{display:flex;justify-content:space-between;gap:16px;padding:4px 8px;border-radius:8px}
 .ft2-hours li.today{background:var(--card);font-weight:600}
 .ft2-hours span:last-child{direction:ltr;unicode-bidi:isolate}
@@ -137,7 +135,7 @@ inView(document.getElementById("ft1"),function(){document.getElementById("ft1").
   <div class="ft2-grid">
     <div><h2>מרפאת שיניים, רמת גן</h2><ul><li>ביאליק 40, רמת גן</li><li>${TEL("03-000-0000","+97230000000")}</li></ul>
       <div class="ft2-go"><a href="https://waze.com/ul?q=%D7%91%D7%99%D7%90%D7%9C%D7%99%D7%A7%2040%20%D7%A8%D7%9E%D7%AA%20%D7%92%D7%9F" rel="noopener" target="_blank">Waze</a><a href="#ft2">${WA_SVG}וואטסאפ</a></div></div>
-    <div><p class="ft2-now" data-now><i></i><span>בודק שעות...</span></p>
+    <div><p class="ft2-now" data-now><span>בודק שעות...</span></p>
       <ul class="ft2-hours" data-hours>
         <li data-d="0"><span>ראשון</span><span>08:00-18:00</span></li><li data-d="1"><span>שני</span><span>08:00-18:00</span></li>
         <li data-d="2"><span>שלישי</span><span>08:00-18:00</span></li><li data-d="3"><span>רביעי</span><span>08:00-18:00</span></li>

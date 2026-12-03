@@ -634,7 +634,7 @@ export default [
 .lc-t th{font-size:14px;font-weight:600;color:var(--muted)}
 .lc .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* המהלך רץ: שורות שהסמן עוד לא הגיע אליהן מעומעמות */
-.lc.is-live .lc-t tbody tr{opacity:.4;transition:opacity .2s linear}
+.lc.is-live .lc-t tbody tr{opacity:.62;transition:opacity .2s linear}
 .lc.is-live .lc-t tbody tr.is-on{opacity:1}
 @media(max-width:767px){.lc-grid{grid-template-columns:minmax(0,1fr)}.lc-rds{gap:8px}.lc-rds div{padding:12px}}`,
   html:`<div class="stage"><div class="lc">

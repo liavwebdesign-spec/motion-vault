@@ -142,7 +142,7 @@ export default [
 .jf-wrap{position:relative}
 .jf-trav{position:absolute;top:0;left:0;width:340px;aspect-ratio:1;border-radius:22px;visibility:hidden;
   z-index:2;pointer-events:none;display:grid;place-items:center;font-size:40px;box-shadow:0 24px 60px rgba(20,20,40,.22)}
-@media(max-width:760px){.jf-step{grid-template-columns:1fr;gap:24px;min-height:auto;padding-block:14vh}
+@media(max-width:760px){.jf-step{grid-template-columns:1fr;gap:24px;min-height:auto;padding:14vh 16px}
   .jf-step:nth-child(even) .jf-copy{order:0}
   .jf-zone,.jf-step:nth-child(2) .jf-zone,.jf-step:nth-child(3) .jf-zone,.jf-step:nth-child(4) .jf-zone{width:min(62%,240px)}}`,
   html:`<p class="jf-hint">גלול. הפריט עובר בין המסגרות במקום להתחלף.</p>

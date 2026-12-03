@@ -432,7 +432,7 @@ ${lpPosCss}
   background:color-mix(in srgb,var(--accent) calc(var(--act) * 14%),var(--card));
   box-shadow:${SOFT}}
 .lp-c b{font-size:17px;font-weight:700;line-height:1.25}
-.lp-c small{font-size:14px;line-height:1.3;color:var(--muted)}
+.lp-c small{font-size:14px;line-height:1.3;color:color-mix(in srgb,var(--muted) 55%,var(--ink))}
 .lp-bar{display:block;height:6px;margin-top:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .lp-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(var(--b));transform-origin:100% 50%}
 :dir(ltr) .lp-bar i{transform-origin:0 50%}

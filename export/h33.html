@@ -70,11 +70,9 @@ img{max-width:100%}
 .h33-list{display:flex;flex-direction:column;gap:2px;margin:0 -14px;padding:0;list-style:none}
 .h33-it{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-size:16px;text-align:start;cursor:pointer;transition:background-color .25s cubic-bezier(.2,.6,.2,1)}
 /* the same small circle as the point on the photo, so the two read as one thing */
-.h33-it::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3;transition:opacity .25s cubic-bezier(.2,.6,.2,1),background-color .25s cubic-bezier(.2,.6,.2,1)}
 .h33-it b{flex:1;font-weight:600}
 .h33-it span{font-size:15px;color:var(--muted, #6a6d85);white-space:nowrap}
 .h33-it.hot,.h33-it[aria-expanded="true"]{background:color-mix(in srgb,var(--ink, #16182b) 6%,transparent)}
-.h33-it.hot::before,.h33-it[aria-expanded="true"]::before{background:var(--accent, #4a3aff);opacity:1}
 .h33-it:focus-visible{outline:2px solid var(--accent, #4a3aff);outline-offset:2px}
 /* the frame has a fixed shape, so x and y stay plain percent of the photo: --o and --f map them through the crop (object-position 53%).
    Its width also obeys the screen height, so the whole hero fits the first screen */
@@ -110,7 +108,7 @@ img{max-width:100%}
 .h33-card a{align-self:flex-start;margin-top:8px;font-size:15px;font-weight:700;color:inherit;text-underline-offset:4px}
 @keyframes h33-pop{from{opacity:0;translate:-50% 8px}}
 @keyframes h33-in{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.h33-hs,.h33-dot,.h33-hs svg,.h33-it,.h33-it::before{transition-duration:.01ms!important;transition-delay:0s!important}.h33-dot::before,.h33-card{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.h33-hs,.h33-dot,.h33-hs svg,.h33-it{transition-duration:.01ms!important;transition-delay:0s!important}.h33-dot::before,.h33-card{animation:none!important}}
 /* phone: the pitch, then a wider crop around the island (every point moved by the same crop), then the list as two columns;
    the card is a bar across the photo, at the bottom or the top by where its point is */
 @media (max-width:860px){.h33h{grid-template-columns:1fr;gap:20px;padding:72px 20px 24px}
@@ -121,7 +119,7 @@ img{max-width:100%}
   .h33-fr>img{object-position:60% 50%;border-radius:20px}
   .h33-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .h33-list{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 -10px}
-  .h33-it{flex-wrap:wrap;gap:2px 8px;padding:8px 10px;font-size:14px}.h33-it span{flex-basis:100%;padding-inline-start:16px;font-size:13px}
+  .h33-it{flex-wrap:wrap;gap:2px 8px;padding:8px 10px;font-size:14px}.h33-it span{flex-basis:100%;font-size:13px}
   .h33-card,.h33-spot[data-pos="up"] .h33-card{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:12px 14px;gap:2px;translate:none;animation-name:h33-in}
   .h33-card a{margin-top:4px}
   .h33-spot[data-ph="top"] .h33-card{top:12px;bottom:auto}}

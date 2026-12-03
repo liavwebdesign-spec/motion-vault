@@ -30,7 +30,6 @@ const TOKENS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts
 .q .lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:560px}
 .q .micro{font-size:14px;line-height:1.5;color:var(--muted)}
 .q .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;line-height:1.2;color:var(--plum)}
-.q .eyebrow i{width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),inset 0 -2px 3px rgba(0,0,0,.18)}
 .q .on-dark{--ring:var(--on-dark)}
 .q .on-dark .eyebrow{padding:6px 14px 6px 12px;border-radius:999px;background:var(--paper);color:var(--plum);box-shadow:var(--hi),var(--lo),0 8px 14px -6px rgba(0,0,0,.4)}
 .q .on-dark .lead,.q .on-dark .micro{color:var(--on-dark-m)}
@@ -161,6 +160,7 @@ const PAGE_CSS = `${TOKENS}
 .q .hero-in{max-width:1200px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:64px;align-items:center}
 .q .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .q .hero-copy h1{max-width:600px}
+.q .hero-copy .eyebrow{padding:0;background:none;box-shadow:none;color:var(--muted);font-weight:500;font-size:16px}
 .q .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .q .hero-copy .micro{margin-top:-8px}
 .q .rv{animation:qrev .5s ${EASE} both;animation-delay:calc(var(--i,0) * 70ms)}
@@ -201,6 +201,7 @@ const PAGE_CSS = `${TOKENS}
 .q .status .ico{width:20px;height:20px;margin-top:-1px}
 .q .lab-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
 .q:not(.js) .lab-ctl{display:none}
+.q .lab-ctl .btn{box-shadow:var(--hi),var(--lo)}
 .q .plug{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--ease)}
 .q.js .scene:not(.is-on) .plug{transform:translateY(-72px)}
 .q.js .scene.is-on .plug{animation:plugin .5s ${EASE}}
@@ -293,7 +294,7 @@ const PAGE_HTML = `<div class="cwrap sk-s04"><div class="q" id="s04-top">
 <main id="s04-main">
 <section class="hero"><div class="hero-in">
 <div class="hero-copy">
-<span class="eyebrow rv" style="--i:0"><i></i>מעגלים, חוג המצאות לכיתות א עד ו בכפר סבא</span>
+<span class="eyebrow rv" style="--i:0">מעגלים, חוג המצאות לכיתות א עד ו בכפר סבא</span>
 <h1 class="rv" style="--i:1">אחרי בית הספר הילדים בונים משהו שנדלק</h1>
 <p class="lead rv" style="--i:2">שמונה ילדים בקבוצה, מדריך אחד ושעה וחצי של ידיים בבצק. הם מפסלים מעגלים חשמליים מבצק שמוליך חשמל, ובסוף כל מפגש יש נורה שהדליקו בעצמם.</p>
 <div class="ctas rv" style="--i:3"><a class="btn squish" href="#join">לשריין שיעור ניסיון</a><a class="lnk" href="#lab">לראות איך נדלקת נורה${I.arrow()}</a></div>
@@ -303,7 +304,7 @@ const PAGE_HTML = `<div class="cwrap sk-s04"><div class="q" id="s04-top">
 <span class="chip c1 clay">${I.users("s")}שמונה ילדים בקבוצה</span><span class="chip c2 clay">${I.bulb("s")}נורה בכל מפגש</span></div>
 </div></section>
 <section class="sec proof" id="proof"><div class="wrap">
-<div class="head reveal"><span class="eyebrow"><i></i>מה קורה בחוג</span><h2>קבוצה קטנה שבנויה לידיים</h2><p class="lead">שלושה פרטים שהורים שואלים עליהם ראשונים, ואחריהם מה הם מספרים אחרי חודש.</p></div>
+<div class="head reveal"><span class="eyebrow">מה קורה בחוג</span><h2>קבוצה קטנה שבנויה לידיים</h2><p class="lead">שלושה פרטים שהורים שואלים עליהם ראשונים, ואחריהם מה הם מספרים אחרי חודש.</p></div>
 <div class="tiles">
 <div class="tile card hv s-teal clay squish reveal" style="--i:0"><b data-count="8">8</b><span>ילדים בקבוצה, לא יותר</span></div>
 <div class="tile card hv s-yellow clay squish reveal" style="--i:1"><b data-count="12">12</b><span>מפגשים במחזור אחד</span></div>
@@ -319,7 +320,7 @@ const PAGE_HTML = `<div class="cwrap sk-s04"><div class="q" id="s04-top">
 </div></section>
 <section class="stage on-dark" id="lab" aria-labelledby="lab-h"><div class="wrap">
 <div class="lab-copy">
-<span class="eyebrow reveal"><i></i>השיעור הראשון בכל מסלול</span>
+<span class="eyebrow reveal">השיעור הראשון בכל מסלול</span>
 <h2 id="lab-h" class="reveal">נורה נדלקת כשהמעגל סגור</h2>
 <p class="lead reveal">סוללה, חוטי בצק שמוליכים חשמל ונורת לד קטנה. כל עוד החוט האחרון לא במקומו אין אור, ובשנייה שהוא נוגע, הנורה נדלקת.</p>
 <ol class="steps">
@@ -334,7 +335,7 @@ const PAGE_HTML = `<div class="cwrap sk-s04"><div class="q" id="s04-top">
 </div>
 </div></section>
 <section class="sec offer" id="program"><div class="wrap">
-<div class="head reveal"><span class="eyebrow"><i></i>המסלולים</span><h2>שלושה מסלולים, לפי הגיל</h2><p class="lead">כל מסלול הוא מחזור של שנים עשר מפגשים, קבוצה של שמונה ומדריך שמכיר כל ילד בשם.</p></div>
+<div class="head reveal"><span class="eyebrow">המסלולים</span><h2>שלושה מסלולים, לפי הגיל</h2><p class="lead">כל מסלול הוא מחזור של שנים עשר מפגשים, קבוצה של שמונה ומדריך שמכיר כל ילד בשם.</p></div>
 <div class="rows">
 ${row("s-teal", "א-ב", "מדליקים", "חוט, סוללה ונורה. בונים את המעגל הראשון ומסיימים בפנס מבצק שנדלק בחושך.", "ימי ראשון", "15:00 עד 16:30", "₪420 לחודש", 0)}
 ${row("s-yellow", "ג-ד", "מזיזים", "מוסיפים מנוע קטן ומתג. בונים צעצוע שזז, ומגלים למה הוא רועד ולא הולך ישר.", "ימי שני", "15:00 עד 16:30", "₪420 לחודש", 1)}
@@ -346,7 +347,7 @@ ${row("s-pink", "ה-ו", "ממציאים", "כל ילד בוחר בעיה מהב
 <section class="sec join" id="join" aria-labelledby="join-h"><div class="wrap">
 <figure class="pic band reveal"><img src="../assets/media/real/s04/dough-band.webp" width="2560" height="760" alt="תקריב של פסי בצק צבעוניים בצהוב, סגול וורוד" loading="lazy"></figure>
 <div class="join-card s-paper clay reveal">
-<span class="eyebrow"><i></i>שיעור ניסיון</span>
+<span class="eyebrow">שיעור ניסיון</span>
 <h2 id="join-h">שיעור ניסיון אחד, בלי התחייבות</h2>
 <p class="lead">משאירים שם וטלפון, ואנחנו חוזרים עד סוף יום העבודה עם שני מועדים לבחירה.</p>
 <form class="form" action="#" data-form novalidate>
