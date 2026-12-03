@@ -19,10 +19,10 @@ export default [
 .h38-ph{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:0;padding:clamp(24px,3.2vw,48px);border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;
   clip-path:inset(0 round 24px);transition:clip-path 1s ${E}}
 .h38-ph>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1.4s ${E}}
-.h38-ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(24,16,8,.74),rgba(24,16,8,.34) 48%,rgba(24,16,8,0) 78%)}
+.h38-ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(24,16,8,.84),rgba(24,16,8,.56) 50%,rgba(24,16,8,0) 82%)}
 .h38-ph .hkick{opacity:.9}
 .h38-ph h1{margin:0;max-width:15ch;font-size:clamp(36px,min(4.4vw,8vh),68px);line-height:1.06;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.h38-ph .hlead{max-width:42ch;opacity:.9}
+.h38-ph .hlead{max-width:42ch}
 /* the opening: the photo card opens a little from its center, the image settles from a slight zoom */
 .open-anim .h38-ph{clip-path:inset(6% 4% round 24px);animation:h38-fs 0s 2.5s forwards}
 .open-anim .h38-ph>img{transform:scale(1.06)}
