@@ -160,7 +160,7 @@ enter(document.getElementById("h2"));`,
 .h3-media img,.h3-media video{width:100%;height:100%;object-fit:cover;display:block}
 .h3-media video{position:absolute;inset:0;opacity:0;transition:opacity .6s ${E}}
 .h3-media video.on{opacity:1}
-.h3-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,color-mix(in srgb,var(--ink) 88%,transparent) 0%,color-mix(in srgb,var(--ink) 55%,transparent) 42%,transparent 78%)}
+.h3-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,color-mix(in srgb,var(--ink) 50%,transparent) 0,transparent 150px),linear-gradient(to top,color-mix(in srgb,var(--ink) 88%,transparent) 0%,color-mix(in srgb,var(--ink) 55%,transparent) 42%,transparent 78%)}
 /* min(vw, vh): under 8% of the screen height on short laptops (1280x720, 1366x768, 1440x900) */
 .h3h h3{margin:0;max-width:15ch;font-size:clamp(38px,min(5.4vw,7.8vh),84px);line-height:1;font-weight:700}
 .h3-line{overflow:hidden}
@@ -197,7 +197,7 @@ enter(document.getElementById("h2"));`,
   });
   function on(){v.classList.add("on");}
 })();`,
-  note:"שכבת הקריאות היא חובה ולא קישוט: גרדיאנט מכיוון הטקסט (כאן מלמטה), שמגיע ל-88% מעל האזור שבו יושבות המילים. בלעדיה הכותרת תיפול על אזור בהיר בצילום ותיעלם, וזה נראה רק בצילום מסך אמיתי. הכותרת עולה מתוך חיתוך (overflow hidden על השורה, translateY 105% על הפנים), שתי שורות בהפרש של 100 מילישניות. הווידאו נטען ב-data-src רק כשהוא על המסך, מתחיל שקוף ומתמזג מעל הפוסטר, ומתנגן גם בהפחתת תנועה, בלי כפתור עצירה בעמוד: WCAG 2.2.2 מתקיים במתג עצירת האנימציות בסרגל הנגישות של האתר (motion.md 2א). הכותרת לפי min של רוחב וגובה, כדי שבמסך נמוך היא לא תעבור 8% מגובה המסך. אם הדפדפן חוסם הפעלה אוטומטית (קורה בחלונית של קלוד קוד ובחלק מהמובייל), המחלקה לא נוספת והפוסטר פשוט נשאר, וההירו עדיין שלם: זו הסיבה שהפוסטר חייב להיות פריים אמיתי מהסרטון ולא תמונה אחרת." + NOTE_TAIL
+  note:"שכבת הקריאות היא חובה ולא קישוט: גרדיאנט מכיוון הטקסט (כאן מלמטה), שמגיע ל-88% מעל האזור שבו יושבות המילים, ועוד צל קצר מלמעלה (50% שדועך ב-150 פיקסל) מתחת לתפריט. בלעדיה הכותרת תיפול על אזור בהיר בצילום ותיעלם, וזה נראה רק בצילום מסך אמיתי. הכותרת עולה מתוך חיתוך (overflow hidden על השורה, translateY 105% על הפנים), שתי שורות בהפרש של 100 מילישניות. הווידאו נטען ב-data-src רק כשהוא על המסך, מתחיל שקוף ומתמזג מעל הפוסטר, ומתנגן גם בהפחתת תנועה, בלי כפתור עצירה בעמוד: WCAG 2.2.2 מתקיים במתג עצירת האנימציות בסרגל הנגישות של האתר (motion.md 2א). הכותרת לפי min של רוחב וגובה, כדי שבמסך נמוך היא לא תעבור 8% מגובה המסך. אם הדפדפן חוסם הפעלה אוטומטית (קורה בחלונית של קלוד קוד ובחלק מהמובייל), המחלקה לא נוספת והפוסטר פשוט נשאר, וההירו עדיין שלם: זו הסיבה שהפוסטר חייב להיות פריים אמיתי מהסרטון ולא תמונה אחרת." + NOTE_TAIL
 },
 {
   id:"h4", cat:"hero", name:"הירו חצי חצי עם הפרדה חדה", tech:"CSS · JS", status:"ממתין", runway:false,

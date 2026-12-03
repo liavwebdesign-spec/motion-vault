@@ -74,9 +74,11 @@ srv.close();
 // drop what ai-tells-ok.json keeps on purpose: "_all" by text of the finding, then per move by rule
 const OK = JSON.parse(readFileSync(join(ROOT, "_src", "tools", "ai-tells-ok.json"), "utf8"));
 let kept = 0;
+const html = id => readFileSync(join(ROOT, "export", id + ".html"), "utf8");
+const swallowed = new Set();
 const drop = (list, f) => list.filter(x => { const ok = f(x); if (ok) kept++; return !ok; });
 for (const [id, r] of Object.entries(report)) {
-  r.slop = drop(r.slop, f => (OK._all || []).some(a => a.rule === f.rule && f.detail.includes(a.detail)) || !!OK[id]?.[f.rule]);
+  r.slop = drop(r.slop, f => (f.detail.includes("Cyan gradient") && swallowed.add(id), 0) || (OK._all || []).some(a => a.rule === f.rule && f.detail.includes(a.detail) && (!a.onlyIf || html(id).includes(a.onlyIf))) || !!OK[id]?.[f.rule]);
   r.marks = drop(r.marks, f => !!OK[id]?.["mark:" + f.kind]);
 }
 // "_unscannable": a page the detector cannot finish (too heavy). Small marks still run on it, and the line below names it.
@@ -92,6 +94,7 @@ if (ids.length <= 20) for (const [id, r] of hit) {
   for (const f of r.marks) console.log(`✗ ${id} ${f.w} mark:${f.kind}  ${f.selector} "${f.text}"`);
 }
 console.log(`ai-tells: ${ids.length} moves · ${hit.length} with findings · ${skipped.length} not fully scanned · ${kept} findings kept by ai-tells-ok.json`);
+if (swallowed.size) console.log(`  cyan fill seen in: ${[...swallowed].join(" ")}`);
 for (const id of blind) console.log(`  slop-check cannot scan ${id}: ${OK._unscannable[id]}`);
 for (const [id, r] of skipped) console.log(`  not scanned: ${id} ${r.skipped.join(" | ")}`);
 for (const [k, n] of Object.entries(count).sort((a, b) => b[1] - a[1])) console.log(`  ${String(n).padStart(4)} ${k}`);
