@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>B155 · שכבת תכשיטים מאחורי ההירו | Motion Vault</title>
+
+
+<link rel="stylesheet" href="../assets/vault.css?v=8b211157">
+<style>
+
+/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */
+.hf{position:relative;margin-inline:var(--gutter);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);isolation:isolate}
+.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}
+.hf-top b{font-size:18px;font-weight:800}
+.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}
+@media (max-width:760px){.hf-top nav{display:none}}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}
+.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}
+.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}
+.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}
+.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */
+.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}
+/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */
+.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
+.rv-on .rv{animation:none}
+@keyframes rv-fs{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}
+  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}
+.jw{display:grid;gap:24px}
+.jw .hf{min-height:min(78vh,700px)}
+/* the stacking that keeps the jewels behind the content (anti-pattern a08): the layer is absolute at z 0, the content is relative at z 1 */
+.jw-in{position:relative;isolation:isolate;display:grid;align-items:center;min-height:inherit;padding:96px clamp(20px,5vw,72px) 48px}
+.jw-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.jw-deco svg{position:absolute;overflow:visible}
+.jw-tx{position:relative;z-index:1;display:grid;gap:18px;align-content:center}
+.jw-tx h3{margin:0;font-size:clamp(34px,min(4.6vw,8vh),68px);line-height:1.06;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+
+/* ---- A: the giant brush stroke behind the headline and the product ---- */
+.jwa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);background:var(--bg)}
+.jwa .jw-tx{max-width:32rem}
+.jwa-pd{position:relative;z-index:1;justify-self:center;width:min(100%,340px);aspect-ratio:4/5}
+.jwa-pd img{width:100%;height:100%;object-fit:contain;display:block}
+.jw-brush{inset-inline-end:-6%;top:6%;width:112%;height:88%}
+.jw-brush path{fill:none;stroke:color-mix(in srgb,var(--accent) 16%,var(--bg));stroke-width:150;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* ---- B: scattered shapes and a hand-drawn dashed loop ---- */
+.jwb{justify-items:center;text-align:center;background:color-mix(in srgb,var(--accent) 6%,var(--bg))}
+.jwb .jw-tx{justify-items:center;max-width:36rem}
+.jwb .hcta{justify-content:center}
+.jw-sh{fill:var(--accent);stroke:var(--accent);stroke-width:6;stroke-linejoin:round}
+.jw-sh.soft{fill:color-mix(in srgb,var(--accent) 40%,var(--bg));stroke:color-mix(in srgb,var(--accent) 40%,var(--bg))}
+.jw-sq{fill:none;stroke:color-mix(in srgb,var(--accent) 60%,var(--bg));stroke-width:9;stroke-linecap:round}
+.jw-star{inset-inline-start:7%;top:16%;width:clamp(44px,4.6vw,72px)}
+.jw-puz{inset-inline-end:8%;top:13%;width:clamp(52px,5vw,80px);transform:rotate(-12deg)}
+.jw-tri{inset-inline-end:11%;bottom:12%;width:clamp(40px,4vw,64px);transform:rotate(18deg)}
+.jw-wave{inset-inline-start:9%;bottom:16%;width:clamp(90px,9vw,140px)}
+/* the loop runs across the top, from the star to the puzzle piece, above the kicker: never through the text and never near the buttons */
+.jw-loop{inset-inline:10%;top:4%;width:80%;height:18%}
+.jw-loop .dash{fill:none;stroke:var(--ink);stroke-opacity:.4;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 11}
+.jw-loop .rev{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* ---- one entrance, then still. No idle loop: a loop would need a pause control ---- */
+.open-anim .jw-brush path,.open-anim .jw-loop .rev{stroke-dashoffset:1;animation:jw-draw 0s 2.5s forwards}
+.is-in .jw-brush path{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.6,.2,1) .15s}
+.is-in .jw-loop .rev{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.6,.2,1) .45s}
+.jw-pop{transform-box:fill-box;transform-origin:center;transition:opacity .6s cubic-bezier(.2,.6,.2,1),scale .6s cubic-bezier(.2,.6,.2,1)}
+.open-anim .jw-pop{opacity:0;scale:.4;animation:jw-pop 0s 2.5s forwards}
+.is-in .jw-pop{opacity:1;scale:1;transition-delay:calc(.2s + var(--d,0) * 120ms)}
+.rv-on .jw-brush path,.rv-on .jw-loop .rev,.rv-on .jw-pop{animation:none}
+@keyframes jw-draw{to{stroke-dashoffset:0}}
+@keyframes jw-pop{to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.jw-brush path,.jw-loop .rev,.jw-pop{transition:none!important}}
+
+/* phone: the brush moves behind the product only; of the shapes, only the two that stay clear of the text remain */
+@media (max-width:860px){.jw .hf{min-height:0}
+  .jw-in{padding:72px 20px 32px}
+  .jwa{grid-template-columns:1fr;gap:8px}
+  .jwa-pd{width:min(64%,240px);grid-row:2}
+  .jw-brush{inset-inline-end:-30%;top:auto;bottom:-4%;width:150%;height:56%}
+  .jw-tx h3{font-size:clamp(30px,8.4vw,40px)}
+  .jw-tx .hlead{display:none}
+  .jw-puz,.jw-wave,.jw-loop{display:none}
+  .jw-star{inset-inline-start:auto;inset-inline-end:6%;top:14%;width:32px}
+  .jw-tri{display:none}
+  .jwb .hcta{flex-wrap:nowrap;width:100%}.jwb .hcta .hbtn{flex:1;padding-inline:14px}}
+</style>
+</head>
+<body>
+<script>if(window.top!==window)document.documentElement.classList.add("in-frame")</script>
+<div class="vtop"><div class="vtop-in">
+  <a class="vback" href="../index.html#c=behavior">→ לספרייה</a>
+  <nav class="vpn" aria-label="פריטים סמוכים"><a href="b154.html" rel="prev" title="הקודם: טאבים שהגלולה שלהם צובעת את הטקסט בדיוק בקצה">→<span class="sr-only">הקודם</span></a><span class="vpn-n">125/125</span><a href="b01.html" rel="next" title="הבא: מרקי (רצועה נעה)">←<span class="sr-only">הבא</span></a></nav>
+  <h1><span class="vid">B155</span> · שכבת תכשיטים מאחורי ההירו</h1>
+  <span class="vchip cat-behavior">התנהגויות</span>
+  <span class="vchip">SVG · CSS · JS</span>
+  <span class="vchip use">רקע ואווירה</span><span class="vchip use">הירו ופתיחה</span>
+  <span class="vchip st-pending" data-mvchip>ממתין</span>
+  <button class="mvid" data-mvid="MV:b155"><code>MV:b155</code> העתק מזהה</button>
+  <button class="vtray" type="button" data-tray="b155">+ לסל הפרויקט</button>
+</div></div>
+<div class="vintro">
+  <p>שכבה דקורטיבית שיושבת מאחורי הכותרת והוויז'ואל, בשתי גרסאות. בראשונה, קו מכחול רך וענק מצטייר פעם אחת מאחורי המוצר. בשנייה, צורות קטנות (כוכב, משולש, חלק פאזל, קו גלי) מפוזרות בפינות, ושביל מקווקו בלולאה מצטייר ביניהן כמו ציור יד. הכל נכנס פעם אחת עם ההירו ונשאר במקום.</p>
+  <p class="when"><b>מתי משתמשים:</b> עיצוב שמרגיש יבש וצריך עניין, או הירו עם חלל ריק שצריך לסגור את הקומפוזיציה. המכחול לאתר בוגר עם מוצר או אובייקט אחד (בית ספר, טכנולוגיה, מוצר יוקרה). הצורות והשביל לאתר משחקי וחם: ילדים, סדנאות, חינוך, קהילה, אוכל. מתי לא: חנות, טופס, מחירים או צ'קאאוט (אפס תכשיטים באזור פעולה), מסך שכבר עמוס, או לצד מהלך דקורטיבי אחר באותו מסך.</p>
+  <dl class="vplace"><div><dt>סוג אתר</dt><dd>אתר תדמית · דף נחיתה · חנות · פורטפוליו וסטודיו</dd></div><div><dt>בסקשן</dt><dd>הירו · אודות וצוות · נשימה ומעבר</dd></div><div><dt>אופי</dt><dd>רק באתר חוויתי</dd></div><div><dt>תפקיד ומינון</dt><dd>משרת תוכן, פעם אחת בעמוד</dd></div><div><dt>מתי לא</dt><dd>חנות, טופס, מחירים או צ'קאאוט; מסך שכבר עמוס; לצד מהלך דקורטיבי אחר</dd></div></dl>
+  <div class="mvpanel" data-mvpanel="b155"></div>
+  <p class="inherit-note">הדמו כאן עיצובי-ניטרלי בכוונה. כשהמהלך נכנס לפרויקט, מיובאת רק ההתנהגות: הצבעים, הרדיוסים, הפונטים והצללים יורשים את העיצוב של אותו פרויקט.</p>
+</div>
+<h2 class="sr-only">הדמו</h2>
+
+<script>if(matchMedia("(prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("open-anim")</script>
+<div class="jw">
+  <div class="hf"><div class="hf-top"><b>לוגו</b><nav><span>שירותים</span><span>פרויקטים</span><span>אודות</span></nav></div>
+    <section class="jw-in jwa" id="b155a">
+      <div class="jw-deco" aria-hidden="true">
+        <svg class="jw-brush" viewBox="0 0 1000 600" preserveAspectRatio="none"><path pathLength="1" d="M60 420 C 180 250, 330 170, 470 250 S 700 470, 820 330 S 930 120, 960 150"/></svg>
+      </div>
+      <div class="jw-tx">
+        <span class="hkick rv">LUMA, בושם חדש</span>
+        <h3 class="rv">ריח אחד שנשאר איתך מהבוקר עד הלילה</h3>
+        <p class="hlead rv">תווי ענבר, תאנה ועץ ארז, בבקבוק זכוכית שממלאים מחדש.</p>
+        <div class="hcta rv"><a class="hbtn" href="#b155a">לבחירת גודל</a><a class="hbtn ghost" href="#b155a">דוגמית בחינם</a></div>
+      </div>
+      <div class="jwa-pd rv" style="--i:1"><img src="../assets/media/luma/t-2-06.webp" alt="בקבוק בושם זכוכית עם פקק זהב" decoding="async"></div>
+    </section>
+  </div>
+  <div class="hf"><div class="hf-top"><b>לוגו</b><nav><span>שירותים</span><span>פרויקטים</span><span>אודות</span></nav></div>
+    <section class="jw-in jwb" id="b155b">
+      <div class="jw-deco" aria-hidden="true">
+        <svg class="jw-loop" viewBox="0 0 800 160" preserveAspectRatio="none">
+          <defs><mask id="jw-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="840" height="200"><path class="rev" pathLength="1" d="M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30"/></mask></defs>
+          <path class="dash" mask="url(#jw-m)" d="M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30"/>
+        </svg>
+        <svg class="jw-star" viewBox="0 0 100 100"><path class="jw-sh jw-pop" style="--d:0" d="M50 6 L61 37 L94 38 L68 58 L77 90 L50 71 L23 90 L32 58 L6 38 L39 37 Z"/></svg>
+        <svg class="jw-puz" viewBox="0 0 100 100"><path class="jw-sh soft jw-pop" style="--d:1" d="M12 30 H36 C 32 12, 64 12, 60 30 H86 V52 C 104 48, 104 80, 86 76 V90 H12 V72 C 30 76, 30 44, 12 48 Z"/></svg>
+        <svg class="jw-tri" viewBox="0 0 100 100"><path class="jw-sh jw-pop" style="--d:2" d="M50 12 L90 84 H10 Z"/></svg>
+        <svg class="jw-wave" viewBox="0 0 140 40"><path class="jw-sq jw-pop" style="--d:3" d="M6 24 Q 22 4, 38 20 T 70 20 T 102 20 T 134 18"/></svg>
+      </div>
+      <div class="jw-tx">
+        <span class="hkick rv">סדנאות יצירה, גילאי 6 עד 10</span>
+        <h3 class="rv">אחר צהריים אחד בשבוע שבו מותר ללכלך הכל</h3>
+        <p class="hlead rv">קבוצות של שמונה ילדים, מדריכה אחת, וכל החומרים עלינו. נפגשים בסטודיו ביום שלישי.</p>
+        <div class="hcta rv"><a class="hbtn" href="#b155b">להרשמה</a><a class="hbtn ghost" href="#b155b">שיעור ניסיון</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="demo-note"><b>שחזור.</b> השראה: w923 (מקסטק), קו מכחול אפור ענק מאחורי הכותרת והאובייקט, ומשאבים (צילום פנימי בלבד), צורות מפוזרות ושביל מקווקו מצויר. נבנה מאפס: הצורות, השבילים והקוד שלנו. <b>במה זה שונה ממה שיש:</b> g42 הוא קו ביד מתחת לכותרת, צמוד לטקסט. g263 מכניס צורות גיאומטריות כחלק מההרכב עצמו. כאן התכשיטים הם שכבה נפרדת מאחורי התוכן, שלא נוגעת בטקסט ובכפתורים. <b>החוקים (visual-language.md, תכשיטים):</b> אף תכשיט לא נראה כמו כפתור, אפס תכשיטים ליד אזור פעולה, ותכשיט מדבר באותה שפה כמו השאר: המכחול רך ועגול לצד מוצר מעוגל, הצורות עם פינות מעוגלות לצד כפתורים עגולים. <b>השביל המקווקו הוא איור, לא קו:</b> הוא מתעקל ועושה לולאה, אף פעם לא ישר, לא מפריד בין חלקים ולא צמוד לכותרת או לשם; הכלל נגד קווים ומפרידים לא נוגע בו. <b>השכבות (a08):</b> העטיפה עם <code>isolation:isolate</code>, שכבת התכשיטים <code>position:absolute; z-index:0; pointer-events:none; aria-hidden</code>, והתוכן <code>position:relative; z-index:1</code>. <b>הציור:</b> המכחול הוא נתיב אחד עם <code>pathLength=1</code> שמצטייר ב-<code>stroke-dashoffset</code>. השביל המקווקו לא יכול להצטייר ישירות (המקווקו כבר תופס את ה-dasharray), ולכן מתחתיו יש מסכה עם אותו נתיב מלא שמצטייר, והיא חושפת את המקווקו. הצורות קופצות פעם אחת בזו אחר זו. <b>פעם אחת ונשאר:</b> אין לולאה ואין ריחוף, כי תנועה שלא נגמרת דורשת כפתור עצירה, ואצלנו אין כפתורי עצירה. <b>בלי JS ובהפחתת תנועה:</b> הכל מצויר מההתחלה. <b>בטלפון</b> המכחול זז אל מאחורי המוצר, ומהצורות נשארים רק הכוכב והמשולש בפינות, הרחק מהטקסט. <b>צבע:</b> הכל מגוונים של צבע המבטא, כדי שהתכשיטים לא יתחרו בכפתור. <b>מינון:</b> סט אחד במסך, בהירו או בסקשן אחד באמצע העמוד, לא בכל סקשן. פתיחת העמוד (motion.md 2): ההירו מוסתר רק מאחורי html.open-anim, שהשורה הראשונה במארקאפ קובעת רק כשתנועה מותרת (בפרויקט היא עוברת ל-head). בלי JS הכל גלוי, ואם הסקריפט לא רץ ה-CSS מציג הכל אחרי 2.5 שניות. בעמוד עם הדר קובעים --t0 של 0.2 שניות כדי שההדר ייכנס ראשון, ומקצרים כך שהפתיחה כולה לא עוברת 1.2 שניות. המסך הראשון בפרויקט: min-height:100svh, תוכן ממורכז לגובה וריפוד עליון בגובה ההדר; hero-fit ו-hero-vcenter מכריעים, לא הגובה של הדמו.</div>
+<section class="mvcode">
+  <h2>קוד להדבקה</h2>
+  <p class="mvcode-lead">הקוד כאן עומד בפני עצמו. כל טוקן עיצוב נושא ברירת מחדל, מחלקות העזר של המאגר מוטמעות בו, ותגי הסקריפט מסודרים לפי הסדר הנכון. פרויקט שמגדיר <code>--accent</code> או <code>--line</code> משלו יורש אותם אוטומטית. הרכיב הזה מסתמך על <code>dir="rtl"</code>.</p>
+  <div class="mvcode-bar">
+    <button class="cp cp-main" data-cp="brief">📋 העתק הנחיה מלאה לסוכן</button>
+    <button class="cp" data-cp="css">CSS</button>
+    <button class="cp" data-cp="html">HTML</button>
+    <button class="cp" data-cp="js">JS</button>
+    
+    <a class="cp cp-link" href="../export/b155.html" target="_blank" rel="noopener">פתח קובץ עצמאי ↗</a>
+  </div>
+  <details class="mvcode-see"><summary>הצג את הקוד כאן</summary>
+    <h3>CSS</h3><pre><code>/* B155 · שכבת תכשיטים מאחורי ההירו */
+/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */
+.hf{position:relative;margin-inline:var(--gutter, clamp(24px, 5vw, 96px));border:1px solid var(--line, #e4e4ee);border-radius:var(--r, 14px);overflow:hidden;background:var(--bg, #f7f7fa);isolation:isolate}
+.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}
+.hf-top b{font-size:18px;font-weight:800}
+.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}
+@media (max-width:760px){.hf-top nav{display:none}}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent, #4a3aff);color:var(--accent-ink, #fff);text-decoration:none;
+  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}
+.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}
+.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}
+.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}
+.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */
+.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}
+/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */
+.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
+.rv-on .rv{animation:none}
+@keyframes rv-fs{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}
+  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}
+.jw{display:grid;gap:24px}
+.jw .hf{min-height:min(78vh,700px)}
+/* the stacking that keeps the jewels behind the content (anti-pattern a08): the layer is absolute at z 0, the content is relative at z 1 */
+.jw-in{position:relative;isolation:isolate;display:grid;align-items:center;min-height:inherit;padding:96px clamp(20px,5vw,72px) 48px}
+.jw-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.jw-deco svg{position:absolute;overflow:visible}
+.jw-tx{position:relative;z-index:1;display:grid;gap:18px;align-content:center}
+.jw-tx h3{margin:0;font-size:clamp(34px,min(4.6vw,8vh),68px);line-height:1.06;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+
+/* ---- A: the giant brush stroke behind the headline and the product ---- */
+.jwa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);background:var(--bg, #f7f7fa)}
+.jwa .jw-tx{max-width:32rem}
+.jwa-pd{position:relative;z-index:1;justify-self:center;width:min(100%,340px);aspect-ratio:4/5}
+.jwa-pd img{width:100%;height:100%;object-fit:contain;display:block}
+.jw-brush{inset-inline-end:-6%;top:6%;width:112%;height:88%}
+.jw-brush path{fill:none;stroke:color-mix(in srgb,var(--accent, #4a3aff) 16%,var(--bg, #f7f7fa));stroke-width:150;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* ---- B: scattered shapes and a hand-drawn dashed loop ---- */
+.jwb{justify-items:center;text-align:center;background:color-mix(in srgb,var(--accent, #4a3aff) 6%,var(--bg, #f7f7fa))}
+.jwb .jw-tx{justify-items:center;max-width:36rem}
+.jwb .hcta{justify-content:center}
+.jw-sh{fill:var(--accent, #4a3aff);stroke:var(--accent, #4a3aff);stroke-width:6;stroke-linejoin:round}
+.jw-sh.soft{fill:color-mix(in srgb,var(--accent, #4a3aff) 40%,var(--bg, #f7f7fa));stroke:color-mix(in srgb,var(--accent, #4a3aff) 40%,var(--bg, #f7f7fa))}
+.jw-sq{fill:none;stroke:color-mix(in srgb,var(--accent, #4a3aff) 60%,var(--bg, #f7f7fa));stroke-width:9;stroke-linecap:round}
+.jw-star{inset-inline-start:7%;top:16%;width:clamp(44px,4.6vw,72px)}
+.jw-puz{inset-inline-end:8%;top:13%;width:clamp(52px,5vw,80px);transform:rotate(-12deg)}
+.jw-tri{inset-inline-end:11%;bottom:12%;width:clamp(40px,4vw,64px);transform:rotate(18deg)}
+.jw-wave{inset-inline-start:9%;bottom:16%;width:clamp(90px,9vw,140px)}
+/* the loop runs across the top, from the star to the puzzle piece, above the kicker: never through the text and never near the buttons */
+.jw-loop{inset-inline:10%;top:4%;width:80%;height:18%}
+.jw-loop .dash{fill:none;stroke:var(--ink, #16182b);stroke-opacity:.4;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 11}
+.jw-loop .rev{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* ---- one entrance, then still. No idle loop: a loop would need a pause control ---- */
+.open-anim .jw-brush path,.open-anim .jw-loop .rev{stroke-dashoffset:1;animation:jw-draw 0s 2.5s forwards}
+.is-in .jw-brush path{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.6,.2,1) .15s}
+.is-in .jw-loop .rev{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.6,.2,1) .45s}
+.jw-pop{transform-box:fill-box;transform-origin:center;transition:opacity .6s cubic-bezier(.2,.6,.2,1),scale .6s cubic-bezier(.2,.6,.2,1)}
+.open-anim .jw-pop{opacity:0;scale:.4;animation:jw-pop 0s 2.5s forwards}
+.is-in .jw-pop{opacity:1;scale:1;transition-delay:calc(.2s + var(--d,0) * 120ms)}
+.rv-on .jw-brush path,.rv-on .jw-loop .rev,.rv-on .jw-pop{animation:none}
+@keyframes jw-draw{to{stroke-dashoffset:0}}
+@keyframes jw-pop{to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.jw-brush path,.jw-loop .rev,.jw-pop{transition:none!important}}
+
+/* phone: the brush moves behind the product only; of the shapes, only the two that stay clear of the text remain */
+@media (max-width:860px){.jw .hf{min-height:0}
+  .jw-in{padding:72px 20px 32px}
+  .jwa{grid-template-columns:1fr;gap:8px}
+  .jwa-pd{width:min(64%,240px);grid-row:2}
+  .jw-brush{inset-inline-end:-30%;top:auto;bottom:-4%;width:150%;height:56%}
+  .jw-tx h3{font-size:clamp(30px,8.4vw,40px)}
+  .jw-tx .hlead{display:none}
+  .jw-puz,.jw-wave,.jw-loop{display:none}
+  .jw-star{inset-inline-start:auto;inset-inline-end:6%;top:14%;width:32px}
+  .jw-tri{display:none}
+  .jwb .hcta{flex-wrap:nowrap;width:100%}.jwb .hcta .hbtn{flex:1;padding-inline:14px}}</code></pre>
+    <h3>HTML</h3><pre><code>&lt;script&gt;if(matchMedia("(prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("open-anim")&lt;/script&gt;
+&lt;div class="jw"&gt;
+  &lt;div class="hf"&gt;&lt;div class="hf-top"&gt;&lt;b&gt;לוגו&lt;/b&gt;&lt;nav&gt;&lt;span&gt;שירותים&lt;/span&gt;&lt;span&gt;פרויקטים&lt;/span&gt;&lt;span&gt;אודות&lt;/span&gt;&lt;/nav&gt;&lt;/div&gt;
+    &lt;section class="jw-in jwa" id="b155a"&gt;
+      &lt;div class="jw-deco" aria-hidden="true"&gt;
+        &lt;svg class="jw-brush" viewBox="0 0 1000 600" preserveAspectRatio="none"&gt;&lt;path pathLength="1" d="M60 420 C 180 250, 330 170, 470 250 S 700 470, 820 330 S 930 120, 960 150"/&gt;&lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div class="jw-tx"&gt;
+        &lt;span class="hkick rv"&gt;LUMA, בושם חדש&lt;/span&gt;
+        &lt;h3 class="rv"&gt;ריח אחד שנשאר איתך מהבוקר עד הלילה&lt;/h3&gt;
+        &lt;p class="hlead rv"&gt;תווי ענבר, תאנה ועץ ארז, בבקבוק זכוכית שממלאים מחדש.&lt;/p&gt;
+        &lt;div class="hcta rv"&gt;&lt;a class="hbtn" href="#b155a"&gt;לבחירת גודל&lt;/a&gt;&lt;a class="hbtn ghost" href="#b155a"&gt;דוגמית בחינם&lt;/a&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="jwa-pd rv" style="--i:1"&gt;&lt;img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/luma/t-2-06.webp" alt="בקבוק בושם זכוכית עם פקק זהב" decoding="async"&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class="hf"&gt;&lt;div class="hf-top"&gt;&lt;b&gt;לוגו&lt;/b&gt;&lt;nav&gt;&lt;span&gt;שירותים&lt;/span&gt;&lt;span&gt;פרויקטים&lt;/span&gt;&lt;span&gt;אודות&lt;/span&gt;&lt;/nav&gt;&lt;/div&gt;
+    &lt;section class="jw-in jwb" id="b155b"&gt;
+      &lt;div class="jw-deco" aria-hidden="true"&gt;
+        &lt;svg class="jw-loop" viewBox="0 0 800 160" preserveAspectRatio="none"&gt;
+          &lt;defs&gt;&lt;mask id="jw-m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="840" height="200"&gt;&lt;path class="rev" pathLength="1" d="M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30"/&gt;&lt;/mask&gt;&lt;/defs&gt;
+          &lt;path class="dash" mask="url(#jw-m)" d="M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30"/&gt;
+        &lt;/svg&gt;
+        &lt;svg class="jw-star" viewBox="0 0 100 100"&gt;&lt;path class="jw-sh jw-pop" style="--d:0" d="M50 6 L61 37 L94 38 L68 58 L77 90 L50 71 L23 90 L32 58 L6 38 L39 37 Z"/&gt;&lt;/svg&gt;
+        &lt;svg class="jw-puz" viewBox="0 0 100 100"&gt;&lt;path class="jw-sh soft jw-pop" style="--d:1" d="M12 30 H36 C 32 12, 64 12, 60 30 H86 V52 C 104 48, 104 80, 86 76 V90 H12 V72 C 30 76, 30 44, 12 48 Z"/&gt;&lt;/svg&gt;
+        &lt;svg class="jw-tri" viewBox="0 0 100 100"&gt;&lt;path class="jw-sh jw-pop" style="--d:2" d="M50 12 L90 84 H10 Z"/&gt;&lt;/svg&gt;
+        &lt;svg class="jw-wave" viewBox="0 0 140 40"&gt;&lt;path class="jw-sq jw-pop" style="--d:3" d="M6 24 Q 22 4, 38 20 T 70 20 T 102 20 T 134 18"/&gt;&lt;/svg&gt;
+      &lt;/div&gt;
+      &lt;div class="jw-tx"&gt;
+        &lt;span class="hkick rv"&gt;סדנאות יצירה, גילאי 6 עד 10&lt;/span&gt;
+        &lt;h3 class="rv"&gt;אחר צהריים אחד בשבוע שבו מותר ללכלך הכל&lt;/h3&gt;
+        &lt;p class="hlead rv"&gt;קבוצות של שמונה ילדים, מדריכה אחת, וכל החומרים עלינו. נפגשים בסטודיו ביום שלישי.&lt;/p&gt;
+        &lt;div class="hcta rv"&gt;&lt;a class="hbtn" href="#b155b"&gt;להרשמה&lt;/a&gt;&lt;a class="hbtn ghost" href="#b155b"&gt;שיעור ניסיון&lt;/a&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <h3>JS</h3><pre><code>// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:
+// an observer does not update while the tab is throttled (and on a real site the hero is usually
+// on screen at load anyway), and an entrance that never fires leaves the hero invisible.
+function inView(el,f){
+  var ro;
+  function chk(){
+    var r=el.getBoundingClientRect();
+    if(r.top&lt;innerHeight*.9&amp;&amp;r.bottom&gt;0){off();f();}
+  }
+  function off(){removeEventListener("scroll",chk);removeEventListener("resize",chk);if(ro)ro.disconnect();}
+  addEventListener("scroll",chk,{passive:true}); addEventListener("resize",chk);
+  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view
+  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}
+  requestAnimationFrame(chk); setTimeout(chk,300);
+}
+function enter(root){
+  var els=root.querySelectorAll(".rv");
+  els.forEach(function(el,i){if(!el.style.getPropertyValue("--i"))el.style.setProperty("--i",i);});
+  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance
+  if(els.length&amp;&amp;getComputedStyle(els[0]).opacity==="1")root.classList.add("is-in");
+  root.classList.add("rv-on");
+  inView(root,function(){root.classList.add("is-in");});
+}
+enter(document.getElementById("b155a"));
+enter(document.getElementById("b155b"));</code></pre>
+  </details>
+  <script type="application/json" id="mvcode-data">{"brief":"מהלך מתוך Motion Vault: MV:b155 · שכבת תכשיטים מאחורי ההירו\nעמוד הדמו: https://liavwebdesign-spec.github.io/motion-vault/behavior/b155.html\nקובץ עצמאי לבדיקה: https://liavwebdesign-spec.github.io/motion-vault/export/b155.html\n\nמה זה עושה: שכבה דקורטיבית שיושבת מאחורי הכותרת והוויז'ואל, בשתי גרסאות. בראשונה, קו מכחול רך וענק מצטייר פעם אחת מאחורי המוצר. בשנייה, צורות קטנות (כוכב, משולש, חלק פאזל, קו גלי) מפוזרות בפינות, ושביל מקווקו בלולאה מצטייר ביניהן כמו ציור יד. הכל נכנס פעם אחת עם ההירו ונשאר במקום.\nמתי משתמשים: עיצוב שמרגיש יבש וצריך עניין, או הירו עם חלל ריק שצריך לסגור את הקומפוזיציה. המכחול לאתר בוגר עם מוצר או אובייקט אחד (בית ספר, טכנולוגיה, מוצר יוקרה). הצורות והשביל לאתר משחקי וחם: ילדים, סדנאות, חינוך, קהילה, אוכל. מתי לא: חנות, טופס, מחירים או צ'קאאוט (אפס תכשיטים באזור פעולה), מסך שכבר עמוס, או לצד מהלך דקורטיבי אחר באותו מסך.\nסוג אתר: אתר תדמית · דף נחיתה · חנות · פורטפוליו וסטודיו\nבסקשן: הירו · אודות וצוות · נשימה ומעבר\nאופי: רק באתר חוויתי\nתפקיד ומינון: משרת תוכן, פעם אחת בעמוד\nמתי לא: חנות, טופס, מחירים או צ'קאאוט; מסך שכבר עמוס; לצד מהלך דקורטיבי אחר\n\nכללי הטמעה:\n1. הקוד למטה עומד בפני עצמו. כל משתנה CSS נושא ברירת מחדל, ולכן אם הפרויקט מגדיר --accent, --line, --ink או --gutter משלו, הרכיב יורש אותם אוטומטית. אם לא, הוא עדיין נראה נכון.\n2. הרכיב מסתמך על dir=\"rtl\" בשורש המסמך. בלי זה כל המיקומים הלוגיים מתהפכים.\n3. ה-JS חייב לרוץ אחרי שה-HTML כבר קיים ב-DOM.\n\nהטקסט: כל הטקסט בדמו הוא ממלא מקום ולא נכנס לפרויקט. הטקסט בא מהקופי המאושר של הפרויקט. מספר לפני כותרת רק כשהסדר הוא מידע (שלבים, רצף, דירוג), וכרטיס לא נבנה כברירת מחדל ממספר, קטגוריה, כותרת, תיאור וקישור עם חץ.\n\n=== CSS ===\n/* B155 · שכבת תכשיטים מאחורי ההירו */\n/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */\n.hf{position:relative;margin-inline:var(--gutter, clamp(24px, 5vw, 96px));border:1px solid var(--line, #e4e4ee);border-radius:var(--r, 14px);overflow:hidden;background:var(--bg, #f7f7fa);isolation:isolate}\n.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}\n.hf-top b{font-size:18px;font-weight:800}\n.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}\n@media (max-width:760px){.hf-top nav{display:none}}\n.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent, #4a3aff);color:var(--accent-ink, #fff);text-decoration:none;\n  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}\n.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}\n@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}\n.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}\n.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}\n.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}\n.hcta{display:flex;flex-wrap:wrap;gap:12px}\n\n/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */\n.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}\n.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}\n/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */\n.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}\n.rv-on .rv{animation:none}\n@keyframes rv-fs{to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}\n  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}\n.jw{display:grid;gap:24px}\n.jw .hf{min-height:min(78vh,700px)}\n/* the stacking that keeps the jewels behind the content (anti-pattern a08): the layer is absolute at z 0, the content is relative at z 1 */\n.jw-in{position:relative;isolation:isolate;display:grid;align-items:center;min-height:inherit;padding:96px clamp(20px,5vw,72px) 48px}\n.jw-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}\n.jw-deco svg{position:absolute;overflow:visible}\n.jw-tx{position:relative;z-index:1;display:grid;gap:18px;align-content:center}\n.jw-tx h3{margin:0;font-size:clamp(34px,min(4.6vw,8vh),68px);line-height:1.06;font-weight:800;letter-spacing:-.01em;text-wrap:balance}\n\n/* ---- A: the giant brush stroke behind the headline and the product ---- */\n.jwa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);background:var(--bg, #f7f7fa)}\n.jwa .jw-tx{max-width:32rem}\n.jwa-pd{position:relative;z-index:1;justify-self:center;width:min(100%,340px);aspect-ratio:4/5}\n.jwa-pd img{width:100%;height:100%;object-fit:contain;display:block}\n.jw-brush{inset-inline-end:-6%;top:6%;width:112%;height:88%}\n.jw-brush path{fill:none;stroke:color-mix(in srgb,var(--accent, #4a3aff) 16%,var(--bg, #f7f7fa));stroke-width:150;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}\n\n/* ---- B: scattered shapes and a hand-drawn dashed loop ---- */\n.jwb{justify-items:center;text-align:center;background:color-mix(in srgb,var(--accent, #4a3aff) 6%,var(--bg, #f7f7fa))}\n.jwb .jw-tx{justify-items:center;max-width:36rem}\n.jwb .hcta{justify-content:center}\n.jw-sh{fill:var(--accent, #4a3aff);stroke:var(--accent, #4a3aff);stroke-width:6;stroke-linejoin:round}\n.jw-sh.soft{fill:color-mix(in srgb,var(--accent, #4a3aff) 40%,var(--bg, #f7f7fa));stroke:color-mix(in srgb,var(--accent, #4a3aff) 40%,var(--bg, #f7f7fa))}\n.jw-sq{fill:none;stroke:color-mix(in srgb,var(--accent, #4a3aff) 60%,var(--bg, #f7f7fa));stroke-width:9;stroke-linecap:round}\n.jw-star{inset-inline-start:7%;top:16%;width:clamp(44px,4.6vw,72px)}\n.jw-puz{inset-inline-end:8%;top:13%;width:clamp(52px,5vw,80px);transform:rotate(-12deg)}\n.jw-tri{inset-inline-end:11%;bottom:12%;width:clamp(40px,4vw,64px);transform:rotate(18deg)}\n.jw-wave{inset-inline-start:9%;bottom:16%;width:clamp(90px,9vw,140px)}\n/* the loop runs across the top, from the star to the puzzle piece, above the kicker: never through the text and never near the buttons */\n.jw-loop{inset-inline:10%;top:4%;width:80%;height:18%}\n.jw-loop .dash{fill:none;stroke:var(--ink, #16182b);stroke-opacity:.4;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 11}\n.jw-loop .rev{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}\n\n/* ---- one entrance, then still. No idle loop: a loop would need a pause control ---- */\n.open-anim .jw-brush path,.open-anim .jw-loop .rev{stroke-dashoffset:1;animation:jw-draw 0s 2.5s forwards}\n.is-in .jw-brush path{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.6,.2,1) .15s}\n.is-in .jw-loop .rev{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.6,.2,1) .45s}\n.jw-pop{transform-box:fill-box;transform-origin:center;transition:opacity .6s cubic-bezier(.2,.6,.2,1),scale .6s cubic-bezier(.2,.6,.2,1)}\n.open-anim .jw-pop{opacity:0;scale:.4;animation:jw-pop 0s 2.5s forwards}\n.is-in .jw-pop{opacity:1;scale:1;transition-delay:calc(.2s + var(--d,0) * 120ms)}\n.rv-on .jw-brush path,.rv-on .jw-loop .rev,.rv-on .jw-pop{animation:none}\n@keyframes jw-draw{to{stroke-dashoffset:0}}\n@keyframes jw-pop{to{opacity:1;scale:1}}\n@media (prefers-reduced-motion:reduce){.jw-brush path,.jw-loop .rev,.jw-pop{transition:none!important}}\n\n/* phone: the brush moves behind the product only; of the shapes, only the two that stay clear of the text remain */\n@media (max-width:860px){.jw .hf{min-height:0}\n  .jw-in{padding:72px 20px 32px}\n  .jwa{grid-template-columns:1fr;gap:8px}\n  .jwa-pd{width:min(64%,240px);grid-row:2}\n  .jw-brush{inset-inline-end:-30%;top:auto;bottom:-4%;width:150%;height:56%}\n  .jw-tx h3{font-size:clamp(30px,8.4vw,40px)}\n  .jw-tx .hlead{display:none}\n  .jw-puz,.jw-wave,.jw-loop{display:none}\n  .jw-star{inset-inline-start:auto;inset-inline-end:6%;top:14%;width:32px}\n  .jw-tri{display:none}\n  .jwb .hcta{flex-wrap:nowrap;width:100%}.jwb .hcta .hbtn{flex:1;padding-inline:14px}}\n\n=== HTML ===\n<script>if(matchMedia(\"(prefers-reduced-motion:no-preference)\").matches)document.documentElement.classList.add(\"open-anim\")<\/script>\n<div class=\"jw\">\n  <div class=\"hf\"><div class=\"hf-top\"><b>לוגו<\/b><nav><span>שירותים<\/span><span>פרויקטים<\/span><span>אודות<\/span><\/nav><\/div>\n    <section class=\"jw-in jwa\" id=\"b155a\">\n      <div class=\"jw-deco\" aria-hidden=\"true\">\n        <svg class=\"jw-brush\" viewBox=\"0 0 1000 600\" preserveAspectRatio=\"none\"><path pathLength=\"1\" d=\"M60 420 C 180 250, 330 170, 470 250 S 700 470, 820 330 S 930 120, 960 150\"/><\/svg>\n      <\/div>\n      <div class=\"jw-tx\">\n        <span class=\"hkick rv\">LUMA, בושם חדש<\/span>\n        <h3 class=\"rv\">ריח אחד שנשאר איתך מהבוקר עד הלילה<\/h3>\n        <p class=\"hlead rv\">תווי ענבר, תאנה ועץ ארז, בבקבוק זכוכית שממלאים מחדש.<\/p>\n        <div class=\"hcta rv\"><a class=\"hbtn\" href=\"#b155a\">לבחירת גודל<\/a><a class=\"hbtn ghost\" href=\"#b155a\">דוגמית בחינם<\/a><\/div>\n      <\/div>\n      <div class=\"jwa-pd rv\" style=\"--i:1\"><img src=\"https://liavwebdesign-spec.github.io/motion-vault/assets/media/luma/t-2-06.webp\" alt=\"בקבוק בושם זכוכית עם פקק זהב\" decoding=\"async\"><\/div>\n    <\/section>\n  <\/div>\n  <div class=\"hf\"><div class=\"hf-top\"><b>לוגו<\/b><nav><span>שירותים<\/span><span>פרויקטים<\/span><span>אודות<\/span><\/nav><\/div>\n    <section class=\"jw-in jwb\" id=\"b155b\">\n      <div class=\"jw-deco\" aria-hidden=\"true\">\n        <svg class=\"jw-loop\" viewBox=\"0 0 800 160\" preserveAspectRatio=\"none\">\n          <defs><mask id=\"jw-m\" maskUnits=\"userSpaceOnUse\" x=\"-20\" y=\"-20\" width=\"840\" height=\"200\"><path class=\"rev\" pathLength=\"1\" d=\"M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30\"/><\/mask><\/defs>\n          <path class=\"dash\" mask=\"url(#jw-m)\" d=\"M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30\"/>\n        <\/svg>\n        <svg class=\"jw-star\" viewBox=\"0 0 100 100\"><path class=\"jw-sh jw-pop\" style=\"--d:0\" d=\"M50 6 L61 37 L94 38 L68 58 L77 90 L50 71 L23 90 L32 58 L6 38 L39 37 Z\"/><\/svg>\n        <svg class=\"jw-puz\" viewBox=\"0 0 100 100\"><path class=\"jw-sh soft jw-pop\" style=\"--d:1\" d=\"M12 30 H36 C 32 12, 64 12, 60 30 H86 V52 C 104 48, 104 80, 86 76 V90 H12 V72 C 30 76, 30 44, 12 48 Z\"/><\/svg>\n        <svg class=\"jw-tri\" viewBox=\"0 0 100 100\"><path class=\"jw-sh jw-pop\" style=\"--d:2\" d=\"M50 12 L90 84 H10 Z\"/><\/svg>\n        <svg class=\"jw-wave\" viewBox=\"0 0 140 40\"><path class=\"jw-sq jw-pop\" style=\"--d:3\" d=\"M6 24 Q 22 4, 38 20 T 70 20 T 102 20 T 134 18\"/><\/svg>\n      <\/div>\n      <div class=\"jw-tx\">\n        <span class=\"hkick rv\">סדנאות יצירה, גילאי 6 עד 10<\/span>\n        <h3 class=\"rv\">אחר צהריים אחד בשבוע שבו מותר ללכלך הכל<\/h3>\n        <p class=\"hlead rv\">קבוצות של שמונה ילדים, מדריכה אחת, וכל החומרים עלינו. נפגשים בסטודיו ביום שלישי.<\/p>\n        <div class=\"hcta rv\"><a class=\"hbtn\" href=\"#b155b\">להרשמה<\/a><a class=\"hbtn ghost\" href=\"#b155b\">שיעור ניסיון<\/a><\/div>\n      <\/div>\n    <\/section>\n  <\/div>\n<\/div>\n\n=== JS ===\n// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:\n// an observer does not update while the tab is throttled (and on a real site the hero is usually\n// on screen at load anyway), and an entrance that never fires leaves the hero invisible.\nfunction inView(el,f){\n  var ro;\n  function chk(){\n    var r=el.getBoundingClientRect();\n    if(r.top<innerHeight*.9&&r.bottom>0){off();f();}\n  }\n  function off(){removeEventListener(\"scroll\",chk);removeEventListener(\"resize\",chk);if(ro)ro.disconnect();}\n  addEventListener(\"scroll\",chk,{passive:true}); addEventListener(\"resize\",chk);\n  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view\n  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}\n  requestAnimationFrame(chk); setTimeout(chk,300);\n}\nfunction enter(root){\n  var els=root.querySelectorAll(\".rv\");\n  els.forEach(function(el,i){if(!el.style.getPropertyValue(\"--i\"))el.style.setProperty(\"--i\",i);});\n  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance\n  if(els.length&&getComputedStyle(els[0]).opacity===\"1\")root.classList.add(\"is-in\");\n  root.classList.add(\"rv-on\");\n  inView(root,function(){root.classList.add(\"is-in\");});\n}\nenter(document.getElementById(\"b155a\"));\nenter(document.getElementById(\"b155b\"));\n\nהערת מימוש מהמאגר:\nשחזור. השראה: w923 (מקסטק), קו מכחול אפור ענק מאחורי הכותרת והאובייקט, ומשאבים (צילום פנימי בלבד), צורות מפוזרות ושביל מקווקו מצויר. נבנה מאפס: הצורות, השבילים והקוד שלנו. במה זה שונה ממה שיש: g42 הוא קו ביד מתחת לכותרת, צמוד לטקסט. g263 מכניס צורות גיאומטריות כחלק מההרכב עצמו. כאן התכשיטים הם שכבה נפרדת מאחורי התוכן, שלא נוגעת בטקסט ובכפתורים. החוקים (visual-language.md, תכשיטים): אף תכשיט לא נראה כמו כפתור, אפס תכשיטים ליד אזור פעולה, ותכשיט מדבר באותה שפה כמו השאר: המכחול רך ועגול לצד מוצר מעוגל, הצורות עם פינות מעוגלות לצד כפתורים עגולים. השביל המקווקו הוא איור, לא קו: הוא מתעקל ועושה לולאה, אף פעם לא ישר, לא מפריד בין חלקים ולא צמוד לכותרת או לשם; הכלל נגד קווים ומפרידים לא נוגע בו. השכבות (a08): העטיפה עם `isolation:isolate`, שכבת התכשיטים `position:absolute; z-index:0; pointer-events:none; aria-hidden`, והתוכן `position:relative; z-index:1`. הציור: המכחול הוא נתיב אחד עם `pathLength=1` שמצטייר ב-`stroke-dashoffset`. השביל המקווקו לא יכול להצטייר ישירות (המקווקו כבר תופס את ה-dasharray), ולכן מתחתיו יש מסכה עם אותו נתיב מלא שמצטייר, והיא חושפת את המקווקו. הצורות קופצות פעם אחת בזו אחר זו. פעם אחת ונשאר: אין לולאה ואין ריחוף, כי תנועה שלא נגמרת דורשת כפתור עצירה, ואצלנו אין כפתורי עצירה. בלי JS ובהפחתת תנועה: הכל מצויר מההתחלה. בטלפון המכחול זז אל מאחורי המוצר, ומהצורות נשארים רק הכוכב והמשולש בפינות, הרחק מהטקסט. צבע: הכל מגוונים של צבע המבטא, כדי שהתכשיטים לא יתחרו בכפתור. מינון: סט אחד במסך, בהירו או בסקשן אחד באמצע העמוד, לא בכל סקשן. פתיחת העמוד (motion.md 2): ההירו מוסתר רק מאחורי html.open-anim, שהשורה הראשונה במארקאפ קובעת רק כשתנועה מותרת (בפרויקט היא עוברת ל-head). בלי JS הכל גלוי, ואם הסקריפט לא רץ ה-CSS מציג הכל אחרי 2.5 שניות. בעמוד עם הדר קובעים --t0 של 0.2 שניות כדי שההדר ייכנס ראשון, ומקצרים כך שהפתיחה כולה לא עוברת 1.2 שניות. המסך הראשון בפרויקט: min-height:100svh, תוכן ממורכז לגובה וריפוד עליון בגובה ההדר; hero-fit ו-hero-vcenter מכריעים, לא הגובה של הדמו.\n\n=== המרה ל-React או ל-Lovable ===\nהכללים כאן נבדקו בפועל בפרויקט Vite + React עם StrictMode דלוק, ולא נכתבו מהזיכרון.\n\nהמרת המארקאפ:\n- class ל-className, for ל-htmlFor, style=\"a:b\" לאובייקט, ותגים ריקים נסגרים בעצמם.\n- input עם checked חייב להפוך ל-defaultChecked. ב-JSX תכונת checked בלי onChange הופכת את השדה לקריאה בלבד והוא פשוט לא נלחץ.\n- תכונות מקף הופכות ל-camelCase: playsinline ל-playsInline, autoplay ל-autoPlay.\n- אם ה-HTML מכיל יותר מאלמנט אחד ברמה העליונה, עטוף ב-Fragment.\n\nה-CSS:\n- אל תמיר למחלקות Tailwind. חלק גדול מהכללים נשען על nth-child, על פסאודו-אלמנטים ועל משתני CSS שמונפשים, וזה נשבר בהמרה. שים את הקובץ כמו שהוא וייבא אותו בקומפוננטה.\n\nJS:\n- אין GSAP כאן. ה-JS נכנס ל-useEffect עם ref לשורש, והניקוי חייב לשחרר מה שנפתח: observer.disconnect() ל-IntersectionObserver, ו-AbortController לכל addEventListener. בלי זה StrictMode משאיר מופע תלוי באוויר.","css":"/* B155 · שכבת תכשיטים מאחורי ההירו */\n/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */\n.hf{position:relative;margin-inline:var(--gutter, clamp(24px, 5vw, 96px));border:1px solid var(--line, #e4e4ee);border-radius:var(--r, 14px);overflow:hidden;background:var(--bg, #f7f7fa);isolation:isolate}\n.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}\n.hf-top b{font-size:18px;font-weight:800}\n.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}\n@media (max-width:760px){.hf-top nav{display:none}}\n.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent, #4a3aff);color:var(--accent-ink, #fff);text-decoration:none;\n  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}\n.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}\n@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}\n.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}\n.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}\n.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}\n.hcta{display:flex;flex-wrap:wrap;gap:12px}\n\n/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */\n.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}\n.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}\n/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */\n.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}\n.rv-on .rv{animation:none}\n@keyframes rv-fs{to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}\n  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}\n.jw{display:grid;gap:24px}\n.jw .hf{min-height:min(78vh,700px)}\n/* the stacking that keeps the jewels behind the content (anti-pattern a08): the layer is absolute at z 0, the content is relative at z 1 */\n.jw-in{position:relative;isolation:isolate;display:grid;align-items:center;min-height:inherit;padding:96px clamp(20px,5vw,72px) 48px}\n.jw-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}\n.jw-deco svg{position:absolute;overflow:visible}\n.jw-tx{position:relative;z-index:1;display:grid;gap:18px;align-content:center}\n.jw-tx h3{margin:0;font-size:clamp(34px,min(4.6vw,8vh),68px);line-height:1.06;font-weight:800;letter-spacing:-.01em;text-wrap:balance}\n\n/* ---- A: the giant brush stroke behind the headline and the product ---- */\n.jwa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);background:var(--bg, #f7f7fa)}\n.jwa .jw-tx{max-width:32rem}\n.jwa-pd{position:relative;z-index:1;justify-self:center;width:min(100%,340px);aspect-ratio:4/5}\n.jwa-pd img{width:100%;height:100%;object-fit:contain;display:block}\n.jw-brush{inset-inline-end:-6%;top:6%;width:112%;height:88%}\n.jw-brush path{fill:none;stroke:color-mix(in srgb,var(--accent, #4a3aff) 16%,var(--bg, #f7f7fa));stroke-width:150;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}\n\n/* ---- B: scattered shapes and a hand-drawn dashed loop ---- */\n.jwb{justify-items:center;text-align:center;background:color-mix(in srgb,var(--accent, #4a3aff) 6%,var(--bg, #f7f7fa))}\n.jwb .jw-tx{justify-items:center;max-width:36rem}\n.jwb .hcta{justify-content:center}\n.jw-sh{fill:var(--accent, #4a3aff);stroke:var(--accent, #4a3aff);stroke-width:6;stroke-linejoin:round}\n.jw-sh.soft{fill:color-mix(in srgb,var(--accent, #4a3aff) 40%,var(--bg, #f7f7fa));stroke:color-mix(in srgb,var(--accent, #4a3aff) 40%,var(--bg, #f7f7fa))}\n.jw-sq{fill:none;stroke:color-mix(in srgb,var(--accent, #4a3aff) 60%,var(--bg, #f7f7fa));stroke-width:9;stroke-linecap:round}\n.jw-star{inset-inline-start:7%;top:16%;width:clamp(44px,4.6vw,72px)}\n.jw-puz{inset-inline-end:8%;top:13%;width:clamp(52px,5vw,80px);transform:rotate(-12deg)}\n.jw-tri{inset-inline-end:11%;bottom:12%;width:clamp(40px,4vw,64px);transform:rotate(18deg)}\n.jw-wave{inset-inline-start:9%;bottom:16%;width:clamp(90px,9vw,140px)}\n/* the loop runs across the top, from the star to the puzzle piece, above the kicker: never through the text and never near the buttons */\n.jw-loop{inset-inline:10%;top:4%;width:80%;height:18%}\n.jw-loop .dash{fill:none;stroke:var(--ink, #16182b);stroke-opacity:.4;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 11}\n.jw-loop .rev{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}\n\n/* ---- one entrance, then still. No idle loop: a loop would need a pause control ---- */\n.open-anim .jw-brush path,.open-anim .jw-loop .rev{stroke-dashoffset:1;animation:jw-draw 0s 2.5s forwards}\n.is-in .jw-brush path{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.6,.2,1) .15s}\n.is-in .jw-loop .rev{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.6,.2,1) .45s}\n.jw-pop{transform-box:fill-box;transform-origin:center;transition:opacity .6s cubic-bezier(.2,.6,.2,1),scale .6s cubic-bezier(.2,.6,.2,1)}\n.open-anim .jw-pop{opacity:0;scale:.4;animation:jw-pop 0s 2.5s forwards}\n.is-in .jw-pop{opacity:1;scale:1;transition-delay:calc(.2s + var(--d,0) * 120ms)}\n.rv-on .jw-brush path,.rv-on .jw-loop .rev,.rv-on .jw-pop{animation:none}\n@keyframes jw-draw{to{stroke-dashoffset:0}}\n@keyframes jw-pop{to{opacity:1;scale:1}}\n@media (prefers-reduced-motion:reduce){.jw-brush path,.jw-loop .rev,.jw-pop{transition:none!important}}\n\n/* phone: the brush moves behind the product only; of the shapes, only the two that stay clear of the text remain */\n@media (max-width:860px){.jw .hf{min-height:0}\n  .jw-in{padding:72px 20px 32px}\n  .jwa{grid-template-columns:1fr;gap:8px}\n  .jwa-pd{width:min(64%,240px);grid-row:2}\n  .jw-brush{inset-inline-end:-30%;top:auto;bottom:-4%;width:150%;height:56%}\n  .jw-tx h3{font-size:clamp(30px,8.4vw,40px)}\n  .jw-tx .hlead{display:none}\n  .jw-puz,.jw-wave,.jw-loop{display:none}\n  .jw-star{inset-inline-start:auto;inset-inline-end:6%;top:14%;width:32px}\n  .jw-tri{display:none}\n  .jwb .hcta{flex-wrap:nowrap;width:100%}.jwb .hcta .hbtn{flex:1;padding-inline:14px}}","html":"<script>if(matchMedia(\"(prefers-reduced-motion:no-preference)\").matches)document.documentElement.classList.add(\"open-anim\")<\/script>\n<div class=\"jw\">\n  <div class=\"hf\"><div class=\"hf-top\"><b>לוגו<\/b><nav><span>שירותים<\/span><span>פרויקטים<\/span><span>אודות<\/span><\/nav><\/div>\n    <section class=\"jw-in jwa\" id=\"b155a\">\n      <div class=\"jw-deco\" aria-hidden=\"true\">\n        <svg class=\"jw-brush\" viewBox=\"0 0 1000 600\" preserveAspectRatio=\"none\"><path pathLength=\"1\" d=\"M60 420 C 180 250, 330 170, 470 250 S 700 470, 820 330 S 930 120, 960 150\"/><\/svg>\n      <\/div>\n      <div class=\"jw-tx\">\n        <span class=\"hkick rv\">LUMA, בושם חדש<\/span>\n        <h3 class=\"rv\">ריח אחד שנשאר איתך מהבוקר עד הלילה<\/h3>\n        <p class=\"hlead rv\">תווי ענבר, תאנה ועץ ארז, בבקבוק זכוכית שממלאים מחדש.<\/p>\n        <div class=\"hcta rv\"><a class=\"hbtn\" href=\"#b155a\">לבחירת גודל<\/a><a class=\"hbtn ghost\" href=\"#b155a\">דוגמית בחינם<\/a><\/div>\n      <\/div>\n      <div class=\"jwa-pd rv\" style=\"--i:1\"><img src=\"https://liavwebdesign-spec.github.io/motion-vault/assets/media/luma/t-2-06.webp\" alt=\"בקבוק בושם זכוכית עם פקק זהב\" decoding=\"async\"><\/div>\n    <\/section>\n  <\/div>\n  <div class=\"hf\"><div class=\"hf-top\"><b>לוגו<\/b><nav><span>שירותים<\/span><span>פרויקטים<\/span><span>אודות<\/span><\/nav><\/div>\n    <section class=\"jw-in jwb\" id=\"b155b\">\n      <div class=\"jw-deco\" aria-hidden=\"true\">\n        <svg class=\"jw-loop\" viewBox=\"0 0 800 160\" preserveAspectRatio=\"none\">\n          <defs><mask id=\"jw-m\" maskUnits=\"userSpaceOnUse\" x=\"-20\" y=\"-20\" width=\"840\" height=\"200\"><path class=\"rev\" pathLength=\"1\" d=\"M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30\"/><\/mask><\/defs>\n          <path class=\"dash\" mask=\"url(#jw-m)\" d=\"M20 110 C 80 30, 180 20, 210 70 C 235 115, 160 130, 150 90 C 140 50, 260 20, 400 36 S 640 90, 780 30\"/>\n        <\/svg>\n        <svg class=\"jw-star\" viewBox=\"0 0 100 100\"><path class=\"jw-sh jw-pop\" style=\"--d:0\" d=\"M50 6 L61 37 L94 38 L68 58 L77 90 L50 71 L23 90 L32 58 L6 38 L39 37 Z\"/><\/svg>\n        <svg class=\"jw-puz\" viewBox=\"0 0 100 100\"><path class=\"jw-sh soft jw-pop\" style=\"--d:1\" d=\"M12 30 H36 C 32 12, 64 12, 60 30 H86 V52 C 104 48, 104 80, 86 76 V90 H12 V72 C 30 76, 30 44, 12 48 Z\"/><\/svg>\n        <svg class=\"jw-tri\" viewBox=\"0 0 100 100\"><path class=\"jw-sh jw-pop\" style=\"--d:2\" d=\"M50 12 L90 84 H10 Z\"/><\/svg>\n        <svg class=\"jw-wave\" viewBox=\"0 0 140 40\"><path class=\"jw-sq jw-pop\" style=\"--d:3\" d=\"M6 24 Q 22 4, 38 20 T 70 20 T 102 20 T 134 18\"/><\/svg>\n      <\/div>\n      <div class=\"jw-tx\">\n        <span class=\"hkick rv\">סדנאות יצירה, גילאי 6 עד 10<\/span>\n        <h3 class=\"rv\">אחר צהריים אחד בשבוע שבו מותר ללכלך הכל<\/h3>\n        <p class=\"hlead rv\">קבוצות של שמונה ילדים, מדריכה אחת, וכל החומרים עלינו. נפגשים בסטודיו ביום שלישי.<\/p>\n        <div class=\"hcta rv\"><a class=\"hbtn\" href=\"#b155b\">להרשמה<\/a><a class=\"hbtn ghost\" href=\"#b155b\">שיעור ניסיון<\/a><\/div>\n      <\/div>\n    <\/section>\n  <\/div>\n<\/div>","js":"// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:\n// an observer does not update while the tab is throttled (and on a real site the hero is usually\n// on screen at load anyway), and an entrance that never fires leaves the hero invisible.\nfunction inView(el,f){\n  var ro;\n  function chk(){\n    var r=el.getBoundingClientRect();\n    if(r.top<innerHeight*.9&&r.bottom>0){off();f();}\n  }\n  function off(){removeEventListener(\"scroll\",chk);removeEventListener(\"resize\",chk);if(ro)ro.disconnect();}\n  addEventListener(\"scroll\",chk,{passive:true}); addEventListener(\"resize\",chk);\n  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view\n  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}\n  requestAnimationFrame(chk); setTimeout(chk,300);\n}\nfunction enter(root){\n  var els=root.querySelectorAll(\".rv\");\n  els.forEach(function(el,i){if(!el.style.getPropertyValue(\"--i\"))el.style.setProperty(\"--i\",i);});\n  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance\n  if(els.length&&getComputedStyle(els[0]).opacity===\"1\")root.classList.add(\"is-in\");\n  root.classList.add(\"rv-on\");\n  inView(root,function(){root.classList.add(\"is-in\");});\n}\nenter(document.getElementById(\"b155a\"));\nenter(document.getElementById(\"b155b\"));","scripts":"","rtl":true}</script>
+</section>
+<nav class="vpn-foot" aria-label="הפריט הקודם והבא"><a href="b154.html" rel="prev"><small>→ הקודם</small><b>טאבים שהגלולה שלהם צובעת את הטקסט בדיוק בקצה</b></a><a href="b01.html" rel="next"><small>הבא ←</small><b>מרקי (רצועה נעה)</b></a></nav>
+
+<script src="../assets/baseline.js?v=bd2ca1a0"></script>
+<script src="../assets/status.js?v=38ce7fee"></script>
+<script src="../assets/tray.js"></script>
+<script>
+if(window.MV)MV.panel(document.querySelector("[data-mvpanel]"));
+document.querySelector(".mvid").addEventListener("click",function(){
+  navigator.clipboard.writeText(this.dataset.mvid+" · שכבת תכשיטים מאחורי ההירו").then(()=>{
+    this.classList.add("copied");const c=this.querySelector("code").textContent;
+    this.innerHTML="<code>"+c+"</code> הועתק ✓";
+    setTimeout(()=>{this.classList.remove("copied");this.innerHTML="<code>"+c+"</code> העתק מזהה";},1800);
+  });
+});
+(function(){
+  var data=JSON.parse(document.getElementById("mvcode-data").textContent);
+  document.querySelectorAll(".mvcode .cp[data-cp]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var txt=data[b.dataset.cp]; if(!txt)return;
+      navigator.clipboard.writeText(txt).then(function(){
+        var was=b.textContent; b.classList.add("copied"); b.textContent="הועתק ✓";
+        setTimeout(function(){b.classList.remove("copied");b.textContent=was;},1600);
+      });
+    });
+  });
+})();
+
+
+// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:
+// an observer does not update while the tab is throttled (and on a real site the hero is usually
+// on screen at load anyway), and an entrance that never fires leaves the hero invisible.
+function inView(el,f){
+  var ro;
+  function chk(){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight*.9&&r.bottom>0){off();f();}
+  }
+  function off(){removeEventListener("scroll",chk);removeEventListener("resize",chk);if(ro)ro.disconnect();}
+  addEventListener("scroll",chk,{passive:true}); addEventListener("resize",chk);
+  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view
+  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}
+  requestAnimationFrame(chk); setTimeout(chk,300);
+}
+function enter(root){
+  var els=root.querySelectorAll(".rv");
+  els.forEach(function(el,i){if(!el.style.getPropertyValue("--i"))el.style.setProperty("--i",i);});
+  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance
+  if(els.length&&getComputedStyle(els[0]).opacity==="1")root.classList.add("is-in");
+  root.classList.add("rv-on");
+  inView(root,function(){root.classList.add("is-in");});
+}
+enter(document.getElementById("b155a"));
+enter(document.getElementById("b155b"));
+</script>
+</body>
+</html>

@@ -167,6 +167,9 @@ const USES = {
   b153: ["media","hover"],
   // מחקר הסקילים מגיטהאב (1.12.2026)
   b154: ["nav","hover"],
+  // הרפרנסים של ליאב (3.12.2026)
+  h38: ["hero","media","cards"],
+  b155: ["ambient","hero"],
   b136: ["text","hero","hover"],
   b137: ["media","hero"],
   b138: ["ambient","process"],
@@ -386,6 +389,8 @@ const ELEMS = {
   b152: ["card","list","sect"],
   b153: ["list","img","cursor"],
   b154: ["nav","btn"],
+  h38: ["sect","head","btn","img","card"],
+  b155: ["sect","head","btn","img"],
   b136: ["head","cursor"],
   b137: ["img","sect"],
   b138: ["sect","list"],
@@ -494,6 +499,8 @@ const FIT = {
   b152: ["L","S"],
   b153: ["L","S"],
   b154: ["L","S"],
+  h38: ["L","S"],
+  b155: ["L","S"],
   b136: ["L","S"],
   b137: ["L","S"],
   b138: ["L","S"],

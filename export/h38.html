@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>H38 · הירו כרטיס צילום ושני כרטיסי קהל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap" rel="stylesheet">
+
+<style>
+/* ===== טוקנים. בפרויקט אמיתי מוחקים את הבלוק הזה והרכיב יורש את הטוקנים שלכם. ===== */
+:root{
+  --gutter: clamp(24px, 5vw, 96px);
+  --fs-h1: clamp(26px, 1.6vw + 0.5rem, 40px);
+  --fs-h2: clamp(28px, 1.9vw + 0.5rem, 52px);
+  --fs-demo: clamp(36px, 3vw + 0.5rem, 76px);
+  --fs-body: clamp(17px, 0.6vw + 0.7rem, 22px);
+  --sec: clamp(120px, 12vw, 260px);
+  --gap: clamp(16px, 1.6vw, 36px);
+  --ink: #16182b;
+  --muted: #6a6d85;
+  --bg: #f7f7fa;
+  --line: #e4e4ee;
+  --accent: #4a3aff;
+  --card: #fff;
+  --accent-ink: #fff;
+  --r: 14px;
+}
+*{box-sizing:border-box}
+/* כמו בכל פרויקט של התורה: מה שנכנס מהצד לא פותח גלילה אופקית (30.9.2026, g17 כיווץ את כל העמוד בטלפון) */
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Heebo",system-ui,sans-serif;font-size:var(--fs-body);line-height:1.35;color:var(--ink);background:var(--bg)}
+img{max-width:100%}
+
+
+/* ===== הרכיב ===== */
+/* H38 · הירו כרטיס צילום ושני כרטיסי קהל */
+/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */
+.hf{position:relative;margin-inline:var(--gutter, clamp(24px, 5vw, 96px));border:1px solid var(--line, #e4e4ee);border-radius:var(--r, 14px);overflow:hidden;background:var(--bg, #f7f7fa);isolation:isolate}
+.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}
+.hf-top b{font-size:18px;font-weight:800}
+.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}
+@media (max-width:760px){.hf-top nav{display:none}}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent, #4a3aff);color:var(--accent-ink, #fff);text-decoration:none;
+  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}
+.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}
+.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}
+.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}
+.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */
+.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}
+/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */
+.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
+.rv-on .rv{animation:none}
+@keyframes rv-fs{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}
+  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}
+.h38h{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;min-height:min(88vh,820px);padding:88px 24px 24px;background:var(--bg, #f7f7fa)}
+/* the photo card: the headline sits on the photo, over a scrim that is darkest where the text is (visual-language.md, immersive) */
+.h38-ph{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:0;padding:clamp(24px,3.2vw,48px);border-radius:24px;overflow:hidden;isolation:isolate;color:#fff;
+  clip-path:inset(0 round 24px);transition:clip-path 1s cubic-bezier(.2,.6,.2,1)}
+.h38-ph>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform 1.4s cubic-bezier(.2,.6,.2,1)}
+.h38-ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(24,16,8,.74),rgba(24,16,8,.34) 48%,rgba(24,16,8,0) 78%)}
+.h38-ph .hkick{opacity:.9}
+.h38-ph h1{margin:0;max-width:15ch;font-size:clamp(36px,min(4.4vw,8vh),68px);line-height:1.06;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.h38-ph .hlead{max-width:42ch;opacity:.9}
+/* the opening: the photo card opens a little from its center, the image settles from a slight zoom */
+.open-anim .h38-ph{clip-path:inset(6% 4% round 24px);animation:h38-fs 0s 2.5s forwards}
+.open-anim .h38-ph>img{transform:scale(1.06)}
+.is-in .h38-ph{clip-path:inset(0 round 24px)}
+.is-in .h38-ph>img{transform:none}
+.rv-on .h38-ph{animation:none}
+@keyframes h38-fs{to{clip-path:inset(0 round 24px)}}
+/* the two audience cards: one light, one in the card tone, same corners as the photo */
+.h38-aud{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+.h38-c{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;column-gap:16px;row-gap:8px;padding:clamp(20px,2.2vw,32px);border-radius:24px;
+  background:color-mix(in srgb,var(--accent, #4a3aff) 7%,var(--bg, #f7f7fa))}
+.h38-c+.h38-c{background:var(--card, #fff)}
+.h38-c h2{grid-column:1;margin:0;font-size:clamp(22px,1.8vw,28px);line-height:1.15;font-weight:700}
+.h38-c p{grid-column:1;margin:0;font-size:16px;line-height:1.55;color:var(--muted, #6a6d85)}
+.h38-c .h38-t{grid-column:2;grid-row:1 / 3;width:clamp(72px,6.4vw,104px);aspect-ratio:1;border-radius:18px;overflow:hidden}
+.h38-t img{width:100%;height:100%;object-fit:cover;display:block}
+.h38-pill{grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink, #16182b);color:var(--bg, #f7f7fa);
+  font-size:16px;font-weight:600;text-decoration:none;transition:transform .18s cubic-bezier(.2,.6,.2,1)}
+.h38-c+.h38-c .h38-pill{background:var(--accent, #4a3aff);color:var(--accent-ink, #fff)}
+.h38-pill:focus-visible{outline:2px solid var(--accent, #4a3aff);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.h38-pill:hover{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.h38-ph,.h38-ph>img,.h38-pill{transition-duration:.01ms!important}}
+/* phone: the photo with the headline first, then the two audiences side by side, title and button only, so both doors fit the first screen */
+@media (max-width:860px){.h38h{grid-template-columns:1fr;gap:10px;min-height:0;padding:64px 16px 16px}
+  .h38-ph{min-height:min(52svh,420px);padding:24px;border-radius:20px}
+  .h38-ph h1{font-size:clamp(30px,8.4vw,40px)}
+  .h38-ph .hlead{display:none}
+  .h38-aud{grid-template-rows:none;grid-template-columns:1fr 1fr;gap:10px}
+  .h38-c{grid-template-columns:1fr;grid-template-rows:none;align-content:space-between;gap:12px;padding:16px;border-radius:20px}
+  .h38-c p,.h38-c .h38-t{display:none}
+  .h38-c h2{font-size:18px}
+  .h38-pill{justify-self:stretch;justify-content:center;min-height:44px;padding:0 10px;font-size:14px;white-space:nowrap}}
+</style>
+</head>
+<body>
+
+<script>if(matchMedia("(prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("open-anim")</script>
+<div class="hf"><div class="hf-top"><b>לוגו</b><nav><span>שירותים</span><span>פרויקטים</span><span>אודות</span></nav></div>
+  <section class="h38h" id="h38">
+    <div class="h38-ph">
+      <img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/real/s14/hero-bread.webp" alt="כיכרות לחם מחמצת טריות על משטח עץ במאפייה" fetchpriority="high" decoding="async">
+      <span class="hkick rv">מאפיית שיפון, יפו</span>
+      <h1 class="rv">לחם של בוקר, אפוי לפני שהעיר מתעוררת</h1>
+      <p class="hlead rv">מחמצת של 36 שעות, קמח טחון באבן ותנור עצים. יוצא מהמאפייה כל בוקר בחמש וחצי.</p>
+    </div>
+    <div class="h38-aud">
+      <article class="h38-c rv" style="--i:3">
+        <h2>לבית</h2>
+        <p>סל לחמים ומאפים שמגיע עד הדלת בשישי בבוקר, או איסוף מהמאפייה.</p>
+        <span class="h38-t"><img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/real/s14/croissants.webp" alt="" decoding="async"></span>
+        <a class="h38-pill" href="#h38">להזמנה לשישי</a>
+      </article>
+      <article class="h38-c rv" style="--i:4">
+        <h2>לבתי קפה ומסעדות</h2>
+        <p>אספקה יומית לפי הזמנה קבועה, עם מחירון סיטונאי ותיאום מול השף.</p>
+        <span class="h38-t"><img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/real/s14/cafe-window.webp" alt="" decoding="async"></span>
+        <a class="h38-pill" href="#h38">לתיאום אספקה</a>
+      </article>
+    </div>
+  </section>
+</div>
+
+
+<script>
+// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:
+// an observer does not update while the tab is throttled (and on a real site the hero is usually
+// on screen at load anyway), and an entrance that never fires leaves the hero invisible.
+function inView(el,f){
+  var ro;
+  function chk(){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight*.9&&r.bottom>0){off();f();}
+  }
+  function off(){removeEventListener("scroll",chk);removeEventListener("resize",chk);if(ro)ro.disconnect();}
+  addEventListener("scroll",chk,{passive:true}); addEventListener("resize",chk);
+  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view
+  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}
+  requestAnimationFrame(chk); setTimeout(chk,300);
+}
+function enter(root){
+  var els=root.querySelectorAll(".rv");
+  els.forEach(function(el,i){if(!el.style.getPropertyValue("--i"))el.style.setProperty("--i",i);});
+  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance
+  if(els.length&&getComputedStyle(els[0]).opacity==="1")root.classList.add("is-in");
+  root.classList.add("rv-on");
+  inView(root,function(){root.classList.add("is-in");});
+}
+enter(document.getElementById("h38"));
+</script>
+</body>
+</html>
