@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>B157 · מדף קופסאות מוצר שנוטות, מתהפכות ונפתחות | Motion Vault</title>
+
+
+<link rel="stylesheet" href="../assets/vault.css?v=8b211157">
+<style>
+.bx{padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px)}
+.bx-hd{display:grid;gap:10px;margin-bottom:clamp(8px,2vw,20px)}
+.bx-hd h2{margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.bx-hd p{margin:0;max-width:46ch;font-size:var(--fs-body);line-height:1.6;color:var(--muted)}
+.bx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:0;padding:0;list-style:none}
+.bx-it{display:grid;justify-items:center;gap:20px}
+/* the scene: perspective here, preserve-3d on the box. Nothing between them may clip or filter, or the box goes flat */
+.bx-sc{--w:180px;--h:230px;--d:96px;display:grid;place-items:center;width:100%;height:calc(var(--h) + 170px);padding-top:112px;perspective:1100px;perspective-origin:50% 30%}
+.bx-b{--rx:-14deg;--ry:-24deg;--ly:0px;--fl:0deg;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
+  transform:translateY(var(--ly)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--fl)));transition:transform .8s cubic-bezier(.2,.6,.2,1);cursor:pointer}
+.bx-it:hover .bx-b,.bx-it:focus-within .bx-b{--rx:-24deg;--ry:-16deg;--ly:-12px}
+.bx-b.is-flip{--fl:180deg}
+.bx-f{position:absolute;inset:0;backface-visibility:hidden;background:var(--c)}
+.bx-front,.bx-back{display:grid;align-content:space-between;justify-items:start;padding:20px 18px;color:#fff;border-radius:2px}
+.bx-front{transform:translateZ(calc(var(--d) / 2));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 60%)}
+.bx-back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2));align-content:start;gap:12px}
+.bx-br{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.9}
+.bx-front strong{font-size:24px;line-height:1.12;font-weight:800;text-wrap:balance}
+.bx-wt{font-size:14px;font-weight:600}
+.bx-back ul{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:16px;font-weight:600;line-height:1.3}
+.bx-side{inset:0 auto auto calc((var(--w) - var(--d)) / 2);width:var(--d);height:var(--h);background:color-mix(in srgb,var(--c) 72%,#000)}
+.bx-r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.bx-l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.bx-bot{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));background:color-mix(in srgb,var(--c) 55%,#000)}
+/* the inside: five panels facing inward, so an open box shows a dark inside and not the page behind it */
+.bx-in{background:color-mix(in srgb,var(--c) 45%,#000)}
+.bx-ib{transform:translateZ(calc(var(--d) / -2 + 1px))}
+.bx-if{transform:rotateY(180deg) translateZ(calc(var(--d) / -2 + 1px))}
+.bx-ir{transform:rotateY(-90deg) translateZ(calc(var(--w) / -2 + 1px))}
+.bx-il{transform:rotateY(90deg) translateZ(calc(var(--w) / -2 + 1px))}
+.bx-fl{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 1px));background:color-mix(in srgb,var(--c) 35%,#000)}
+/* the lid hangs on the back top edge: closed at 90deg, open past vertical */
+.bx-lid{inset:0 0 auto 0;height:var(--d);transform-origin:50% 0;transform:translateZ(calc(var(--d) / -2)) rotateX(90deg);background:color-mix(in srgb,var(--c) 86%,#fff);backface-visibility:visible;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.bx-b.is-open .bx-lid{transform:translateZ(calc(var(--d) / -2)) rotateX(206deg)}
+.bx-pop{position:absolute;left:50%;top:50%;width:76px;height:76px;translate:-50% -50%;opacity:0;transform:scale(.3);transition:transform .6s cubic-bezier(.2,.6,.2,1),opacity .3s}
+.bx-pop svg{display:block;width:100%;height:100%}
+.bx-b.is-open .bx-pop{opacity:1;transform:translateY(calc(var(--h) * -.5 - 60px)) scale(1) rotate(-8deg);transition-delay:.28s}
+.bx-ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bx-ct button{min-height:44px;padding:8px 18px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .2s,color .2s}
+.bx-ct button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bx-ct button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.bx-b,.bx-lid,.bx-pop{transition:none!important}}
+/* phone: a row you swipe, one box and a peek of the next */
+@media (max-width:860px){
+  .bx-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(clamp(20px,4vw,56px) * -1);padding-inline:clamp(20px,4vw,56px)}
+  .bx-it{flex:0 0 76%;scroll-snap-align:center}
+  .bx-sc{--w:150px;--h:196px;--d:80px}
+  .bx-front strong{font-size:20px}}
+</style>
+</head>
+<body>
+<script>if(window.top!==window)document.documentElement.classList.add("in-frame")</script>
+<div class="vtop"><div class="vtop-in">
+  <a class="vback" href="../index.html#c=behavior">→ לספרייה</a>
+  <nav class="vpn" aria-label="פריטים סמוכים"><a href="b156.html" rel="prev" title="הקודם: מפת מושבים שבוחרים בה מקום">→<span class="sr-only">הקודם</span></a><span class="vpn-n">126/131</span><a href="b158.html" rel="next" title="הבא: כתם דיו שעוקב אחרי הסמן וחושף שכבה שנייה">←<span class="sr-only">הבא</span></a></nav>
+  <h1><span class="vid">B157</span> · מדף קופסאות מוצר שנוטות, מתהפכות ונפתחות</h1>
+  <span class="vchip cat-behavior">התנהגויות</span>
+  <span class="vchip">CSS 3D · JS</span>
+  <span class="vchip use">hover ומיקרו</span><span class="vchip use">כרטיסים</span><span class="vchip use">תמונות וגלריות</span>
+  <span class="vchip st-pending" data-mvchip>ממתין</span>
+  <button class="mvid" data-mvid="MV:b157"><code>MV:b157</code> העתק מזהה</button>
+  <button class="vtray" type="button" data-tray="b157">+ לסל הפרויקט</button>
+</div></div>
+<div class="vintro">
+  <p>שלוש קופסאות מוצר תלת-ממדיות על מדף, בזווית שרואים בה חזית, צד ומכסה. מעבר עכבר מטה קופסה קדימה אל הקורא. כפתור אחד מסובב אותה לצד האחורי, שבו כתוב מה בפנים, וכפתור שני פותח את המכסה על הציר שלו, ואחד הרכיבים קופץ מתוך הקופסה.</p>
+  <p class="when"><b>מתי משתמשים:</b> מוצר ארוז שהאריזה שלו היא חלק מהמכירה: תבלינים, תה וקפה, קוסמטיקה, שוקולד, נרות, מארזי מתנה. הצד האחורי הוא המקום לרכיבים, להוראות או לסיפור. מתי לא: מוצר בלי אריזה (בגדים, שירות), או יותר מארבע קופסאות, כי אז זה כבר קטלוג וצריך גריד עם תמונות.</p>
+  
+  <div class="mvpanel" data-mvpanel="b157"></div>
+  <p class="inherit-note">הדמו כאן עיצובי-ניטרלי בכוונה. כשהמהלך נכנס לפרויקט, מיובאת רק ההתנהגות: הצבעים, הרדיוסים, הפונטים והצללים יורשים את העיצוב של אותו פרויקט.</p>
+</div>
+<h2 class="sr-only">הדמו</h2>
+
+<div class="stage"><section class="bx" data-bx aria-labelledby="b157h">
+  <div class="bx-hd"><h2 id="b157h">שלוש קופסאות, ומה שיש בתוכן</h2><p>הפכו קופסה כדי לקרוא מה בפנים, או פתחו אותה ותראו מה מחכה מתחת למכסה.</p></div>
+  <ul class="bx-row">
+      <li class="bx-it" style="--c:#4a6640">
+        <div class="bx-sc">
+          <div class="bx-b" data-box>
+            <div class="bx-f bx-front"><span class="bx-br">בית התבלין</span><strong>תה ירוק עם נענע</strong><span class="bx-wt">80 גרם</span></div>
+            <div class="bx-f bx-back"><span class="bx-br">מה בפנים</span><ul><li>תה ירוק</li><li>נענע מיובשת</li><li>קליפת לימון</li></ul></div>
+            <div class="bx-f bx-side bx-r" aria-hidden="true"></div>
+            <div class="bx-f bx-side bx-l" aria-hidden="true"></div>
+            <div class="bx-f bx-bot" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-ib" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-if" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-side bx-ir" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-side bx-il" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-fl" aria-hidden="true"></div>
+            <div class="bx-f bx-lid" aria-hidden="true"></div>
+            <div class="bx-pop" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M14 66 C 14 30, 40 10, 68 12 C 66 42, 46 66, 14 66 Z" fill="#6f9a52"/><path d="M14 66 C 30 50, 44 36, 60 20" fill="none" stroke="#3d5a2c" stroke-width="3" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+        <div class="bx-ct"><button type="button" data-act="flip" aria-pressed="false">לצד האחורי<span class="vh">: תה ירוק עם נענע</span></button><button type="button" data-act="open" aria-pressed="false">לפתוח<span class="vh">: תה ירוק עם נענע</span></button></div>
+      </li>
+      <li class="bx-it" style="--c:#a13d27">
+        <div class="bx-sc">
+          <div class="bx-b" data-box>
+            <div class="bx-f bx-front"><span class="bx-br">בית התבלין</span><strong>תערובת שקשוקה</strong><span class="bx-wt">120 גרם</span></div>
+            <div class="bx-f bx-back"><span class="bx-br">מה בפנים</span><ul><li>פפריקה מתוקה</li><li>כמון</li><li>שום קלוי</li><li>צ'ילי</li></ul></div>
+            <div class="bx-f bx-side bx-r" aria-hidden="true"></div>
+            <div class="bx-f bx-side bx-l" aria-hidden="true"></div>
+            <div class="bx-f bx-bot" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-ib" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-if" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-side bx-ir" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-side bx-il" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-fl" aria-hidden="true"></div>
+            <div class="bx-f bx-lid" aria-hidden="true"></div>
+            <div class="bx-pop" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M22 20 C 30 30, 34 46, 58 66 C 66 72, 72 64, 66 56 C 52 42, 44 30, 34 16 Z" fill="#d2452b"/><path d="M34 16 C 30 10, 24 8, 18 10" fill="none" stroke="#4a6a2a" stroke-width="4" stroke-linecap="round"/></svg></div>
+          </div>
+        </div>
+        <div class="bx-ct"><button type="button" data-act="flip" aria-pressed="false">לצד האחורי<span class="vh">: תערובת שקשוקה</span></button><button type="button" data-act="open" aria-pressed="false">לפתוח<span class="vh">: תערובת שקשוקה</span></button></div>
+      </li>
+      <li class="bx-it" style="--c:#2a5068">
+        <div class="bx-sc">
+          <div class="bx-b" data-box>
+            <div class="bx-f bx-front"><span class="bx-br">בית התבלין</span><strong>מלח ים עם עשבים</strong><span class="bx-wt">150 גרם</span></div>
+            <div class="bx-f bx-back"><span class="bx-br">מה בפנים</span><ul><li>מלח ים גס</li><li>זעתר</li><li>אורגנו</li></ul></div>
+            <div class="bx-f bx-side bx-r" aria-hidden="true"></div>
+            <div class="bx-f bx-side bx-l" aria-hidden="true"></div>
+            <div class="bx-f bx-bot" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-ib" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-if" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-side bx-ir" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-side bx-il" aria-hidden="true"></div>
+            <div class="bx-f bx-in bx-fl" aria-hidden="true"></div>
+            <div class="bx-f bx-lid" aria-hidden="true"></div>
+            <div class="bx-pop" aria-hidden="true"><svg viewBox="0 0 80 80"><rect x="16" y="30" width="20" height="20" rx="3" transform="rotate(18 26 40)" fill="#e9eef2"/><rect x="40" y="18" width="16" height="16" rx="3" transform="rotate(-14 48 26)" fill="#d6e1e8"/><rect x="44" y="44" width="22" height="22" rx="3" transform="rotate(32 55 55)" fill="#f4f7f9"/></svg></div>
+          </div>
+        </div>
+        <div class="bx-ct"><button type="button" data-act="flip" aria-pressed="false">לצד האחורי<span class="vh">: מלח ים עם עשבים</span></button><button type="button" data-act="open" aria-pressed="false">לפתוח<span class="vh">: מלח ים עם עשבים</span></button></div>
+      </li>
+  </ul>
+</section></div>
+
+<div class="demo-note"><b>שחזור.</b> השראה: smartduke (6.12.2026), רילס של קופסאות מוצר שנוטות אל הקורא, מתהפכות ונפתחות. נבנה מאפס מהצפייה בלבד. <b>במה זה שונה ממה שיש:</b> g95 הוא קובייה שמסתובבת עם הגלילה ו-css15 כרטיס שמתהפך בשטוח. כאן זו אריזה אמיתית עם עובי, מכסה על ציר ותוכן שקופץ ממנה, והקורא הוא שמחליט מה לראות. <b>הבנאלי:</b> תמונת מוצר שטוחה וגלריה של ארבע זוויות. <b>המצב:</b> הקופסה עצמה היא המצב: הפוכה או לא, פתוחה או לא, ושני הכפתורים מתחתיה מסומנים בהתאם. <b>מה זה מקל:</b> קריאת הרכיבים בלחיצה אחת, בלי לפתוח עמוד מוצר. <b>המנוע:</b> CSS 3D וקצת JS להחלפת מחלקות. שש פאות בחוץ וחמש פנימה, כדי שקופסה פתוחה תראה פנים כהה. משתנה רק transform. <b>מלכודת:</b> אסור overflow, filter או opacity על מה שבין הסצנה לקופסה, אחרת הדפדפן משטיח אותה. <b>טלפון:</b> שורה שגוללים לצד, קופסה ועוד חצי. <b>הפחתת תנועה:</b> אותם מצבים, בלי מעבר.</div>
+<section class="mvcode">
+  <h2>קוד להדבקה</h2>
+  <p class="mvcode-lead">הקוד כאן עומד בפני עצמו. כל טוקן עיצוב נושא ברירת מחדל, מחלקות העזר של המאגר מוטמעות בו, ותגי הסקריפט מסודרים לפי הסדר הנכון. פרויקט שמגדיר <code>--accent</code> או <code>--line</code> משלו יורש אותם אוטומטית. הרכיב הזה מסתמך על <code>dir="rtl"</code>.</p>
+  <div class="mvcode-bar">
+    <button class="cp cp-main" data-cp="brief">📋 העתק הנחיה מלאה לסוכן</button>
+    <button class="cp" data-cp="css">CSS</button>
+    <button class="cp" data-cp="html">HTML</button>
+    <button class="cp" data-cp="js">JS</button>
+    
+    <a class="cp cp-link" href="../export/b157.html" target="_blank" rel="noopener">פתח קובץ עצמאי ↗</a>
+  </div>
+  <details class="mvcode-see"><summary>הצג את הקוד כאן</summary>
+    <h3>CSS</h3><pre><code>/* מחלקות עזר של המאגר שהרכיב הזה משתמש בהן */
+.stage{padding:var(--sec, clamp(120px, 12vw, 260px)) var(--gutter, clamp(24px, 5vw, 96px));position:relative}
+.stage.tight{padding-block:clamp(48px,5vw,90px)}
+.stage.full{padding-inline:0}
+
+/* B157 · מדף קופסאות מוצר שנוטות, מתהפכות ונפתחות */
+.bx{padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px)}
+.bx-hd{display:grid;gap:10px;margin-bottom:clamp(8px,2vw,20px)}
+.bx-hd h2{margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.bx-hd p{margin:0;max-width:46ch;font-size:var(--fs-body, clamp(17px, 0.6vw + 0.7rem, 22px));line-height:1.6;color:var(--muted, #6a6d85)}
+.bx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:0;padding:0;list-style:none}
+.bx-it{display:grid;justify-items:center;gap:20px}
+/* the scene: perspective here, preserve-3d on the box. Nothing between them may clip or filter, or the box goes flat */
+.bx-sc{--w:180px;--h:230px;--d:96px;display:grid;place-items:center;width:100%;height:calc(var(--h) + 170px);padding-top:112px;perspective:1100px;perspective-origin:50% 30%}
+.bx-b{--rx:-14deg;--ry:-24deg;--ly:0px;--fl:0deg;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
+  transform:translateY(var(--ly)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--fl)));transition:transform .8s cubic-bezier(.2,.6,.2,1);cursor:pointer}
+.bx-it:hover .bx-b,.bx-it:focus-within .bx-b{--rx:-24deg;--ry:-16deg;--ly:-12px}
+.bx-b.is-flip{--fl:180deg}
+.bx-f{position:absolute;inset:0;backface-visibility:hidden;background:var(--c)}
+.bx-front,.bx-back{display:grid;align-content:space-between;justify-items:start;padding:20px 18px;color:#fff;border-radius:2px}
+.bx-front{transform:translateZ(calc(var(--d) / 2));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 60%)}
+.bx-back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2));align-content:start;gap:12px}
+.bx-br{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.9}
+.bx-front strong{font-size:24px;line-height:1.12;font-weight:800;text-wrap:balance}
+.bx-wt{font-size:14px;font-weight:600}
+.bx-back ul{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:16px;font-weight:600;line-height:1.3}
+.bx-side{inset:0 auto auto calc((var(--w) - var(--d)) / 2);width:var(--d);height:var(--h);background:color-mix(in srgb,var(--c) 72%,#000)}
+.bx-r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.bx-l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.bx-bot{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));background:color-mix(in srgb,var(--c) 55%,#000)}
+/* the inside: five panels facing inward, so an open box shows a dark inside and not the page behind it */
+.bx-in{background:color-mix(in srgb,var(--c) 45%,#000)}
+.bx-ib{transform:translateZ(calc(var(--d) / -2 + 1px))}
+.bx-if{transform:rotateY(180deg) translateZ(calc(var(--d) / -2 + 1px))}
+.bx-ir{transform:rotateY(-90deg) translateZ(calc(var(--w) / -2 + 1px))}
+.bx-il{transform:rotateY(90deg) translateZ(calc(var(--w) / -2 + 1px))}
+.bx-fl{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 1px));background:color-mix(in srgb,var(--c) 35%,#000)}
+/* the lid hangs on the back top edge: closed at 90deg, open past vertical */
+.bx-lid{inset:0 0 auto 0;height:var(--d);transform-origin:50% 0;transform:translateZ(calc(var(--d) / -2)) rotateX(90deg);background:color-mix(in srgb,var(--c) 86%,#fff);backface-visibility:visible;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.bx-b.is-open .bx-lid{transform:translateZ(calc(var(--d) / -2)) rotateX(206deg)}
+.bx-pop{position:absolute;left:50%;top:50%;width:76px;height:76px;translate:-50% -50%;opacity:0;transform:scale(.3);transition:transform .6s cubic-bezier(.2,.6,.2,1),opacity .3s}
+.bx-pop svg{display:block;width:100%;height:100%}
+.bx-b.is-open .bx-pop{opacity:1;transform:translateY(calc(var(--h) * -.5 - 60px)) scale(1) rotate(-8deg);transition-delay:.28s}
+.bx-ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bx-ct button{min-height:44px;padding:8px 18px;border:1.5px solid color-mix(in srgb,var(--ink, #16182b) 25%,transparent);border-radius:999px;background:var(--bg, #f7f7fa);color:var(--ink, #16182b);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .2s,color .2s}
+.bx-ct button[aria-pressed="true"]{background:var(--ink, #16182b);color:var(--bg, #f7f7fa);border-color:var(--ink, #16182b)}
+.bx-ct button:focus-visible{outline:2px solid var(--accent, #4a3aff);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.bx-b,.bx-lid,.bx-pop{transition:none!important}}
+/* phone: a row you swipe, one box and a peek of the next */
+@media (max-width:860px){
+  .bx-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(clamp(20px,4vw,56px) * -1);padding-inline:clamp(20px,4vw,56px)}
+  .bx-it{flex:0 0 76%;scroll-snap-align:center}
+  .bx-sc{--w:150px;--h:196px;--d:80px}
+  .bx-front strong{font-size:20px}}</code></pre>
+    <h3>HTML</h3><pre><code>&lt;div class="stage"&gt;&lt;section class="bx" data-bx aria-labelledby="b157h"&gt;
+  &lt;div class="bx-hd"&gt;&lt;h2 id="b157h"&gt;שלוש קופסאות, ומה שיש בתוכן&lt;/h2&gt;&lt;p&gt;הפכו קופסה כדי לקרוא מה בפנים, או פתחו אותה ותראו מה מחכה מתחת למכסה.&lt;/p&gt;&lt;/div&gt;
+  &lt;ul class="bx-row"&gt;
+      &lt;li class="bx-it" style="--c:#4a6640"&gt;
+        &lt;div class="bx-sc"&gt;
+          &lt;div class="bx-b" data-box&gt;
+            &lt;div class="bx-f bx-front"&gt;&lt;span class="bx-br"&gt;בית התבלין&lt;/span&gt;&lt;strong&gt;תה ירוק עם נענע&lt;/strong&gt;&lt;span class="bx-wt"&gt;80 גרם&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-back"&gt;&lt;span class="bx-br"&gt;מה בפנים&lt;/span&gt;&lt;ul&gt;&lt;li&gt;תה ירוק&lt;/li&gt;&lt;li&gt;נענע מיובשת&lt;/li&gt;&lt;li&gt;קליפת לימון&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-side bx-r" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-side bx-l" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-bot" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-ib" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-if" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-side bx-ir" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-side bx-il" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-fl" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-lid" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-pop" aria-hidden="true"&gt;&lt;svg viewBox="0 0 80 80"&gt;&lt;path d="M14 66 C 14 30, 40 10, 68 12 C 66 42, 46 66, 14 66 Z" fill="#6f9a52"/&gt;&lt;path d="M14 66 C 30 50, 44 36, 60 20" fill="none" stroke="#3d5a2c" stroke-width="3" stroke-linecap="round"/&gt;&lt;/svg&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="bx-ct"&gt;&lt;button type="button" data-act="flip" aria-pressed="false"&gt;לצד האחורי&lt;span class="vh"&gt;: תה ירוק עם נענע&lt;/span&gt;&lt;/button&gt;&lt;button type="button" data-act="open" aria-pressed="false"&gt;לפתוח&lt;span class="vh"&gt;: תה ירוק עם נענע&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class="bx-it" style="--c:#a13d27"&gt;
+        &lt;div class="bx-sc"&gt;
+          &lt;div class="bx-b" data-box&gt;
+            &lt;div class="bx-f bx-front"&gt;&lt;span class="bx-br"&gt;בית התבלין&lt;/span&gt;&lt;strong&gt;תערובת שקשוקה&lt;/strong&gt;&lt;span class="bx-wt"&gt;120 גרם&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-back"&gt;&lt;span class="bx-br"&gt;מה בפנים&lt;/span&gt;&lt;ul&gt;&lt;li&gt;פפריקה מתוקה&lt;/li&gt;&lt;li&gt;כמון&lt;/li&gt;&lt;li&gt;שום קלוי&lt;/li&gt;&lt;li&gt;צ'ילי&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-side bx-r" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-side bx-l" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-bot" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-ib" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-if" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-side bx-ir" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-side bx-il" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-fl" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-lid" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-pop" aria-hidden="true"&gt;&lt;svg viewBox="0 0 80 80"&gt;&lt;path d="M22 20 C 30 30, 34 46, 58 66 C 66 72, 72 64, 66 56 C 52 42, 44 30, 34 16 Z" fill="#d2452b"/&gt;&lt;path d="M34 16 C 30 10, 24 8, 18 10" fill="none" stroke="#4a6a2a" stroke-width="4" stroke-linecap="round"/&gt;&lt;/svg&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="bx-ct"&gt;&lt;button type="button" data-act="flip" aria-pressed="false"&gt;לצד האחורי&lt;span class="vh"&gt;: תערובת שקשוקה&lt;/span&gt;&lt;/button&gt;&lt;button type="button" data-act="open" aria-pressed="false"&gt;לפתוח&lt;span class="vh"&gt;: תערובת שקשוקה&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li class="bx-it" style="--c:#2a5068"&gt;
+        &lt;div class="bx-sc"&gt;
+          &lt;div class="bx-b" data-box&gt;
+            &lt;div class="bx-f bx-front"&gt;&lt;span class="bx-br"&gt;בית התבלין&lt;/span&gt;&lt;strong&gt;מלח ים עם עשבים&lt;/strong&gt;&lt;span class="bx-wt"&gt;150 גרם&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-back"&gt;&lt;span class="bx-br"&gt;מה בפנים&lt;/span&gt;&lt;ul&gt;&lt;li&gt;מלח ים גס&lt;/li&gt;&lt;li&gt;זעתר&lt;/li&gt;&lt;li&gt;אורגנו&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-side bx-r" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-side bx-l" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-bot" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-ib" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-if" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-side bx-ir" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-side bx-il" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-in bx-fl" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-f bx-lid" aria-hidden="true"&gt;&lt;/div&gt;
+            &lt;div class="bx-pop" aria-hidden="true"&gt;&lt;svg viewBox="0 0 80 80"&gt;&lt;rect x="16" y="30" width="20" height="20" rx="3" transform="rotate(18 26 40)" fill="#e9eef2"/&gt;&lt;rect x="40" y="18" width="16" height="16" rx="3" transform="rotate(-14 48 26)" fill="#d6e1e8"/&gt;&lt;rect x="44" y="44" width="22" height="22" rx="3" transform="rotate(32 55 55)" fill="#f4f7f9"/&gt;&lt;/svg&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="bx-ct"&gt;&lt;button type="button" data-act="flip" aria-pressed="false"&gt;לצד האחורי&lt;span class="vh"&gt;: מלח ים עם עשבים&lt;/span&gt;&lt;/button&gt;&lt;button type="button" data-act="open" aria-pressed="false"&gt;לפתוח&lt;span class="vh"&gt;: מלח ים עם עשבים&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+      &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;&lt;/div&gt;</code></pre>
+    <h3>JS</h3><pre><code>(function(){
+document.querySelectorAll("[data-bx]").forEach(function(root){
+  function set(it,act,on){
+    const b=it.querySelector("[data-box]"),btn=it.querySelector('[data-act="'+act+'"]');
+    if(on===undefined)on=btn.getAttribute("aria-pressed")!=="true";
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    b.classList.toggle(act==="flip"?"is-flip":"is-open",on);
+  }
+  root.addEventListener("click",function(e){
+    const it=e.target.closest(".bx-it");if(!it)return;
+    const btn=e.target.closest("[data-act]");
+    if(btn){set(it,btn.dataset.act);return;}
+    if(e.target.closest("[data-box]"))set(it,"flip");
+  });
+});
+})();</code></pre>
+  </details>
+  <script type="application/json" id="mvcode-data">{"brief":"מהלך מתוך Motion Vault: MV:b157 · מדף קופסאות מוצר שנוטות, מתהפכות ונפתחות\nעמוד הדמו: https://liavwebdesign-spec.github.io/motion-vault/behavior/b157.html\nקובץ עצמאי לבדיקה: https://liavwebdesign-spec.github.io/motion-vault/export/b157.html\n\nמה זה עושה: שלוש קופסאות מוצר תלת-ממדיות על מדף, בזווית שרואים בה חזית, צד ומכסה. מעבר עכבר מטה קופסה קדימה אל הקורא. כפתור אחד מסובב אותה לצד האחורי, שבו כתוב מה בפנים, וכפתור שני פותח את המכסה על הציר שלו, ואחד הרכיבים קופץ מתוך הקופסה.\nמתי משתמשים: מוצר ארוז שהאריזה שלו היא חלק מהמכירה: תבלינים, תה וקפה, קוסמטיקה, שוקולד, נרות, מארזי מתנה. הצד האחורי הוא המקום לרכיבים, להוראות או לסיפור. מתי לא: מוצר בלי אריזה (בגדים, שירות), או יותר מארבע קופסאות, כי אז זה כבר קטלוג וצריך גריד עם תמונות.\n\nכללי הטמעה:\n1. הקוד למטה עומד בפני עצמו. כל משתנה CSS נושא ברירת מחדל, ולכן אם הפרויקט מגדיר --accent, --line, --ink או --gutter משלו, הרכיב יורש אותם אוטומטית. אם לא, הוא עדיין נראה נכון.\n2. הרכיב מסתמך על dir=\"rtl\" בשורש המסמך. בלי זה כל המיקומים הלוגיים מתהפכים.\n3. ה-JS חייב לרוץ אחרי שה-HTML כבר קיים ב-DOM.\n\nהטקסט: כל הטקסט בדמו הוא ממלא מקום ולא נכנס לפרויקט. הטקסט בא מהקופי המאושר של הפרויקט. מספר לפני כותרת רק כשהסדר הוא מידע (שלבים, רצף, דירוג), וכרטיס לא נבנה כברירת מחדל ממספר, קטגוריה, כותרת, תיאור וקישור עם חץ.\n\n=== CSS ===\n/* מחלקות עזר של המאגר שהרכיב הזה משתמש בהן */\n.stage{padding:var(--sec, clamp(120px, 12vw, 260px)) var(--gutter, clamp(24px, 5vw, 96px));position:relative}\n.stage.tight{padding-block:clamp(48px,5vw,90px)}\n.stage.full{padding-inline:0}\n\n/* B157 · מדף קופסאות מוצר שנוטות, מתהפכות ונפתחות */\n.bx{padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px)}\n.bx-hd{display:grid;gap:10px;margin-bottom:clamp(8px,2vw,20px)}\n.bx-hd h2{margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}\n.bx-hd p{margin:0;max-width:46ch;font-size:var(--fs-body, clamp(17px, 0.6vw + 0.7rem, 22px));line-height:1.6;color:var(--muted, #6a6d85)}\n.bx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:0;padding:0;list-style:none}\n.bx-it{display:grid;justify-items:center;gap:20px}\n/* the scene: perspective here, preserve-3d on the box. Nothing between them may clip or filter, or the box goes flat */\n.bx-sc{--w:180px;--h:230px;--d:96px;display:grid;place-items:center;width:100%;height:calc(var(--h) + 170px);padding-top:112px;perspective:1100px;perspective-origin:50% 30%}\n.bx-b{--rx:-14deg;--ry:-24deg;--ly:0px;--fl:0deg;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;\n  transform:translateY(var(--ly)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--fl)));transition:transform .8s cubic-bezier(.2,.6,.2,1);cursor:pointer}\n.bx-it:hover .bx-b,.bx-it:focus-within .bx-b{--rx:-24deg;--ry:-16deg;--ly:-12px}\n.bx-b.is-flip{--fl:180deg}\n.bx-f{position:absolute;inset:0;backface-visibility:hidden;background:var(--c)}\n.bx-front,.bx-back{display:grid;align-content:space-between;justify-items:start;padding:20px 18px;color:#fff;border-radius:2px}\n.bx-front{transform:translateZ(calc(var(--d) / 2));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 60%)}\n.bx-back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2));align-content:start;gap:12px}\n.bx-br{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.9}\n.bx-front strong{font-size:24px;line-height:1.12;font-weight:800;text-wrap:balance}\n.bx-wt{font-size:14px;font-weight:600}\n.bx-back ul{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:16px;font-weight:600;line-height:1.3}\n.bx-side{inset:0 auto auto calc((var(--w) - var(--d)) / 2);width:var(--d);height:var(--h);background:color-mix(in srgb,var(--c) 72%,#000)}\n.bx-r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}\n.bx-l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}\n.bx-bot{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));background:color-mix(in srgb,var(--c) 55%,#000)}\n/* the inside: five panels facing inward, so an open box shows a dark inside and not the page behind it */\n.bx-in{background:color-mix(in srgb,var(--c) 45%,#000)}\n.bx-ib{transform:translateZ(calc(var(--d) / -2 + 1px))}\n.bx-if{transform:rotateY(180deg) translateZ(calc(var(--d) / -2 + 1px))}\n.bx-ir{transform:rotateY(-90deg) translateZ(calc(var(--w) / -2 + 1px))}\n.bx-il{transform:rotateY(90deg) translateZ(calc(var(--w) / -2 + 1px))}\n.bx-fl{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 1px));background:color-mix(in srgb,var(--c) 35%,#000)}\n/* the lid hangs on the back top edge: closed at 90deg, open past vertical */\n.bx-lid{inset:0 0 auto 0;height:var(--d);transform-origin:50% 0;transform:translateZ(calc(var(--d) / -2)) rotateX(90deg);background:color-mix(in srgb,var(--c) 86%,#fff);backface-visibility:visible;transition:transform .7s cubic-bezier(.2,.6,.2,1)}\n.bx-b.is-open .bx-lid{transform:translateZ(calc(var(--d) / -2)) rotateX(206deg)}\n.bx-pop{position:absolute;left:50%;top:50%;width:76px;height:76px;translate:-50% -50%;opacity:0;transform:scale(.3);transition:transform .6s cubic-bezier(.2,.6,.2,1),opacity .3s}\n.bx-pop svg{display:block;width:100%;height:100%}\n.bx-b.is-open .bx-pop{opacity:1;transform:translateY(calc(var(--h) * -.5 - 60px)) scale(1) rotate(-8deg);transition-delay:.28s}\n.bx-ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}\n.bx-ct button{min-height:44px;padding:8px 18px;border:1.5px solid color-mix(in srgb,var(--ink, #16182b) 25%,transparent);border-radius:999px;background:var(--bg, #f7f7fa);color:var(--ink, #16182b);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .2s,color .2s}\n.bx-ct button[aria-pressed=\"true\"]{background:var(--ink, #16182b);color:var(--bg, #f7f7fa);border-color:var(--ink, #16182b)}\n.bx-ct button:focus-visible{outline:2px solid var(--accent, #4a3aff);outline-offset:2px}\n.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n@media (prefers-reduced-motion:reduce){.bx-b,.bx-lid,.bx-pop{transition:none!important}}\n/* phone: a row you swipe, one box and a peek of the next */\n@media (max-width:860px){\n  .bx-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(clamp(20px,4vw,56px) * -1);padding-inline:clamp(20px,4vw,56px)}\n  .bx-it{flex:0 0 76%;scroll-snap-align:center}\n  .bx-sc{--w:150px;--h:196px;--d:80px}\n  .bx-front strong{font-size:20px}}\n\n=== HTML ===\n<div class=\"stage\"><section class=\"bx\" data-bx aria-labelledby=\"b157h\">\n  <div class=\"bx-hd\"><h2 id=\"b157h\">שלוש קופסאות, ומה שיש בתוכן<\/h2><p>הפכו קופסה כדי לקרוא מה בפנים, או פתחו אותה ותראו מה מחכה מתחת למכסה.<\/p><\/div>\n  <ul class=\"bx-row\">\n      <li class=\"bx-it\" style=\"--c:#4a6640\">\n        <div class=\"bx-sc\">\n          <div class=\"bx-b\" data-box>\n            <div class=\"bx-f bx-front\"><span class=\"bx-br\">בית התבלין<\/span><strong>תה ירוק עם נענע<\/strong><span class=\"bx-wt\">80 גרם<\/span><\/div>\n            <div class=\"bx-f bx-back\"><span class=\"bx-br\">מה בפנים<\/span><ul><li>תה ירוק<\/li><li>נענע מיובשת<\/li><li>קליפת לימון<\/li><\/ul><\/div>\n            <div class=\"bx-f bx-side bx-r\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-side bx-l\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-bot\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-ib\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-if\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-ir\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-il\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-fl\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-lid\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-pop\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\"><path d=\"M14 66 C 14 30, 40 10, 68 12 C 66 42, 46 66, 14 66 Z\" fill=\"#6f9a52\"/><path d=\"M14 66 C 30 50, 44 36, 60 20\" fill=\"none\" stroke=\"#3d5a2c\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg><\/div>\n          <\/div>\n        <\/div>\n        <div class=\"bx-ct\"><button type=\"button\" data-act=\"flip\" aria-pressed=\"false\">לצד האחורי<span class=\"vh\">: תה ירוק עם נענע<\/span><\/button><button type=\"button\" data-act=\"open\" aria-pressed=\"false\">לפתוח<span class=\"vh\">: תה ירוק עם נענע<\/span><\/button><\/div>\n      <\/li>\n      <li class=\"bx-it\" style=\"--c:#a13d27\">\n        <div class=\"bx-sc\">\n          <div class=\"bx-b\" data-box>\n            <div class=\"bx-f bx-front\"><span class=\"bx-br\">בית התבלין<\/span><strong>תערובת שקשוקה<\/strong><span class=\"bx-wt\">120 גרם<\/span><\/div>\n            <div class=\"bx-f bx-back\"><span class=\"bx-br\">מה בפנים<\/span><ul><li>פפריקה מתוקה<\/li><li>כמון<\/li><li>שום קלוי<\/li><li>צ'ילי<\/li><\/ul><\/div>\n            <div class=\"bx-f bx-side bx-r\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-side bx-l\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-bot\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-ib\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-if\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-ir\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-il\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-fl\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-lid\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-pop\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\"><path d=\"M22 20 C 30 30, 34 46, 58 66 C 66 72, 72 64, 66 56 C 52 42, 44 30, 34 16 Z\" fill=\"#d2452b\"/><path d=\"M34 16 C 30 10, 24 8, 18 10\" fill=\"none\" stroke=\"#4a6a2a\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg><\/div>\n          <\/div>\n        <\/div>\n        <div class=\"bx-ct\"><button type=\"button\" data-act=\"flip\" aria-pressed=\"false\">לצד האחורי<span class=\"vh\">: תערובת שקשוקה<\/span><\/button><button type=\"button\" data-act=\"open\" aria-pressed=\"false\">לפתוח<span class=\"vh\">: תערובת שקשוקה<\/span><\/button><\/div>\n      <\/li>\n      <li class=\"bx-it\" style=\"--c:#2a5068\">\n        <div class=\"bx-sc\">\n          <div class=\"bx-b\" data-box>\n            <div class=\"bx-f bx-front\"><span class=\"bx-br\">בית התבלין<\/span><strong>מלח ים עם עשבים<\/strong><span class=\"bx-wt\">150 גרם<\/span><\/div>\n            <div class=\"bx-f bx-back\"><span class=\"bx-br\">מה בפנים<\/span><ul><li>מלח ים גס<\/li><li>זעתר<\/li><li>אורגנו<\/li><\/ul><\/div>\n            <div class=\"bx-f bx-side bx-r\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-side bx-l\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-bot\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-ib\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-if\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-ir\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-il\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-fl\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-lid\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-pop\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\"><rect x=\"16\" y=\"30\" width=\"20\" height=\"20\" rx=\"3\" transform=\"rotate(18 26 40)\" fill=\"#e9eef2\"/><rect x=\"40\" y=\"18\" width=\"16\" height=\"16\" rx=\"3\" transform=\"rotate(-14 48 26)\" fill=\"#d6e1e8\"/><rect x=\"44\" y=\"44\" width=\"22\" height=\"22\" rx=\"3\" transform=\"rotate(32 55 55)\" fill=\"#f4f7f9\"/><\/svg><\/div>\n          <\/div>\n        <\/div>\n        <div class=\"bx-ct\"><button type=\"button\" data-act=\"flip\" aria-pressed=\"false\">לצד האחורי<span class=\"vh\">: מלח ים עם עשבים<\/span><\/button><button type=\"button\" data-act=\"open\" aria-pressed=\"false\">לפתוח<span class=\"vh\">: מלח ים עם עשבים<\/span><\/button><\/div>\n      <\/li>\n  <\/ul>\n<\/section><\/div>\n\n=== JS ===\n(function(){\ndocument.querySelectorAll(\"[data-bx]\").forEach(function(root){\n  function set(it,act,on){\n    const b=it.querySelector(\"[data-box]\"),btn=it.querySelector('[data-act=\"'+act+'\"]');\n    if(on===undefined)on=btn.getAttribute(\"aria-pressed\")!==\"true\";\n    btn.setAttribute(\"aria-pressed\",on?\"true\":\"false\");\n    b.classList.toggle(act===\"flip\"?\"is-flip\":\"is-open\",on);\n  }\n  root.addEventListener(\"click\",function(e){\n    const it=e.target.closest(\".bx-it\");if(!it)return;\n    const btn=e.target.closest(\"[data-act]\");\n    if(btn){set(it,btn.dataset.act);return;}\n    if(e.target.closest(\"[data-box]\"))set(it,\"flip\");\n  });\n});\n})();\n\nהערת מימוש מהמאגר:\nשחזור. השראה: smartduke (6.12.2026), רילס של קופסאות מוצר שנוטות אל הקורא, מתהפכות ונפתחות. נבנה מאפס מהצפייה בלבד. במה זה שונה ממה שיש: g95 הוא קובייה שמסתובבת עם הגלילה ו-css15 כרטיס שמתהפך בשטוח. כאן זו אריזה אמיתית עם עובי, מכסה על ציר ותוכן שקופץ ממנה, והקורא הוא שמחליט מה לראות. הבנאלי: תמונת מוצר שטוחה וגלריה של ארבע זוויות. המצב: הקופסה עצמה היא המצב: הפוכה או לא, פתוחה או לא, ושני הכפתורים מתחתיה מסומנים בהתאם. מה זה מקל: קריאת הרכיבים בלחיצה אחת, בלי לפתוח עמוד מוצר. המנוע: CSS 3D וקצת JS להחלפת מחלקות. שש פאות בחוץ וחמש פנימה, כדי שקופסה פתוחה תראה פנים כהה. משתנה רק transform. מלכודת: אסור overflow, filter או opacity על מה שבין הסצנה לקופסה, אחרת הדפדפן משטיח אותה. טלפון: שורה שגוללים לצד, קופסה ועוד חצי. הפחתת תנועה: אותם מצבים, בלי מעבר.\n\n=== המרה ל-React או ל-Lovable ===\nהכללים כאן נבדקו בפועל בפרויקט Vite + React עם StrictMode דלוק, ולא נכתבו מהזיכרון.\n\nהמרת המארקאפ:\n- class ל-className, for ל-htmlFor, style=\"a:b\" לאובייקט, ותגים ריקים נסגרים בעצמם.\n- input עם checked חייב להפוך ל-defaultChecked. ב-JSX תכונת checked בלי onChange הופכת את השדה לקריאה בלבד והוא פשוט לא נלחץ.\n- תכונות מקף הופכות ל-camelCase: playsinline ל-playsInline, autoplay ל-autoPlay.\n- אם ה-HTML מכיל יותר מאלמנט אחד ברמה העליונה, עטוף ב-Fragment.\n\nה-CSS:\n- אל תמיר למחלקות Tailwind. חלק גדול מהכללים נשען על nth-child, על פסאודו-אלמנטים ועל משתני CSS שמונפשים, וזה נשבר בהמרה. שים את הקובץ כמו שהוא וייבא אותו בקומפוננטה.\n\nJS:\n- אין GSAP כאן. ה-JS נכנס ל-useEffect עם ref לשורש, והניקוי חייב לשחרר מה שנפתח: observer.disconnect() ל-IntersectionObserver, ו-AbortController לכל addEventListener. בלי זה StrictMode משאיר מופע תלוי באוויר.","css":"/* מחלקות עזר של המאגר שהרכיב הזה משתמש בהן */\n.stage{padding:var(--sec, clamp(120px, 12vw, 260px)) var(--gutter, clamp(24px, 5vw, 96px));position:relative}\n.stage.tight{padding-block:clamp(48px,5vw,90px)}\n.stage.full{padding-inline:0}\n\n/* B157 · מדף קופסאות מוצר שנוטות, מתהפכות ונפתחות */\n.bx{padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px)}\n.bx-hd{display:grid;gap:10px;margin-bottom:clamp(8px,2vw,20px)}\n.bx-hd h2{margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}\n.bx-hd p{margin:0;max-width:46ch;font-size:var(--fs-body, clamp(17px, 0.6vw + 0.7rem, 22px));line-height:1.6;color:var(--muted, #6a6d85)}\n.bx-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin:0;padding:0;list-style:none}\n.bx-it{display:grid;justify-items:center;gap:20px}\n/* the scene: perspective here, preserve-3d on the box. Nothing between them may clip or filter, or the box goes flat */\n.bx-sc{--w:180px;--h:230px;--d:96px;display:grid;place-items:center;width:100%;height:calc(var(--h) + 170px);padding-top:112px;perspective:1100px;perspective-origin:50% 30%}\n.bx-b{--rx:-14deg;--ry:-24deg;--ly:0px;--fl:0deg;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;\n  transform:translateY(var(--ly)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--fl)));transition:transform .8s cubic-bezier(.2,.6,.2,1);cursor:pointer}\n.bx-it:hover .bx-b,.bx-it:focus-within .bx-b{--rx:-24deg;--ry:-16deg;--ly:-12px}\n.bx-b.is-flip{--fl:180deg}\n.bx-f{position:absolute;inset:0;backface-visibility:hidden;background:var(--c)}\n.bx-front,.bx-back{display:grid;align-content:space-between;justify-items:start;padding:20px 18px;color:#fff;border-radius:2px}\n.bx-front{transform:translateZ(calc(var(--d) / 2));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 60%)}\n.bx-back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2));align-content:start;gap:12px}\n.bx-br{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.9}\n.bx-front strong{font-size:24px;line-height:1.12;font-weight:800;text-wrap:balance}\n.bx-wt{font-size:14px;font-weight:600}\n.bx-back ul{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:16px;font-weight:600;line-height:1.3}\n.bx-side{inset:0 auto auto calc((var(--w) - var(--d)) / 2);width:var(--d);height:var(--h);background:color-mix(in srgb,var(--c) 72%,#000)}\n.bx-r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}\n.bx-l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}\n.bx-bot{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));background:color-mix(in srgb,var(--c) 55%,#000)}\n/* the inside: five panels facing inward, so an open box shows a dark inside and not the page behind it */\n.bx-in{background:color-mix(in srgb,var(--c) 45%,#000)}\n.bx-ib{transform:translateZ(calc(var(--d) / -2 + 1px))}\n.bx-if{transform:rotateY(180deg) translateZ(calc(var(--d) / -2 + 1px))}\n.bx-ir{transform:rotateY(-90deg) translateZ(calc(var(--w) / -2 + 1px))}\n.bx-il{transform:rotateY(90deg) translateZ(calc(var(--w) / -2 + 1px))}\n.bx-fl{inset:calc((var(--h) - var(--d)) / 2) 0 auto 0;height:var(--d);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 1px));background:color-mix(in srgb,var(--c) 35%,#000)}\n/* the lid hangs on the back top edge: closed at 90deg, open past vertical */\n.bx-lid{inset:0 0 auto 0;height:var(--d);transform-origin:50% 0;transform:translateZ(calc(var(--d) / -2)) rotateX(90deg);background:color-mix(in srgb,var(--c) 86%,#fff);backface-visibility:visible;transition:transform .7s cubic-bezier(.2,.6,.2,1)}\n.bx-b.is-open .bx-lid{transform:translateZ(calc(var(--d) / -2)) rotateX(206deg)}\n.bx-pop{position:absolute;left:50%;top:50%;width:76px;height:76px;translate:-50% -50%;opacity:0;transform:scale(.3);transition:transform .6s cubic-bezier(.2,.6,.2,1),opacity .3s}\n.bx-pop svg{display:block;width:100%;height:100%}\n.bx-b.is-open .bx-pop{opacity:1;transform:translateY(calc(var(--h) * -.5 - 60px)) scale(1) rotate(-8deg);transition-delay:.28s}\n.bx-ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}\n.bx-ct button{min-height:44px;padding:8px 18px;border:1.5px solid color-mix(in srgb,var(--ink, #16182b) 25%,transparent);border-radius:999px;background:var(--bg, #f7f7fa);color:var(--ink, #16182b);font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background-color .2s,color .2s}\n.bx-ct button[aria-pressed=\"true\"]{background:var(--ink, #16182b);color:var(--bg, #f7f7fa);border-color:var(--ink, #16182b)}\n.bx-ct button:focus-visible{outline:2px solid var(--accent, #4a3aff);outline-offset:2px}\n.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n@media (prefers-reduced-motion:reduce){.bx-b,.bx-lid,.bx-pop{transition:none!important}}\n/* phone: a row you swipe, one box and a peek of the next */\n@media (max-width:860px){\n  .bx-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(clamp(20px,4vw,56px) * -1);padding-inline:clamp(20px,4vw,56px)}\n  .bx-it{flex:0 0 76%;scroll-snap-align:center}\n  .bx-sc{--w:150px;--h:196px;--d:80px}\n  .bx-front strong{font-size:20px}}","html":"<div class=\"stage\"><section class=\"bx\" data-bx aria-labelledby=\"b157h\">\n  <div class=\"bx-hd\"><h2 id=\"b157h\">שלוש קופסאות, ומה שיש בתוכן<\/h2><p>הפכו קופסה כדי לקרוא מה בפנים, או פתחו אותה ותראו מה מחכה מתחת למכסה.<\/p><\/div>\n  <ul class=\"bx-row\">\n      <li class=\"bx-it\" style=\"--c:#4a6640\">\n        <div class=\"bx-sc\">\n          <div class=\"bx-b\" data-box>\n            <div class=\"bx-f bx-front\"><span class=\"bx-br\">בית התבלין<\/span><strong>תה ירוק עם נענע<\/strong><span class=\"bx-wt\">80 גרם<\/span><\/div>\n            <div class=\"bx-f bx-back\"><span class=\"bx-br\">מה בפנים<\/span><ul><li>תה ירוק<\/li><li>נענע מיובשת<\/li><li>קליפת לימון<\/li><\/ul><\/div>\n            <div class=\"bx-f bx-side bx-r\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-side bx-l\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-bot\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-ib\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-if\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-ir\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-il\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-fl\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-lid\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-pop\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\"><path d=\"M14 66 C 14 30, 40 10, 68 12 C 66 42, 46 66, 14 66 Z\" fill=\"#6f9a52\"/><path d=\"M14 66 C 30 50, 44 36, 60 20\" fill=\"none\" stroke=\"#3d5a2c\" stroke-width=\"3\" stroke-linecap=\"round\"/><\/svg><\/div>\n          <\/div>\n        <\/div>\n        <div class=\"bx-ct\"><button type=\"button\" data-act=\"flip\" aria-pressed=\"false\">לצד האחורי<span class=\"vh\">: תה ירוק עם נענע<\/span><\/button><button type=\"button\" data-act=\"open\" aria-pressed=\"false\">לפתוח<span class=\"vh\">: תה ירוק עם נענע<\/span><\/button><\/div>\n      <\/li>\n      <li class=\"bx-it\" style=\"--c:#a13d27\">\n        <div class=\"bx-sc\">\n          <div class=\"bx-b\" data-box>\n            <div class=\"bx-f bx-front\"><span class=\"bx-br\">בית התבלין<\/span><strong>תערובת שקשוקה<\/strong><span class=\"bx-wt\">120 גרם<\/span><\/div>\n            <div class=\"bx-f bx-back\"><span class=\"bx-br\">מה בפנים<\/span><ul><li>פפריקה מתוקה<\/li><li>כמון<\/li><li>שום קלוי<\/li><li>צ'ילי<\/li><\/ul><\/div>\n            <div class=\"bx-f bx-side bx-r\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-side bx-l\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-bot\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-ib\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-if\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-ir\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-il\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-fl\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-lid\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-pop\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\"><path d=\"M22 20 C 30 30, 34 46, 58 66 C 66 72, 72 64, 66 56 C 52 42, 44 30, 34 16 Z\" fill=\"#d2452b\"/><path d=\"M34 16 C 30 10, 24 8, 18 10\" fill=\"none\" stroke=\"#4a6a2a\" stroke-width=\"4\" stroke-linecap=\"round\"/><\/svg><\/div>\n          <\/div>\n        <\/div>\n        <div class=\"bx-ct\"><button type=\"button\" data-act=\"flip\" aria-pressed=\"false\">לצד האחורי<span class=\"vh\">: תערובת שקשוקה<\/span><\/button><button type=\"button\" data-act=\"open\" aria-pressed=\"false\">לפתוח<span class=\"vh\">: תערובת שקשוקה<\/span><\/button><\/div>\n      <\/li>\n      <li class=\"bx-it\" style=\"--c:#2a5068\">\n        <div class=\"bx-sc\">\n          <div class=\"bx-b\" data-box>\n            <div class=\"bx-f bx-front\"><span class=\"bx-br\">בית התבלין<\/span><strong>מלח ים עם עשבים<\/strong><span class=\"bx-wt\">150 גרם<\/span><\/div>\n            <div class=\"bx-f bx-back\"><span class=\"bx-br\">מה בפנים<\/span><ul><li>מלח ים גס<\/li><li>זעתר<\/li><li>אורגנו<\/li><\/ul><\/div>\n            <div class=\"bx-f bx-side bx-r\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-side bx-l\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-bot\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-ib\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-if\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-ir\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-side bx-il\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-in bx-fl\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-f bx-lid\" aria-hidden=\"true\"><\/div>\n            <div class=\"bx-pop\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\"><rect x=\"16\" y=\"30\" width=\"20\" height=\"20\" rx=\"3\" transform=\"rotate(18 26 40)\" fill=\"#e9eef2\"/><rect x=\"40\" y=\"18\" width=\"16\" height=\"16\" rx=\"3\" transform=\"rotate(-14 48 26)\" fill=\"#d6e1e8\"/><rect x=\"44\" y=\"44\" width=\"22\" height=\"22\" rx=\"3\" transform=\"rotate(32 55 55)\" fill=\"#f4f7f9\"/><\/svg><\/div>\n          <\/div>\n        <\/div>\n        <div class=\"bx-ct\"><button type=\"button\" data-act=\"flip\" aria-pressed=\"false\">לצד האחורי<span class=\"vh\">: מלח ים עם עשבים<\/span><\/button><button type=\"button\" data-act=\"open\" aria-pressed=\"false\">לפתוח<span class=\"vh\">: מלח ים עם עשבים<\/span><\/button><\/div>\n      <\/li>\n  <\/ul>\n<\/section><\/div>","js":"(function(){\ndocument.querySelectorAll(\"[data-bx]\").forEach(function(root){\n  function set(it,act,on){\n    const b=it.querySelector(\"[data-box]\"),btn=it.querySelector('[data-act=\"'+act+'\"]');\n    if(on===undefined)on=btn.getAttribute(\"aria-pressed\")!==\"true\";\n    btn.setAttribute(\"aria-pressed\",on?\"true\":\"false\");\n    b.classList.toggle(act===\"flip\"?\"is-flip\":\"is-open\",on);\n  }\n  root.addEventListener(\"click\",function(e){\n    const it=e.target.closest(\".bx-it\");if(!it)return;\n    const btn=e.target.closest(\"[data-act]\");\n    if(btn){set(it,btn.dataset.act);return;}\n    if(e.target.closest(\"[data-box]\"))set(it,\"flip\");\n  });\n});\n})();","scripts":"","rtl":true}</script>
+</section>
+<nav class="vpn-foot" aria-label="הפריט הקודם והבא"><a href="b156.html" rel="prev"><small>→ הקודם</small><b>מפת מושבים שבוחרים בה מקום</b></a><a href="b158.html" rel="next"><small>הבא ←</small><b>כתם דיו שעוקב אחרי הסמן וחושף שכבה שנייה</b></a></nav>
+
+<script src="../assets/baseline.js?v=bd2ca1a0"></script>
+<script src="../assets/status.js?v=38ce7fee"></script>
+<script src="../assets/tray.js"></script>
+<script>
+if(window.MV)MV.panel(document.querySelector("[data-mvpanel]"));
+document.querySelector(".mvid").addEventListener("click",function(){
+  navigator.clipboard.writeText(this.dataset.mvid+" · מדף קופסאות מוצר שנוטות, מתהפכות ונפתחות").then(()=>{
+    this.classList.add("copied");const c=this.querySelector("code").textContent;
+    this.innerHTML="<code>"+c+"</code> הועתק ✓";
+    setTimeout(()=>{this.classList.remove("copied");this.innerHTML="<code>"+c+"</code> העתק מזהה";},1800);
+  });
+});
+(function(){
+  var data=JSON.parse(document.getElementById("mvcode-data").textContent);
+  document.querySelectorAll(".mvcode .cp[data-cp]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var txt=data[b.dataset.cp]; if(!txt)return;
+      navigator.clipboard.writeText(txt).then(function(){
+        var was=b.textContent; b.classList.add("copied"); b.textContent="הועתק ✓";
+        setTimeout(function(){b.classList.remove("copied");b.textContent=was;},1600);
+      });
+    });
+  });
+})();
+
+(function(){
+document.querySelectorAll("[data-bx]").forEach(function(root){
+  function set(it,act,on){
+    const b=it.querySelector("[data-box]"),btn=it.querySelector('[data-act="'+act+'"]');
+    if(on===undefined)on=btn.getAttribute("aria-pressed")!=="true";
+    btn.setAttribute("aria-pressed",on?"true":"false");
+    b.classList.toggle(act==="flip"?"is-flip":"is-open",on);
+  }
+  root.addEventListener("click",function(e){
+    const it=e.target.closest(".bx-it");if(!it)return;
+    const btn=e.target.closest("[data-act]");
+    if(btn){set(it,btn.dataset.act);return;}
+    if(e.target.closest("[data-box]"))set(it,"flip");
+  });
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G286 · ספר קופץ שנפתח ומדפדף בגלילה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100..900&display=swap" rel="stylesheet">
+
+<style>
+/* ===== טוקנים. בפרויקט אמיתי מוחקים את הבלוק הזה והרכיב יורש את הטוקנים שלכם. ===== */
+:root{
+  --gutter: clamp(24px, 5vw, 96px);
+  --fs-h1: clamp(26px, 1.6vw + 0.5rem, 40px);
+  --fs-h2: clamp(28px, 1.9vw + 0.5rem, 52px);
+  --fs-demo: clamp(36px, 3vw + 0.5rem, 76px);
+  --fs-body: clamp(17px, 0.6vw + 0.7rem, 22px);
+  --sec: clamp(120px, 12vw, 260px);
+  --gap: clamp(16px, 1.6vw, 36px);
+  --ink: #16182b;
+  --muted: #6a6d85;
+  --bg: #f7f7fa;
+  --line: #e4e4ee;
+  --accent: #4a3aff;
+  --card: #fff;
+  --accent-ink: #fff;
+  --r: 14px;
+}
+*{box-sizing:border-box}
+/* כמו בכל פרויקט של התורה: מה שנכנס מהצד לא פותח גלילה אופקית (30.9.2026, g17 כיווץ את כל העמוד בטלפון) */
+html,body{overflow-x:clip}
+body{margin:0;font-family:"Heebo",system-ui,sans-serif;font-size:var(--fs-body);line-height:1.35;color:var(--ink);background:var(--bg)}
+img{max-width:100%}
+
+
+/* ===== הרכיב ===== */
+/* מחלקות עזר של המאגר שהרכיב הזה משתמש בהן */
+.stage{padding:var(--sec, clamp(120px, 12vw, 260px)) var(--gutter, clamp(24px, 5vw, 96px));position:relative}
+.stage.tight{padding-block:clamp(48px,5vw,90px)}
+.stage.full{padding-inline:0}
+
+/* G286 · ספר קופץ שנפתח ומדפדף בגלילה */
+.pb{--pb-paper:var(--card, #fff);--pb-far:color-mix(in srgb,var(--ink, #16182b) 22%,var(--card, #fff));--pb-mid:color-mix(in srgb,var(--ink, #16182b) 55%,var(--card, #fff));color:var(--ink, #16182b)}
+.pb-pin{display:grid;align-content:center;justify-items:center;gap:clamp(24px,3vw,40px);padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px);overflow:clip}
+.pb.is-live .pb-run{height:320vh}
+.pb.is-live .pb-pin{position:sticky;top:0;min-height:100vh;min-height:100svh}
+.pb-hd{display:grid;gap:12px;max-width:44rem;text-align:center}
+.pb-hd h2{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.pb-hd p{margin:0;color:var(--muted, #6a6d85);font-size:var(--fs-body, clamp(17px, 0.6vw + 0.7rem, 22px));line-height:1.6}
+/* the book: only when GSAP runs; otherwise the plain list of steps below */
+.pb-book{display:none;position:relative;width:min(100%,880px);aspect-ratio:16/10;perspective:2200px}
+.pb.is-live .pb-book{display:block}
+.pb-half{position:absolute;top:0;bottom:0;width:50%;border-radius:18px;background:var(--pb-paper);box-shadow:0 24px 50px -30px color-mix(in srgb,var(--ink, #16182b) 50%,transparent)}
+.pb-R{right:0;border-radius:4px 18px 18px 4px}
+.pb-L{left:0;border-radius:18px 4px 4px 18px}
+.pb-leaf{position:absolute;top:0;bottom:0;left:0;width:50%;transform-origin:100% 50%;transform-style:preserve-3d}
+.pb-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--pb-paper);border-radius:18px 4px 4px 18px}
+.pb-back{transform:rotateY(180deg);border-radius:4px 18px 18px 4px}
+.pb-scene{position:absolute;inset:8% 8% 10%;display:grid;align-items:end}
+.pb-pop{grid-area:1/1;align-self:end;width:100%;height:var(--h);transform-origin:50% 100%}
+.pb-scene::after{content:"";grid-area:1/1;align-self:end;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink, #16182b) 20%,transparent)}
+.pb-text{position:absolute;inset:0;display:grid;align-content:center;gap:12px;padding:clamp(16px,4vw,48px);text-align:right}
+.pb-n{font-size:14px;font-weight:700;color:var(--muted, #6a6d85)}
+.pb-text h3{margin:0;font-size:clamp(20px,2.6vw,34px);line-height:1.15;font-weight:800}
+.pb-text p{margin:0;font-size:clamp(14px,1.3vw,17px);line-height:1.6;color:var(--muted, #6a6d85)}
+.pb-spine{position:absolute;top:2%;bottom:2%;left:50%;width:2px;translate:-50% 0;background:color-mix(in srgb,var(--ink, #16182b) 14%,transparent);z-index:20}
+/* fallback list */
+.pb-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);width:min(100%,960px);margin:0;padding:0;list-style:none}
+.pb.is-live .pb-steps{display:none}
+.pb-steps li{display:grid;gap:12px;align-content:start;padding:clamp(16px,2vw,24px);border-radius:18px;background:var(--card, #fff)}
+.pb-steps .pb-scene{position:relative;inset:auto;height:160px}
+.pb-steps .pb-text{position:static;padding:0}
+@media (max-width:760px){.pb-steps{grid-template-columns:1fr}.pb-text{gap:6px;padding:14px}.pb-text p{display:none}}
+</style>
+</head>
+<body>
+
+<div class="stage"><section class="pb" data-pb aria-labelledby="g286h"><div class="pb-run"><div class="pb-pin">
+  <div class="pb-hd"><h2 id="g286h">גינה על הגג, בשלושה פרקים</h2><p>מהמדידה הראשונה ועד ההשקיה הראשונה. גללו ודפדפו.</p></div>
+  <div class="pb-book" aria-hidden="true">
+    <div class="pb-half pb-R"><div class="pb-text"><span class="pb-n">שלב 1 מתוך 3</span><h3>מודדים את הגג</h3><p>יום אחד על הגג: שמש, רוח, משקל ומים. מכאן יודעים מה אפשר לשתול ואיפה.</p></div></div>
+    <div class="pb-half pb-L"><div class="pb-scene"><svg class="pb-pop" style="--h:80%" viewBox="0 0 200 160" aria-hidden="true"><circle cx="150" cy="40" r="26" fill="var(--accent)"/><path d="M0 160c30-60 60-80 100-80s70 20 100 80Z" fill="var(--pb-far)"/></svg><svg class="pb-pop" style="--h:56%" viewBox="0 0 200 110" aria-hidden="true"><path d="M40 110V64M100 110V50M160 110V66" stroke="var(--pb-mid)" stroke-width="7"/><circle cx="40" cy="48" r="26" fill="var(--pb-mid)"/><circle cx="100" cy="32" r="32" fill="var(--pb-mid)"/><circle cx="160" cy="50" r="24" fill="var(--pb-mid)"/></svg><svg class="pb-pop" style="--h:28%" viewBox="0 0 200 50" aria-hidden="true"><g fill="var(--accent)"><circle cx="30" cy="20" r="10"/><circle cx="70" cy="14" r="10"/><circle cx="110" cy="22" r="10"/><circle cx="150" cy="12" r="10"/><circle cx="182" cy="24" r="9"/></g><path d="M30 30v20M70 24v26M110 32v18M150 22v28M182 33v17" stroke="var(--pb-mid)" stroke-width="4"/></svg></div></div>
+    <div class="pb-leaf" style="z-index:10"><div class="pb-face pb-front"><div class="pb-scene"><svg class="pb-pop" style="--h:78%" viewBox="0 0 200 160" aria-hidden="true"><path d="M10 160V70h44V40h52v30h40V20h44v140Z" fill="var(--pb-far)"/></svg><svg class="pb-pop" style="--h:52%" viewBox="0 0 200 110" aria-hidden="true"><path d="M0 110V44h70v-18h60v18h70v66Z" fill="var(--pb-mid)"/><rect x="18" y="58" width="16" height="16" rx="2" fill="var(--pb-paper)"/><rect x="92" y="40" width="16" height="16" rx="2" fill="var(--pb-paper)"/><rect x="164" y="58" width="16" height="16" rx="2" fill="var(--pb-paper)"/></svg><svg class="pb-pop" style="--h:30%" viewBox="0 0 200 60" aria-hidden="true"><rect x="20" y="22" width="160" height="22" rx="4" fill="var(--accent)"/><path d="M36 22v10M56 22v14M76 22v10M96 22v14M116 22v10M136 22v14M156 22v10" stroke="var(--pb-paper)" stroke-width="3"/></svg></div></div><div class="pb-face pb-back"><div class="pb-text"><span class="pb-n">שלב 2 מתוך 3</span><h3>משרטטים את הגינה</h3><p>ערוגות, שבילים ופינת ישיבה על התוכנית, עם רשימת צמחים שמתאימה לגובה ולשמש.</p></div></div></div>
+    <div class="pb-leaf" style="z-index:9"><div class="pb-face pb-front"><div class="pb-scene"><svg class="pb-pop" style="--h:70%" viewBox="0 0 200 150" aria-hidden="true"><rect x="16" y="30" width="168" height="120" rx="6" fill="var(--pb-far)"/><path d="M40 60h50M40 80h80M40 100h36" stroke="var(--pb-paper)" stroke-width="5" stroke-linecap="round"/><circle cx="148" cy="84" r="20" fill="none" stroke="var(--pb-paper)" stroke-width="5"/></svg><svg class="pb-pop" style="--h:46%" viewBox="0 0 200 100" aria-hidden="true"><path d="M60 100V60" stroke="var(--pb-mid)" stroke-width="8"/><circle cx="60" cy="42" r="34" fill="var(--pb-mid)"/><path d="M140 100V70" stroke="var(--pb-mid)" stroke-width="6"/><circle cx="140" cy="56" r="24" fill="var(--pb-mid)"/></svg><svg class="pb-pop" style="--h:26%" viewBox="0 0 200 50" aria-hidden="true"><rect x="10" y="14" width="80" height="36" rx="4" fill="var(--accent)"/><rect x="110" y="14" width="80" height="36" rx="4" fill="var(--accent)"/></svg></div></div><div class="pb-face pb-back"><div class="pb-text"><span class="pb-n">שלב 3 מתוך 3</span><h3>שותלים ומשקים</h3><p>שלושה ימי עבודה, השקיה בטפטוף על טיימר, וגינה שגדלה בלי שתצטרכו לזכור.</p></div></div></div>
+    <span class="pb-spine"></span>
+  </div>
+  <ol class="pb-steps">
+    <li><div class="pb-scene"><svg class="pb-pop" style="--h:78%" viewBox="0 0 200 160" aria-hidden="true"><path d="M10 160V70h44V40h52v30h40V20h44v140Z" fill="var(--pb-far)"/></svg><svg class="pb-pop" style="--h:52%" viewBox="0 0 200 110" aria-hidden="true"><path d="M0 110V44h70v-18h60v18h70v66Z" fill="var(--pb-mid)"/><rect x="18" y="58" width="16" height="16" rx="2" fill="var(--pb-paper)"/><rect x="92" y="40" width="16" height="16" rx="2" fill="var(--pb-paper)"/><rect x="164" y="58" width="16" height="16" rx="2" fill="var(--pb-paper)"/></svg><svg class="pb-pop" style="--h:30%" viewBox="0 0 200 60" aria-hidden="true"><rect x="20" y="22" width="160" height="22" rx="4" fill="var(--accent)"/><path d="M36 22v10M56 22v14M76 22v10M96 22v14M116 22v10M136 22v14M156 22v10" stroke="var(--pb-paper)" stroke-width="3"/></svg></div><div class="pb-text"><span class="pb-n">שלב 1 מתוך 3</span><h3>מודדים את הגג</h3><p>יום אחד על הגג: שמש, רוח, משקל ומים. מכאן יודעים מה אפשר לשתול ואיפה.</p></div></li>
+    <li><div class="pb-scene"><svg class="pb-pop" style="--h:70%" viewBox="0 0 200 150" aria-hidden="true"><rect x="16" y="30" width="168" height="120" rx="6" fill="var(--pb-far)"/><path d="M40 60h50M40 80h80M40 100h36" stroke="var(--pb-paper)" stroke-width="5" stroke-linecap="round"/><circle cx="148" cy="84" r="20" fill="none" stroke="var(--pb-paper)" stroke-width="5"/></svg><svg class="pb-pop" style="--h:46%" viewBox="0 0 200 100" aria-hidden="true"><path d="M60 100V60" stroke="var(--pb-mid)" stroke-width="8"/><circle cx="60" cy="42" r="34" fill="var(--pb-mid)"/><path d="M140 100V70" stroke="var(--pb-mid)" stroke-width="6"/><circle cx="140" cy="56" r="24" fill="var(--pb-mid)"/></svg><svg class="pb-pop" style="--h:26%" viewBox="0 0 200 50" aria-hidden="true"><rect x="10" y="14" width="80" height="36" rx="4" fill="var(--accent)"/><rect x="110" y="14" width="80" height="36" rx="4" fill="var(--accent)"/></svg></div><div class="pb-text"><span class="pb-n">שלב 2 מתוך 3</span><h3>משרטטים את הגינה</h3><p>ערוגות, שבילים ופינת ישיבה על התוכנית, עם רשימת צמחים שמתאימה לגובה ולשמש.</p></div></li>
+    <li><div class="pb-scene"><svg class="pb-pop" style="--h:80%" viewBox="0 0 200 160" aria-hidden="true"><circle cx="150" cy="40" r="26" fill="var(--accent)"/><path d="M0 160c30-60 60-80 100-80s70 20 100 80Z" fill="var(--pb-far)"/></svg><svg class="pb-pop" style="--h:56%" viewBox="0 0 200 110" aria-hidden="true"><path d="M40 110V64M100 110V50M160 110V66" stroke="var(--pb-mid)" stroke-width="7"/><circle cx="40" cy="48" r="26" fill="var(--pb-mid)"/><circle cx="100" cy="32" r="32" fill="var(--pb-mid)"/><circle cx="160" cy="50" r="24" fill="var(--pb-mid)"/></svg><svg class="pb-pop" style="--h:28%" viewBox="0 0 200 50" aria-hidden="true"><g fill="var(--accent)"><circle cx="30" cy="20" r="10"/><circle cx="70" cy="14" r="10"/><circle cx="110" cy="22" r="10"/><circle cx="150" cy="12" r="10"/><circle cx="182" cy="24" r="9"/></g><path d="M30 30v20M70 24v26M110 32v18M150 22v28M182 33v17" stroke="var(--pb-mid)" stroke-width="4"/></svg></div><div class="pb-text"><span class="pb-n">שלב 3 מתוך 3</span><h3>שותלים ומשקים</h3><p>שלושה ימי עבודה, השקיה בטפטוף על טיימר, וגינה שגדלה בלי שתצטרכו לזכור.</p></div></li>
+  </ol>
+</div></div></section></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+if (typeof gsap !== "undefined") gsap.registerPlugin(ScrollTrigger);
+
+(function(){
+  if(typeof gsap==="undefined")return;      // בלי GSAP: רשימת השלבים הרגילה (במארקאפ)
+  const root=document.querySelector("[data-pb]");if(!root)return;
+  gsap.registerPlugin(ScrollTrigger);
+  const run=root.querySelector(".pb-run"),book=root.querySelector(".pb-book");
+  const leaves=[...book.querySelectorAll(".pb-leaf")];
+  // התפאורה של כל שלב לפי הסדר: דף 1, דף 2 וכן הלאה, והאחרונה יושבת על הדף השמאלי שמתחת לכולם
+  const scenes=[...leaves.map(l=>l.querySelector(".pb-front .pb-scene")),book.querySelector(".pb-L .pb-scene")];
+  const pops=s=>[...s.querySelectorAll(".pb-pop")];
+  const mm=gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference) and (min-height: 600px)",()=>{
+    root.classList.add("is-live");
+    const tl=gsap.timeline({scrollTrigger:{trigger:run,start:"top top",end:"bottom bottom",scrub:.6}});
+    // כל השכבות מתחילות שכובות; של השלב הראשון קמות בתחילת הגלילה
+    scenes.forEach(s=>gsap.set(pops(s),{rotationX:-88,opacity:.4}));
+    pops(scenes[0]).forEach((p,j)=>tl.to(p,{rotationX:0,opacity:1,ease:"power3.out",duration:.3},j*.08));
+    leaves.forEach((leaf,k)=>{
+      const at=.6+k*1.3;
+      // השכבות של הדף שמתהפך נשכבות, הדף עובר מעל השדרה לצד ימין
+      pops(scenes[k]).forEach(p=>tl.to(p,{rotationX:-88,opacity:.4,ease:"power2.in",duration:.25},at));
+      tl.to(leaf,{rotationY:180,ease:"power2.inOut",duration:1},at);
+      tl.set(leaf,{zIndex:20+k},at+.5);
+      // השכבות של השלב הבא קמות כשהדף כבר עבר את חציו
+      pops(scenes[k+1]).forEach((p,j)=>tl.to(p,{rotationX:0,opacity:1,ease:"power3.out",duration:.35},at+.55+j*.08));
+    });
+    return()=>root.classList.remove("is-live");
+  });
+})();
+</script>
+</body>
+</html>
