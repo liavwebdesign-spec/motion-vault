@@ -15,7 +15,8 @@ void main(){
   vec3 dayT=vec3(.13,.37,.66),dayB=vec3(.50,.70,.88),sunT=vec3(.17,.12,.29),sunB=vec3(.91,.48,.29);
   vec3 sky=mix(mix(dayB,dayT,pow(uv.y,.8)),mix(sunB,sunT,pow(uv.y,.7)),P);
   // השמש יורדת לאופק ומתחממת
-  vec2 sp=vec2(.28*ar,mix(.82,.16,P));vec2 q=vec2(uv.x*ar,uv.y);float d=length(q-sp);
+  // במסך צר הטקסט תופס את החלק העליון, אז השמש מתחילה נמוך יותר כדי לא לשבת על הפסקה
+  vec2 sp=vec2(.28*ar,mix(mix(.5,.82,smoothstep(.8,1.2,ar)),.16,P));vec2 q=vec2(uv.x*ar,uv.y);float d=length(q-sp);
   vec3 sc=mix(vec3(1.,.97,.86),vec3(1.,.66,.33),P);
   sky+=sc*(smoothstep(.07,.05,d)*.9+exp(-d*mix(9.,4.,P))*mix(.25,.6,P));
   // עננים: fbm שנע לרוחב, נמתח אופקית
