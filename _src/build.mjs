@@ -180,6 +180,8 @@ const USES = {
   g286: ["process","cards"],
   g287: ["process","feedback","numbers"],
   b162: ["hero","ambient"],
+  // Framer (7.12.2026)
+  b163: ["media","ambient"],
   b136: ["text","hero","hover"],
   b137: ["media","hero"],
   b138: ["ambient","process"],
@@ -410,6 +412,8 @@ const ELEMS = {
   g286: ["sect","list"],
   g287: ["cursor","sect","img"],
   b162: ["sect","head"],
+  // Framer (7.12.2026)
+  b163: ["img","sect"],
   b136: ["head","cursor"],
   b137: ["img","sect"],
   b138: ["sect","list"],
@@ -529,6 +533,8 @@ const FIT = {
   g286: ["L","S"],
   g287: ["L","S"],
   b162: ["L","S"],
+  // Framer (7.12.2026)
+  b163: ["L","S"],
   b136: ["L","S"],
   b137: ["L","S"],
   b138: ["L","S"],
