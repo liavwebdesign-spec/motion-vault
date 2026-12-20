@@ -169,6 +169,9 @@ const USES = {
   b154: ["nav","hover"],
   // הרפרנסים של ליאב (3.12.2026)
   h38: ["hero","media","cards"],
+  // הרפרנסים של ליאב (20.12.2026)
+  h39: ["hero","cards","feedback"],
+  h40: ["hero","media","text"],
   b155: ["ambient","hero"],
   // smartduke (6.12.2026)
   b156: ["feedback","numbers"],
@@ -402,6 +405,8 @@ const ELEMS = {
   b153: ["list","img","cursor"],
   b154: ["nav","btn"],
   h38: ["sect","head","btn","img","card"],
+  h39: ["sect","head","btn","form","card"],
+  h40: ["sect","head","btn","img"],
   b155: ["sect","head","btn","img"],
   b156: ["btn","form","card"],
   b157: ["card","btn"],
@@ -523,6 +528,8 @@ const FIT = {
   b153: ["L","S"],
   b154: ["L","S"],
   h38: ["L","S"],
+  h39: ["L","S"],
+  h40: ["L","S"],
   b155: ["L","S"],
   b156: ["L","S"],
   b157: ["L","S"],

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>H40 · הירו הכותרת שנבנית סביב הדיוקן | Motion Vault</title>
+
+
+<link rel="stylesheet" href="../assets/vault.css?v=8b211157">
+<style>
+
+/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */
+.hf{position:relative;margin-inline:var(--gutter);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);isolation:isolate}
+.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}
+.hf-top b{font-size:18px;font-weight:800}
+.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}
+@media (max-width:760px){.hf-top nav{display:none}}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}
+.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}
+.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}
+.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}
+.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */
+.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}
+/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */
+.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
+.rv-on .rv{animation:none}
+@keyframes rv-fs{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}
+  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}
+.mv{transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.open-anim .mv{transform:translate(var(--mx,0px),var(--my,16px));animation:mv-fs 0s 2.5s forwards}
+.is-in .mv{transform:none;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
+.rv-on .mv{animation:none}
+@keyframes mv-fs{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.mv{transition:none!important}}
+/* the section takes the exact tone of the photo's backdrop, so the portrait has no edge */
+.h40h{--back:#5c6265;--p:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:min(88vh,820px);
+  padding:96px clamp(20px,4vw,56px) 40px;background:var(--back);color:#fff;overflow:hidden;isolation:isolate}
+.h40-ph{position:absolute;inset-block:0;inset-inline-start:55%;translate:50% 0;height:100%;aspect-ratio:3/4;z-index:0;
+  transform:scale(calc(1 + var(--p) * .05));transform-origin:50% 100%}
+/* sides and bottom dissolve into the backdrop: no straight cut line in the middle of the section (heroes.md, cut portrait) */
+.h40-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.h40-ph{transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .2s linear}
+.open-anim .h40-ph{opacity:0;animation:h40-fs 0s 2.5s forwards}
+.is-in .h40-ph{opacity:1}
+.rv-on .h40-ph{animation:none}
+@keyframes h40-fs{to{opacity:1}}
+.hf-h40 .hf-top{color:#fff}
+/* one shade over the portrait and the backdrop together: the lower body darkens with the section, so word two reads and no edge appears */
+.h40h::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,transparent 40%,rgba(26,29,31,.84) 86%)}
+.h40-k{grid-column:1 / -1;position:relative;z-index:2;font-size:15px;font-weight:600;opacity:.85}
+/* the headline is the composition: word one beside the head, word two in front of the body */
+.h40h h1{grid-column:1 / -1;grid-row:2;position:relative;z-index:1;margin:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;
+  font-size:clamp(64px,min(11vw,19vh),210px);line-height:.88;letter-spacing:-.02em}
+.h40-w1{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:.12em;font-weight:400;color:#f4f1ea;--mx:24px;--my:0px;
+  translate:calc(var(--p) * 60px) 0}
+.h40-w2{grid-column:1 / -1;grid-row:2;justify-self:end;align-self:end;margin-bottom:.06em;font-weight:700;color:var(--hot,#ffb067);position:relative;z-index:2;--mx:-24px;--my:0px;
+  translate:calc(var(--p) * -60px) 0}
+.h40-w1,.h40-w2{display:block}
+.h40-foot{grid-column:1;grid-row:3;position:relative;z-index:3;display:grid;gap:16px;max-width:24rem}
+.h40-foot .hlead{opacity:.9}
+.h40h .hbtn{background:var(--hot,#ffb067);color:#1d1a16}
+.h40h .hbtn.ghost{background:none;color:#fff}
+@media (prefers-reduced-motion:reduce){.h40-ph{transition:none!important}.h40-w1,.h40-w2{translate:none!important}}
+
+/* phone: word one above the head, the portrait, word two across the body, then the line and the buttons */
+@media (max-width:860px){.h40h{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;min-height:min(100svh,860px);padding:72px 16px 24px}
+  .h40-ph{inset-block:auto 0;height:74%;inset-inline-start:50%}
+  .h40h::after{background:linear-gradient(to bottom,transparent 36%,rgba(26,29,31,.88) 74%)}
+  .h40h h1{grid-row:2 / 4;grid-template-columns:1fr;grid-template-rows:auto 1fr;font-size:clamp(56px,19vw,92px)}
+  .h40-w1{grid-column:1;justify-self:center;margin-top:.04em}
+  .h40-w2{grid-column:1;justify-self:center;margin-bottom:.1em}
+  .h40-foot{grid-row:4;max-width:none}
+  .h40-foot .hlead .h40-more{display:none}
+  .h40-foot .hcta{flex-wrap:nowrap}.h40-foot .hbtn{flex:1;padding:0 12px;min-height:48px}}
+</style>
+</head>
+<body>
+<script>if(window.top!==window)document.documentElement.classList.add("in-frame")</script>
+<div class="vtop"><div class="vtop-in">
+  <a class="vback" href="../index.html#c=hero">→ לספרייה</a>
+  <nav class="vpn" aria-label="פריטים סמוכים"><a href="h39.html" rel="prev" title="הקודם: הירו החפץ שמחזיק את המידע">→<span class="sr-only">הקודם</span></a><span class="vpn-n">39/39</span><a href="h1.html" rel="next" title="הבא: הירו ממורכז קלאסי עם ויז'ואל מציץ">←<span class="sr-only">הבא</span></a></nav>
+  <h1><span class="vid">H40</span> · הירו הכותרת שנבנית סביב הדיוקן</h1>
+  <span class="vchip cat-hero">הירו</span>
+  <span class="vchip">CSS · JS</span>
+  <span class="vchip use">הירו ופתיחה</span><span class="vchip use">תמונות וגלריות</span><span class="vchip use">טקסט וכותרות</span>
+  <span class="vchip st-pending" data-mvchip>ממתין</span>
+  <button class="mvid" data-mvid="MV:h40"><code>MV:h40</code> העתק מזהה</button>
+  <button class="vtray" type="button" data-tray="h40">+ לסל הפרויקט</button>
+</div></div>
+<div class="vintro">
+  <p>דיוקן של בעל העסק ממלא את גובה ההירו, והכותרת לא יושבת לידו אלא נבנית סביבו: המילה הראשונה ענקית ליד הראש, והשנייה חוצה את הגוף מלפנים, בצבע. הפנים אף פעם לא מכוסות. בגלילה שתי המילים נפרדות לאט לכיוונים הפוכים, והדיוקן מתקרב מעט, כך שנוצר עומק.</p>
+  <p class="when"><b>מתי משתמשים:</b> עסק שהוא אדם אחד, והכותרת קצרה ושייכת לו: מאמן כושר, עורכת דין, מטפלת, יועץ, שף פרטי, מדריכת טיולים. דורש דיוקן מקצועי על רקע אחיד וכהה, והכותרת בשתי מילים עד ארבע. מתי לא: צוות, צילום עם רקע עמוס (המילים לא נקראות עליו), או כותרת ארוכה; אז h27 או h3.</p>
+  <dl class="vplace"><div><dt>סוג אתר</dt><dd>אתר תדמית · דף נחיתה</dd></div><div><dt>בסקשן</dt><dd>הירו</dd></div><div><dt>אופי</dt><dd>רק באתר חוויתי</dd></div><div><dt>תפקיד ומינון</dt><dd>רגע חתימה, פעם אחת בעמוד</dd></div><div><dt>מתי לא</dt><dd>לא לצוות, לא לדיוקן על רקע עמוס ולא לכותרת של יותר מארבע מילים; אז h27 או h3.</dd></div></dl>
+  <div class="mvpanel" data-mvpanel="h40"></div>
+  <p class="inherit-note">הדמו כאן עיצובי-ניטרלי בכוונה. כשהמהלך נכנס לפרויקט, מיובאת רק ההתנהגות: הצבעים, הרדיוסים, הפונטים והצללים יורשים את העיצוב של אותו פרויקט.</p>
+</div>
+<h2 class="sr-only">הדמו</h2>
+
+<script>if(matchMedia("(prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("open-anim")</script>
+<div class="hf hf-h40"><div class="hf-top"><b>לוגו</b><nav><span>שירותים</span><span>פרויקטים</span><span>אודות</span></nav></div>
+  <section class="h40h" id="h40">
+    <div class="h40-ph"><img src="../assets/media/team/p1.webp" alt="עידו לוי, מאמן כושר אישי, עם ידיים שלובות" fetchpriority="high" decoding="async"></div>
+    <span class="h40-k rv">עידו לוי, מאמן כושר אישי, השרון</span>
+    <h1><span class="h40-w1 mv">האימון</span> <span class="h40-w2 mv">מגיע אליך</span></h1>
+    <div class="h40-foot">
+      <p class="hlead mv" style="--i:1">שלושה אימונים בשבוע בסלון שלך, עם ציוד שאני מביא. <span class="h40-more">תוכנית לפי בדיקה ראשונה, ומעקב בין האימונים.</span></p>
+      <div class="hcta rv" style="--i:2"><a class="hbtn" href="#h40">לאימון ניסיון</a><a class="hbtn ghost" href="#h40">מחירים</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="demo-note"><b>שחזור.</b> השראה: נגה רביב (דמו של עדן ג'רמון), אבן הגליל וגודאורי, שליאב שלח (20.12.2026): הכותרת והדמות באותו מרחב ולא זו ליד זו. נבנה מאפס עם דיוקן מהמאגר וקופי בדיוני. <b>במה זה שונה ממה שיש:</b> h27 שם את הדיוקן בעמודה ליד הטקסט; h20 שם שם ענק על צילום מלא; h37 ו-g64 מכניסים מילה בין מוצר לרקע עם חיתוך. כאן אין חיתוך: הכותרת עצמה (h1 אמיתי, לא תמונה) נבנית סביב הראש והגוף, וזה עובד עם כל דיוקן על רקע אחיד. <b>הכלל שלא מתפשר:</b> הפנים לא מכוסות אף פעם (מבחן ההירו, self-review 5); המילה השנייה חוצה את הגוף מתחת לכתפיים. <b>הקריאות:</b> הרקע של הסקשן הוא בדיוק הגוון של רקע הצילום, והצילום נמס לרקע בצדדים ובתחתית, כך שאין קו חיתוך באמצע הסקשן, והמילה השנייה יושבת בעיקר על האזור שנמס. בפרויקט מודדים את הניגודיות של המילה הצבעונית על הנקודה הבהירה ביותר מתחתיה (image-contrast). <b>משקלים:</b> משפחה אחת, המילה הראשונה 400 והשנייה 700 בצבע. <b>הכותרת והפסקה גלויות מהפריים הראשון</b> ונכנסות בתזוזה בלבד: המילים מחליקות זו אל זו, והדיוקן נחשף. <b>בגלילה</b> המילים נפרדות 60 פיקסלים לכיוונים הפוכים והדיוקן מתקרב ב-5%, רק כשתנועה מותרת. <b>בטלפון</b> המילה הראשונה מעל הראש, הדיוקן באמצע והמילה השנייה חוצה את הגוף, כמו בנגה רביב. <b>בפרויקט:</b> דיוקן מקצועי על רקע אחיד וכהה מספיק לטקסט לבן; צילום על רקע עמוס לא מתאים. פתיחת העמוד (motion.md 2): ההירו מוסתר רק מאחורי html.open-anim, שהשורה הראשונה במארקאפ קובעת רק כשתנועה מותרת (בפרויקט היא עוברת ל-head). בלי JS הכל גלוי, ואם הסקריפט לא רץ ה-CSS מציג הכל אחרי 2.5 שניות. בעמוד עם הדר קובעים --t0 של 0.2 שניות כדי שההדר ייכנס ראשון, ומקצרים כך שהפתיחה כולה לא עוברת 1.2 שניות. המסך הראשון בפרויקט: min-height:100svh, תוכן ממורכז לגובה וריפוד עליון בגובה ההדר; hero-fit ו-hero-vcenter מכריעים, לא הגובה של הדמו.</div>
+<section class="mvcode">
+  <h2>קוד להדבקה</h2>
+  <p class="mvcode-lead">הקוד כאן עומד בפני עצמו. כל טוקן עיצוב נושא ברירת מחדל, מחלקות העזר של המאגר מוטמעות בו, ותגי הסקריפט מסודרים לפי הסדר הנכון. פרויקט שמגדיר <code>--accent</code> או <code>--line</code> משלו יורש אותם אוטומטית. הרכיב הזה מסתמך על <code>dir="rtl"</code>.</p>
+  <div class="mvcode-bar">
+    <button class="cp cp-main" data-cp="brief">📋 העתק הנחיה מלאה לסוכן</button>
+    <button class="cp" data-cp="css">CSS</button>
+    <button class="cp" data-cp="html">HTML</button>
+    <button class="cp" data-cp="js">JS</button>
+    
+    <a class="cp cp-link" href="../export/h40.html" target="_blank" rel="noopener">פתח קובץ עצמאי ↗</a>
+  </div>
+  <details class="mvcode-see"><summary>הצג את הקוד כאן</summary>
+    <h3>CSS</h3><pre><code>/* H40 · הירו הכותרת שנבנית סביב הדיוקן */
+/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */
+.hf{position:relative;margin-inline:var(--gutter, clamp(24px, 5vw, 96px));border:1px solid var(--line, #e4e4ee);border-radius:var(--r, 14px);overflow:hidden;background:var(--bg, #f7f7fa);isolation:isolate}
+.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}
+.hf-top b{font-size:18px;font-weight:800}
+.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}
+@media (max-width:760px){.hf-top nav{display:none}}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent, #4a3aff);color:var(--accent-ink, #fff);text-decoration:none;
+  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}
+.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}
+.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}
+.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}
+.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */
+.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}
+/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */
+.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
+.rv-on .rv{animation:none}
+@keyframes rv-fs{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}
+  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}
+.mv{transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.open-anim .mv{transform:translate(var(--mx,0px),var(--my,16px));animation:mv-fs 0s 2.5s forwards}
+.is-in .mv{transform:none;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
+.rv-on .mv{animation:none}
+@keyframes mv-fs{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.mv{transition:none!important}}
+/* the section takes the exact tone of the photo's backdrop, so the portrait has no edge */
+.h40h{--back:#5c6265;--p:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:min(88vh,820px);
+  padding:96px clamp(20px,4vw,56px) 40px;background:var(--back);color:#fff;overflow:hidden;isolation:isolate}
+.h40-ph{position:absolute;inset-block:0;inset-inline-start:55%;translate:50% 0;height:100%;aspect-ratio:3/4;z-index:0;
+  transform:scale(calc(1 + var(--p) * .05));transform-origin:50% 100%}
+/* sides and bottom dissolve into the backdrop: no straight cut line in the middle of the section (heroes.md, cut portrait) */
+.h40-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.h40-ph{transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .2s linear}
+.open-anim .h40-ph{opacity:0;animation:h40-fs 0s 2.5s forwards}
+.is-in .h40-ph{opacity:1}
+.rv-on .h40-ph{animation:none}
+@keyframes h40-fs{to{opacity:1}}
+.hf-h40 .hf-top{color:#fff}
+/* one shade over the portrait and the backdrop together: the lower body darkens with the section, so word two reads and no edge appears */
+.h40h::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,transparent 40%,rgba(26,29,31,.84) 86%)}
+.h40-k{grid-column:1 / -1;position:relative;z-index:2;font-size:15px;font-weight:600;opacity:.85}
+/* the headline is the composition: word one beside the head, word two in front of the body */
+.h40h h1{grid-column:1 / -1;grid-row:2;position:relative;z-index:1;margin:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;
+  font-size:clamp(64px,min(11vw,19vh),210px);line-height:.88;letter-spacing:-.02em}
+.h40-w1{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:.12em;font-weight:400;color:#f4f1ea;--mx:24px;--my:0px;
+  translate:calc(var(--p) * 60px) 0}
+.h40-w2{grid-column:1 / -1;grid-row:2;justify-self:end;align-self:end;margin-bottom:.06em;font-weight:700;color:var(--hot,#ffb067);position:relative;z-index:2;--mx:-24px;--my:0px;
+  translate:calc(var(--p) * -60px) 0}
+.h40-w1,.h40-w2{display:block}
+.h40-foot{grid-column:1;grid-row:3;position:relative;z-index:3;display:grid;gap:16px;max-width:24rem}
+.h40-foot .hlead{opacity:.9}
+.h40h .hbtn{background:var(--hot,#ffb067);color:#1d1a16}
+.h40h .hbtn.ghost{background:none;color:#fff}
+@media (prefers-reduced-motion:reduce){.h40-ph{transition:none!important}.h40-w1,.h40-w2{translate:none!important}}
+
+/* phone: word one above the head, the portrait, word two across the body, then the line and the buttons */
+@media (max-width:860px){.h40h{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;min-height:min(100svh,860px);padding:72px 16px 24px}
+  .h40-ph{inset-block:auto 0;height:74%;inset-inline-start:50%}
+  .h40h::after{background:linear-gradient(to bottom,transparent 36%,rgba(26,29,31,.88) 74%)}
+  .h40h h1{grid-row:2 / 4;grid-template-columns:1fr;grid-template-rows:auto 1fr;font-size:clamp(56px,19vw,92px)}
+  .h40-w1{grid-column:1;justify-self:center;margin-top:.04em}
+  .h40-w2{grid-column:1;justify-self:center;margin-bottom:.1em}
+  .h40-foot{grid-row:4;max-width:none}
+  .h40-foot .hlead .h40-more{display:none}
+  .h40-foot .hcta{flex-wrap:nowrap}.h40-foot .hbtn{flex:1;padding:0 12px;min-height:48px}}</code></pre>
+    <h3>HTML</h3><pre><code>&lt;script&gt;if(matchMedia("(prefers-reduced-motion:no-preference)").matches)document.documentElement.classList.add("open-anim")&lt;/script&gt;
+&lt;div class="hf hf-h40"&gt;&lt;div class="hf-top"&gt;&lt;b&gt;לוגו&lt;/b&gt;&lt;nav&gt;&lt;span&gt;שירותים&lt;/span&gt;&lt;span&gt;פרויקטים&lt;/span&gt;&lt;span&gt;אודות&lt;/span&gt;&lt;/nav&gt;&lt;/div&gt;
+  &lt;section class="h40h" id="h40"&gt;
+    &lt;div class="h40-ph"&gt;&lt;img src="https://liavwebdesign-spec.github.io/motion-vault/assets/media/team/p1.webp" alt="עידו לוי, מאמן כושר אישי, עם ידיים שלובות" fetchpriority="high" decoding="async"&gt;&lt;/div&gt;
+    &lt;span class="h40-k rv"&gt;עידו לוי, מאמן כושר אישי, השרון&lt;/span&gt;
+    &lt;h1&gt;&lt;span class="h40-w1 mv"&gt;האימון&lt;/span&gt; &lt;span class="h40-w2 mv"&gt;מגיע אליך&lt;/span&gt;&lt;/h1&gt;
+    &lt;div class="h40-foot"&gt;
+      &lt;p class="hlead mv" style="--i:1"&gt;שלושה אימונים בשבוע בסלון שלך, עם ציוד שאני מביא. &lt;span class="h40-more"&gt;תוכנית לפי בדיקה ראשונה, ומעקב בין האימונים.&lt;/span&gt;&lt;/p&gt;
+      &lt;div class="hcta rv" style="--i:2"&gt;&lt;a class="hbtn" href="#h40"&gt;לאימון ניסיון&lt;/a&gt;&lt;a class="hbtn ghost" href="#h40"&gt;מחירים&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+    <h3>JS</h3><pre><code>// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:
+// an observer does not update while the tab is throttled (and on a real site the hero is usually
+// on screen at load anyway), and an entrance that never fires leaves the hero invisible.
+function inView(el,f){
+  var ro;
+  function chk(){
+    var r=el.getBoundingClientRect();
+    if(r.top&lt;innerHeight*.9&amp;&amp;r.bottom&gt;0){off();f();}
+  }
+  function off(){removeEventListener("scroll",chk);removeEventListener("resize",chk);if(ro)ro.disconnect();}
+  addEventListener("scroll",chk,{passive:true}); addEventListener("resize",chk);
+  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view
+  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}
+  requestAnimationFrame(chk); setTimeout(chk,300);
+}
+function enter(root){
+  var els=root.querySelectorAll(".rv");
+  els.forEach(function(el,i){if(!el.style.getPropertyValue("--i"))el.style.setProperty("--i",i);});
+  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance
+  if(els.length&amp;&amp;getComputedStyle(els[0]).opacity==="1")root.classList.add("is-in");
+  root.classList.add("rv-on");
+  inView(root,function(){root.classList.add("is-in");});
+}
+enter(document.getElementById("h40"));
+(function(){
+  var root=document.getElementById("h40");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  // depth on scroll: 0 at the top, 1 when the hero has scrolled out. One write per frame, only while it is on screen
+  var raf=0;
+  function upd(){raf=0;var r=root.getBoundingClientRect();if(r.bottom&lt;0||r.top&gt;innerHeight)return;
+    var p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));root.style.setProperty("--p",p.toFixed(3));}
+  addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+  upd();
+})();</code></pre>
+  </details>
+  <script type="application/json" id="mvcode-data">{"brief":"מהלך מתוך Motion Vault: MV:h40 · הירו הכותרת שנבנית סביב הדיוקן\nעמוד הדמו: https://liavwebdesign-spec.github.io/motion-vault/hero/h40.html\nקובץ עצמאי לבדיקה: https://liavwebdesign-spec.github.io/motion-vault/export/h40.html\n\nמה זה עושה: דיוקן של בעל העסק ממלא את גובה ההירו, והכותרת לא יושבת לידו אלא נבנית סביבו: המילה הראשונה ענקית ליד הראש, והשנייה חוצה את הגוף מלפנים, בצבע. הפנים אף פעם לא מכוסות. בגלילה שתי המילים נפרדות לאט לכיוונים הפוכים, והדיוקן מתקרב מעט, כך שנוצר עומק.\nמתי משתמשים: עסק שהוא אדם אחד, והכותרת קצרה ושייכת לו: מאמן כושר, עורכת דין, מטפלת, יועץ, שף פרטי, מדריכת טיולים. דורש דיוקן מקצועי על רקע אחיד וכהה, והכותרת בשתי מילים עד ארבע. מתי לא: צוות, צילום עם רקע עמוס (המילים לא נקראות עליו), או כותרת ארוכה; אז h27 או h3.\nסוג אתר: אתר תדמית · דף נחיתה\nבסקשן: הירו\nאופי: רק באתר חוויתי\nתפקיד ומינון: רגע חתימה, פעם אחת בעמוד\nמתי לא: לא לצוות, לא לדיוקן על רקע עמוס ולא לכותרת של יותר מארבע מילים; אז h27 או h3.\n\nכללי הטמעה:\n1. הקוד למטה עומד בפני עצמו. כל משתנה CSS נושא ברירת מחדל, ולכן אם הפרויקט מגדיר --accent, --line, --ink או --gutter משלו, הרכיב יורש אותם אוטומטית. אם לא, הוא עדיין נראה נכון.\n2. הרכיב מסתמך על dir=\"rtl\" בשורש המסמך. בלי זה כל המיקומים הלוגיים מתהפכים.\n3. ה-JS חייב לרוץ אחרי שה-HTML כבר קיים ב-DOM.\n\nהטקסט: כל הטקסט בדמו הוא ממלא מקום ולא נכנס לפרויקט. הטקסט בא מהקופי המאושר של הפרויקט. מספר לפני כותרת רק כשהסדר הוא מידע (שלבים, רצף, דירוג), וכרטיס לא נבנה כברירת מחדל ממספר, קטגוריה, כותרת, תיאור וקישור עם חץ.\n\n=== CSS ===\n/* H40 · הירו הכותרת שנבנית סביב הדיוקן */\n/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */\n.hf{position:relative;margin-inline:var(--gutter, clamp(24px, 5vw, 96px));border:1px solid var(--line, #e4e4ee);border-radius:var(--r, 14px);overflow:hidden;background:var(--bg, #f7f7fa);isolation:isolate}\n.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}\n.hf-top b{font-size:18px;font-weight:800}\n.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}\n@media (max-width:760px){.hf-top nav{display:none}}\n.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent, #4a3aff);color:var(--accent-ink, #fff);text-decoration:none;\n  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}\n.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}\n@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}\n.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}\n.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}\n.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}\n.hcta{display:flex;flex-wrap:wrap;gap:12px}\n\n/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */\n.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}\n.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}\n/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */\n.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}\n.rv-on .rv{animation:none}\n@keyframes rv-fs{to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}\n  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}\n.mv{transition:transform .7s cubic-bezier(.2,.6,.2,1)}\n.open-anim .mv{transform:translate(var(--mx,0px),var(--my,16px));animation:mv-fs 0s 2.5s forwards}\n.is-in .mv{transform:none;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}\n.rv-on .mv{animation:none}\n@keyframes mv-fs{to{transform:none}}\n@media (prefers-reduced-motion:reduce){.mv{transition:none!important}}\n/* the section takes the exact tone of the photo's backdrop, so the portrait has no edge */\n.h40h{--back:#5c6265;--p:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:min(88vh,820px);\n  padding:96px clamp(20px,4vw,56px) 40px;background:var(--back);color:#fff;overflow:hidden;isolation:isolate}\n.h40-ph{position:absolute;inset-block:0;inset-inline-start:55%;translate:50% 0;height:100%;aspect-ratio:3/4;z-index:0;\n  transform:scale(calc(1 + var(--p) * .05));transform-origin:50% 100%}\n/* sides and bottom dissolve into the backdrop: no straight cut line in the middle of the section (heroes.md, cut portrait) */\n.h40-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;\n  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;\n  mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}\n.h40-ph{transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .2s linear}\n.open-anim .h40-ph{opacity:0;animation:h40-fs 0s 2.5s forwards}\n.is-in .h40-ph{opacity:1}\n.rv-on .h40-ph{animation:none}\n@keyframes h40-fs{to{opacity:1}}\n.hf-h40 .hf-top{color:#fff}\n/* one shade over the portrait and the backdrop together: the lower body darkens with the section, so word two reads and no edge appears */\n.h40h::after{content:\"\";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,transparent 40%,rgba(26,29,31,.84) 86%)}\n.h40-k{grid-column:1 / -1;position:relative;z-index:2;font-size:15px;font-weight:600;opacity:.85}\n/* the headline is the composition: word one beside the head, word two in front of the body */\n.h40h h1{grid-column:1 / -1;grid-row:2;position:relative;z-index:1;margin:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;\n  font-size:clamp(64px,min(11vw,19vh),210px);line-height:.88;letter-spacing:-.02em}\n.h40-w1{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:.12em;font-weight:400;color:#f4f1ea;--mx:24px;--my:0px;\n  translate:calc(var(--p) * 60px) 0}\n.h40-w2{grid-column:1 / -1;grid-row:2;justify-self:end;align-self:end;margin-bottom:.06em;font-weight:700;color:var(--hot,#ffb067);position:relative;z-index:2;--mx:-24px;--my:0px;\n  translate:calc(var(--p) * -60px) 0}\n.h40-w1,.h40-w2{display:block}\n.h40-foot{grid-column:1;grid-row:3;position:relative;z-index:3;display:grid;gap:16px;max-width:24rem}\n.h40-foot .hlead{opacity:.9}\n.h40h .hbtn{background:var(--hot,#ffb067);color:#1d1a16}\n.h40h .hbtn.ghost{background:none;color:#fff}\n@media (prefers-reduced-motion:reduce){.h40-ph{transition:none!important}.h40-w1,.h40-w2{translate:none!important}}\n\n/* phone: word one above the head, the portrait, word two across the body, then the line and the buttons */\n@media (max-width:860px){.h40h{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;min-height:min(100svh,860px);padding:72px 16px 24px}\n  .h40-ph{inset-block:auto 0;height:74%;inset-inline-start:50%}\n  .h40h::after{background:linear-gradient(to bottom,transparent 36%,rgba(26,29,31,.88) 74%)}\n  .h40h h1{grid-row:2 / 4;grid-template-columns:1fr;grid-template-rows:auto 1fr;font-size:clamp(56px,19vw,92px)}\n  .h40-w1{grid-column:1;justify-self:center;margin-top:.04em}\n  .h40-w2{grid-column:1;justify-self:center;margin-bottom:.1em}\n  .h40-foot{grid-row:4;max-width:none}\n  .h40-foot .hlead .h40-more{display:none}\n  .h40-foot .hcta{flex-wrap:nowrap}.h40-foot .hbtn{flex:1;padding:0 12px;min-height:48px}}\n\n=== HTML ===\n<script>if(matchMedia(\"(prefers-reduced-motion:no-preference)\").matches)document.documentElement.classList.add(\"open-anim\")<\/script>\n<div class=\"hf hf-h40\"><div class=\"hf-top\"><b>לוגו<\/b><nav><span>שירותים<\/span><span>פרויקטים<\/span><span>אודות<\/span><\/nav><\/div>\n  <section class=\"h40h\" id=\"h40\">\n    <div class=\"h40-ph\"><img src=\"https://liavwebdesign-spec.github.io/motion-vault/assets/media/team/p1.webp\" alt=\"עידו לוי, מאמן כושר אישי, עם ידיים שלובות\" fetchpriority=\"high\" decoding=\"async\"><\/div>\n    <span class=\"h40-k rv\">עידו לוי, מאמן כושר אישי, השרון<\/span>\n    <h1><span class=\"h40-w1 mv\">האימון<\/span> <span class=\"h40-w2 mv\">מגיע אליך<\/span><\/h1>\n    <div class=\"h40-foot\">\n      <p class=\"hlead mv\" style=\"--i:1\">שלושה אימונים בשבוע בסלון שלך, עם ציוד שאני מביא. <span class=\"h40-more\">תוכנית לפי בדיקה ראשונה, ומעקב בין האימונים.<\/span><\/p>\n      <div class=\"hcta rv\" style=\"--i:2\"><a class=\"hbtn\" href=\"#h40\">לאימון ניסיון<\/a><a class=\"hbtn ghost\" href=\"#h40\">מחירים<\/a><\/div>\n    <\/div>\n  <\/section>\n<\/div>\n\n=== JS ===\n// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:\n// an observer does not update while the tab is throttled (and on a real site the hero is usually\n// on screen at load anyway), and an entrance that never fires leaves the hero invisible.\nfunction inView(el,f){\n  var ro;\n  function chk(){\n    var r=el.getBoundingClientRect();\n    if(r.top<innerHeight*.9&&r.bottom>0){off();f();}\n  }\n  function off(){removeEventListener(\"scroll\",chk);removeEventListener(\"resize\",chk);if(ro)ro.disconnect();}\n  addEventListener(\"scroll\",chk,{passive:true}); addEventListener(\"resize\",chk);\n  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view\n  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}\n  requestAnimationFrame(chk); setTimeout(chk,300);\n}\nfunction enter(root){\n  var els=root.querySelectorAll(\".rv\");\n  els.forEach(function(el,i){if(!el.style.getPropertyValue(\"--i\"))el.style.setProperty(\"--i\",i);});\n  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance\n  if(els.length&&getComputedStyle(els[0]).opacity===\"1\")root.classList.add(\"is-in\");\n  root.classList.add(\"rv-on\");\n  inView(root,function(){root.classList.add(\"is-in\");});\n}\nenter(document.getElementById(\"h40\"));\n(function(){\n  var root=document.getElementById(\"h40\");\n  if(matchMedia(\"(prefers-reduced-motion:reduce)\").matches)return;\n  // depth on scroll: 0 at the top, 1 when the hero has scrolled out. One write per frame, only while it is on screen\n  var raf=0;\n  function upd(){raf=0;var r=root.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;\n    var p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));root.style.setProperty(\"--p\",p.toFixed(3));}\n  addEventListener(\"scroll\",function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});\n  upd();\n})();\n\nהערת מימוש מהמאגר:\nשחזור. השראה: נגה רביב (דמו של עדן ג'רמון), אבן הגליל וגודאורי, שליאב שלח (20.12.2026): הכותרת והדמות באותו מרחב ולא זו ליד זו. נבנה מאפס עם דיוקן מהמאגר וקופי בדיוני. במה זה שונה ממה שיש: h27 שם את הדיוקן בעמודה ליד הטקסט; h20 שם שם ענק על צילום מלא; h37 ו-g64 מכניסים מילה בין מוצר לרקע עם חיתוך. כאן אין חיתוך: הכותרת עצמה (h1 אמיתי, לא תמונה) נבנית סביב הראש והגוף, וזה עובד עם כל דיוקן על רקע אחיד. הכלל שלא מתפשר: הפנים לא מכוסות אף פעם (מבחן ההירו, self-review 5); המילה השנייה חוצה את הגוף מתחת לכתפיים. הקריאות: הרקע של הסקשן הוא בדיוק הגוון של רקע הצילום, והצילום נמס לרקע בצדדים ובתחתית, כך שאין קו חיתוך באמצע הסקשן, והמילה השנייה יושבת בעיקר על האזור שנמס. בפרויקט מודדים את הניגודיות של המילה הצבעונית על הנקודה הבהירה ביותר מתחתיה (image-contrast). משקלים: משפחה אחת, המילה הראשונה 400 והשנייה 700 בצבע. הכותרת והפסקה גלויות מהפריים הראשון ונכנסות בתזוזה בלבד: המילים מחליקות זו אל זו, והדיוקן נחשף. בגלילה המילים נפרדות 60 פיקסלים לכיוונים הפוכים והדיוקן מתקרב ב-5%, רק כשתנועה מותרת. בטלפון המילה הראשונה מעל הראש, הדיוקן באמצע והמילה השנייה חוצה את הגוף, כמו בנגה רביב. בפרויקט: דיוקן מקצועי על רקע אחיד וכהה מספיק לטקסט לבן; צילום על רקע עמוס לא מתאים. פתיחת העמוד (motion.md 2): ההירו מוסתר רק מאחורי html.open-anim, שהשורה הראשונה במארקאפ קובעת רק כשתנועה מותרת (בפרויקט היא עוברת ל-head). בלי JS הכל גלוי, ואם הסקריפט לא רץ ה-CSS מציג הכל אחרי 2.5 שניות. בעמוד עם הדר קובעים --t0 של 0.2 שניות כדי שההדר ייכנס ראשון, ומקצרים כך שהפתיחה כולה לא עוברת 1.2 שניות. המסך הראשון בפרויקט: min-height:100svh, תוכן ממורכז לגובה וריפוד עליון בגובה ההדר; hero-fit ו-hero-vcenter מכריעים, לא הגובה של הדמו.\n\n=== המרה ל-React או ל-Lovable ===\nהכללים כאן נבדקו בפועל בפרויקט Vite + React עם StrictMode דלוק, ולא נכתבו מהזיכרון.\n\nהמרת המארקאפ:\n- class ל-className, for ל-htmlFor, style=\"a:b\" לאובייקט, ותגים ריקים נסגרים בעצמם.\n- input עם checked חייב להפוך ל-defaultChecked. ב-JSX תכונת checked בלי onChange הופכת את השדה לקריאה בלבד והוא פשוט לא נלחץ.\n- תכונות מקף הופכות ל-camelCase: playsinline ל-playsInline, autoplay ל-autoPlay.\n- אם ה-HTML מכיל יותר מאלמנט אחד ברמה העליונה, עטוף ב-Fragment.\n\nה-CSS:\n- אל תמיר למחלקות Tailwind. חלק גדול מהכללים נשען על nth-child, על פסאודו-אלמנטים ועל משתני CSS שמונפשים, וזה נשבר בהמרה. שים את הקובץ כמו שהוא וייבא אותו בקומפוננטה.\n\nJS:\n- אין GSAP כאן. ה-JS נכנס ל-useEffect עם ref לשורש, והניקוי חייב לשחרר מה שנפתח: observer.disconnect() ל-IntersectionObserver, ו-AbortController לכל addEventListener. בלי זה StrictMode משאיר מופע תלוי באוויר.","css":"/* H40 · הירו הכותרת שנבנית סביב הדיוקן */\n/* ---- demo frame and top row (scaffolding, not part of the hero) ---- */\n.hf{position:relative;margin-inline:var(--gutter, clamp(24px, 5vw, 96px));border:1px solid var(--line, #e4e4ee);border-radius:var(--r, 14px);overflow:hidden;background:var(--bg, #f7f7fa);isolation:isolate}\n.hf-top{position:absolute;inset-inline:0;top:0;z-index:6;display:flex;align-items:center;gap:24px;padding:20px 28px;font-size:15px;font-weight:500}\n.hf-top b{font-size:18px;font-weight:800}\n.hf-top nav{display:flex;gap:18px;margin-inline-start:auto;opacity:.8}\n@media (max-width:760px){.hf-top nav{display:none}}\n.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--accent, #4a3aff);color:var(--accent-ink, #fff);text-decoration:none;\n  font-size:16px;font-weight:600;white-space:nowrap;transition:transform .18s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier(.2,.6,.2,1)}\n.hbtn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}\n@media (hover:hover) and (pointer:fine){.hbtn:hover{transform:translateY(-2px)}}\n.hkick{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.75}\n.hlead{margin:0;font-size:clamp(17px,1.2vw,20px);line-height:1.55;opacity:.82}\n.hmicro{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;opacity:.7}\n.hcta{display:flex;flex-wrap:wrap;gap:12px}\n\n/* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */\n.rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}\n.open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}\n/* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */\n.is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}\n.rv-on .rv{animation:none}\n@keyframes rv-fs{to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){.rv,.is-in .rv{transition-duration:.01ms!important;transition-delay:0s!important}\n  .hbtn{transition-duration:.01ms!important}.hbtn:hover{transform:none!important}}\n.mv{transition:transform .7s cubic-bezier(.2,.6,.2,1)}\n.open-anim .mv{transform:translate(var(--mx,0px),var(--my,16px));animation:mv-fs 0s 2.5s forwards}\n.is-in .mv{transform:none;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}\n.rv-on .mv{animation:none}\n@keyframes mv-fs{to{transform:none}}\n@media (prefers-reduced-motion:reduce){.mv{transition:none!important}}\n/* the section takes the exact tone of the photo's backdrop, so the portrait has no edge */\n.h40h{--back:#5c6265;--p:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:min(88vh,820px);\n  padding:96px clamp(20px,4vw,56px) 40px;background:var(--back);color:#fff;overflow:hidden;isolation:isolate}\n.h40-ph{position:absolute;inset-block:0;inset-inline-start:55%;translate:50% 0;height:100%;aspect-ratio:3/4;z-index:0;\n  transform:scale(calc(1 + var(--p) * .05));transform-origin:50% 100%}\n/* sides and bottom dissolve into the backdrop: no straight cut line in the middle of the section (heroes.md, cut portrait) */\n.h40-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;\n  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;\n  mask-image:linear-gradient(to top,transparent 0,#000 34%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}\n.h40-ph{transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .2s linear}\n.open-anim .h40-ph{opacity:0;animation:h40-fs 0s 2.5s forwards}\n.is-in .h40-ph{opacity:1}\n.rv-on .h40-ph{animation:none}\n@keyframes h40-fs{to{opacity:1}}\n.hf-h40 .hf-top{color:#fff}\n/* one shade over the portrait and the backdrop together: the lower body darkens with the section, so word two reads and no edge appears */\n.h40h::after{content:\"\";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,transparent 40%,rgba(26,29,31,.84) 86%)}\n.h40-k{grid-column:1 / -1;position:relative;z-index:2;font-size:15px;font-weight:600;opacity:.85}\n/* the headline is the composition: word one beside the head, word two in front of the body */\n.h40h h1{grid-column:1 / -1;grid-row:2;position:relative;z-index:1;margin:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;\n  font-size:clamp(64px,min(11vw,19vh),210px);line-height:.88;letter-spacing:-.02em}\n.h40-w1{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:.12em;font-weight:400;color:#f4f1ea;--mx:24px;--my:0px;\n  translate:calc(var(--p) * 60px) 0}\n.h40-w2{grid-column:1 / -1;grid-row:2;justify-self:end;align-self:end;margin-bottom:.06em;font-weight:700;color:var(--hot,#ffb067);position:relative;z-index:2;--mx:-24px;--my:0px;\n  translate:calc(var(--p) * -60px) 0}\n.h40-w1,.h40-w2{display:block}\n.h40-foot{grid-column:1;grid-row:3;position:relative;z-index:3;display:grid;gap:16px;max-width:24rem}\n.h40-foot .hlead{opacity:.9}\n.h40h .hbtn{background:var(--hot,#ffb067);color:#1d1a16}\n.h40h .hbtn.ghost{background:none;color:#fff}\n@media (prefers-reduced-motion:reduce){.h40-ph{transition:none!important}.h40-w1,.h40-w2{translate:none!important}}\n\n/* phone: word one above the head, the portrait, word two across the body, then the line and the buttons */\n@media (max-width:860px){.h40h{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;min-height:min(100svh,860px);padding:72px 16px 24px}\n  .h40-ph{inset-block:auto 0;height:74%;inset-inline-start:50%}\n  .h40h::after{background:linear-gradient(to bottom,transparent 36%,rgba(26,29,31,.88) 74%)}\n  .h40h h1{grid-row:2 / 4;grid-template-columns:1fr;grid-template-rows:auto 1fr;font-size:clamp(56px,19vw,92px)}\n  .h40-w1{grid-column:1;justify-self:center;margin-top:.04em}\n  .h40-w2{grid-column:1;justify-self:center;margin-bottom:.1em}\n  .h40-foot{grid-row:4;max-width:none}\n  .h40-foot .hlead .h40-more{display:none}\n  .h40-foot .hcta{flex-wrap:nowrap}.h40-foot .hbtn{flex:1;padding:0 12px;min-height:48px}}","html":"<script>if(matchMedia(\"(prefers-reduced-motion:no-preference)\").matches)document.documentElement.classList.add(\"open-anim\")<\/script>\n<div class=\"hf hf-h40\"><div class=\"hf-top\"><b>לוגו<\/b><nav><span>שירותים<\/span><span>פרויקטים<\/span><span>אודות<\/span><\/nav><\/div>\n  <section class=\"h40h\" id=\"h40\">\n    <div class=\"h40-ph\"><img src=\"https://liavwebdesign-spec.github.io/motion-vault/assets/media/team/p1.webp\" alt=\"עידו לוי, מאמן כושר אישי, עם ידיים שלובות\" fetchpriority=\"high\" decoding=\"async\"><\/div>\n    <span class=\"h40-k rv\">עידו לוי, מאמן כושר אישי, השרון<\/span>\n    <h1><span class=\"h40-w1 mv\">האימון<\/span> <span class=\"h40-w2 mv\">מגיע אליך<\/span><\/h1>\n    <div class=\"h40-foot\">\n      <p class=\"hlead mv\" style=\"--i:1\">שלושה אימונים בשבוע בסלון שלך, עם ציוד שאני מביא. <span class=\"h40-more\">תוכנית לפי בדיקה ראשונה, ומעקב בין האימונים.<\/span><\/p>\n      <div class=\"hcta rv\" style=\"--i:2\"><a class=\"hbtn\" href=\"#h40\">לאימון ניסיון<\/a><a class=\"hbtn ghost\" href=\"#h40\">מחירים<\/a><\/div>\n    <\/div>\n  <\/section>\n<\/div>","js":"// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:\n// an observer does not update while the tab is throttled (and on a real site the hero is usually\n// on screen at load anyway), and an entrance that never fires leaves the hero invisible.\nfunction inView(el,f){\n  var ro;\n  function chk(){\n    var r=el.getBoundingClientRect();\n    if(r.top<innerHeight*.9&&r.bottom>0){off();f();}\n  }\n  function off(){removeEventListener(\"scroll\",chk);removeEventListener(\"resize\",chk);if(ro)ro.disconnect();}\n  addEventListener(\"scroll\",chk,{passive:true}); addEventListener(\"resize\",chk);\n  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view\n  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}\n  requestAnimationFrame(chk); setTimeout(chk,300);\n}\nfunction enter(root){\n  var els=root.querySelectorAll(\".rv\");\n  els.forEach(function(el,i){if(!el.style.getPropertyValue(\"--i\"))el.style.setProperty(\"--i\",i);});\n  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance\n  if(els.length&&getComputedStyle(els[0]).opacity===\"1\")root.classList.add(\"is-in\");\n  root.classList.add(\"rv-on\");\n  inView(root,function(){root.classList.add(\"is-in\");});\n}\nenter(document.getElementById(\"h40\"));\n(function(){\n  var root=document.getElementById(\"h40\");\n  if(matchMedia(\"(prefers-reduced-motion:reduce)\").matches)return;\n  // depth on scroll: 0 at the top, 1 when the hero has scrolled out. One write per frame, only while it is on screen\n  var raf=0;\n  function upd(){raf=0;var r=root.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;\n    var p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));root.style.setProperty(\"--p\",p.toFixed(3));}\n  addEventListener(\"scroll\",function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});\n  upd();\n})();","scripts":"","rtl":true}</script>
+</section>
+<nav class="vpn-foot" aria-label="הפריט הקודם והבא"><a href="h39.html" rel="prev"><small>→ הקודם</small><b>הירו החפץ שמחזיק את המידע</b></a><a href="h1.html" rel="next"><small>הבא ←</small><b>הירו ממורכז קלאסי עם ויז'ואל מציץ</b></a></nav>
+
+<script src="../assets/baseline.js?v=c4a0329a"></script>
+<script src="../assets/status.js?v=38ce7fee"></script>
+<script src="../assets/tray.js"></script>
+<script>
+if(window.MV)MV.panel(document.querySelector("[data-mvpanel]"));
+document.querySelector(".mvid").addEventListener("click",function(){
+  navigator.clipboard.writeText(this.dataset.mvid+" · הירו הכותרת שנבנית סביב הדיוקן").then(()=>{
+    this.classList.add("copied");const c=this.querySelector("code").textContent;
+    this.innerHTML="<code>"+c+"</code> הועתק ✓";
+    setTimeout(()=>{this.classList.remove("copied");this.innerHTML="<code>"+c+"</code> העתק מזהה";},1800);
+  });
+});
+(function(){
+  var data=JSON.parse(document.getElementById("mvcode-data").textContent);
+  document.querySelectorAll(".mvcode .cp[data-cp]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var txt=data[b.dataset.cp]; if(!txt)return;
+      navigator.clipboard.writeText(txt).then(function(){
+        var was=b.textContent; b.classList.add("copied"); b.textContent="הועתק ✓";
+        setTimeout(function(){b.classList.remove("copied");b.textContent=was;},1600);
+      });
+    });
+  });
+})();
+
+
+// in view = fire. Measured directly on scroll and resize, not through IntersectionObserver:
+// an observer does not update while the tab is throttled (and on a real site the hero is usually
+// on screen at load anyway), and an entrance that never fires leaves the hero invisible.
+function inView(el,f){
+  var ro;
+  function chk(){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight*.9&&r.bottom>0){off();f();}
+  }
+  function off(){removeEventListener("scroll",chk);removeEventListener("resize",chk);if(ro)ro.disconnect();}
+  addEventListener("scroll",chk,{passive:true}); addEventListener("resize",chk);
+  // a layout change with no scroll (a bar above it closes, a font swaps in) can also bring it into view
+  if(window.ResizeObserver){ro=new ResizeObserver(chk);ro.observe(document.body);}
+  requestAnimationFrame(chk); setTimeout(chk,300);
+}
+function enter(root){
+  var els=root.querySelectorAll(".rv");
+  els.forEach(function(el,i){if(!el.style.getPropertyValue("--i"))el.style.setProperty("--i",i);});
+  // a script that ran late, after the 2.5s CSS failsafe already showed the hero: keep it shown, no second entrance
+  if(els.length&&getComputedStyle(els[0]).opacity==="1")root.classList.add("is-in");
+  root.classList.add("rv-on");
+  inView(root,function(){root.classList.add("is-in");});
+}
+enter(document.getElementById("h40"));
+(function(){
+  var root=document.getElementById("h40");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  // depth on scroll: 0 at the top, 1 when the hero has scrolled out. One write per frame, only while it is on screen
+  var raf=0;
+  function upd(){raf=0;var r=root.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    var p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));root.style.setProperty("--p",p.toFixed(3));}
+  addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+  upd();
+})();
+</script>
+</body>
+</html>
