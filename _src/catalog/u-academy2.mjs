@@ -177,7 +177,7 @@ export default [
   html:`<section class="sa">
   <header class="sa-head"><h2>מהשיחה הראשונה ועד המפתח</h2><p>ארבעה שלבים, וכל אחד נפתח כשמגיעים אליו.</p></header>
   <div class="sa-pin">
-    <ol class="sa-list">
+    <ol class="sa-list" data-order="steps">
       <li class="sa-item"><button class="sa-q" type="button" aria-expanded="false" aria-controls="sa-p1"><span class="sa-n">01</span><span class="sa-t">פגישת היכרות</span></button><span class="sa-bar" aria-hidden="true"><i></i></span>
         <div class="sa-p" id="sa-p1"><div><p>באים אליכם הביתה, מקשיבים איך אתם חיים ביום רגיל, ומודדים. יוצאים עם רשימת צרכים ותקציב שמוסכם על כולם.</p><div class="sa-thumb ph ph-a"></div></div></div></li>
       <li class="sa-item"><button class="sa-q" type="button" aria-expanded="false" aria-controls="sa-p2"><span class="sa-n">02</span><span class="sa-t">תכנון והדמיה</span></button><span class="sa-bar" aria-hidden="true"><i></i></span>

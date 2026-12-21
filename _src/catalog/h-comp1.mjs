@@ -148,7 +148,7 @@ doc({
 .c6 .it:nth-child(even) .n{inset-inline-end:calc(117.4% + 6px)}
 @container (max-width:767px){.c6::before{inset-inline-start:14px}.c6 .it{width:auto;margin-inline:0 !important;margin-inline-start:40px !important}.c6 .it::after{inset-inline-end:auto !important;inset-inline-start:-33px !important}
   .c6 .it .n{position:static;display:block;font-size:15px;font-weight:800;letter-spacing:0;line-height:1;opacity:1;color:var(--muted);margin-bottom:8px}}`,
-  html:`<div class="cwrap cstage"><ol class="c6">
+  html:`<div class="cwrap cstage"><ol class="c6" data-order="steps">
   <li class="it"><span class="n" aria-hidden="true">01</span><h3 class="ttl">שלב ראשון</h3><div class="tx l"></div><div class="tx m"></div></li>
   <li class="it"><span class="n" aria-hidden="true">02</span><h3 class="ttl">שלב שני</h3><div class="tx l"></div><div class="tx s"></div></li>
   <li class="it"><span class="n" aria-hidden="true">03</span><h3 class="ttl">שלב שלישי</h3><div class="tx m"></div><div class="tx l"></div></li>

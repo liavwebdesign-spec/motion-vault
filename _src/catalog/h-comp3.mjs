@@ -78,7 +78,7 @@ doc({
   .c18 li:nth-child(4){margin-inline-start:48px}
 }`,
   html:`<div class="cwrap cstage"><h3 class="ttl">ארבעה צעדים עד שזה באוויר</h3>
-<ol class="c18">
+<ol class="c18" data-order="steps">
   <li><span class="n">01</span><h4>שיחת היכרות</h4><div class="tx l"></div><div class="tx m"></div></li>
   <li><span class="n">02</span><h4>סקיצה ראשונה</h4><div class="tx l"></div><div class="tx s"></div></li>
   <li><span class="n">03</span><h4>תיקונים</h4><div class="tx m"></div><div class="tx l"></div></li>

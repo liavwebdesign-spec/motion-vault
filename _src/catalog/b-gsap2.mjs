@@ -46,9 +46,9 @@ export default [
 .bcard{height:130px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-weight:500}
 @media(max-width:767px){.bgrid{grid-template-columns:1fr 1fr}}`,
   html:`<div class="stage tight"><div class="bgrid">
-<div class="bcard">01</div><div class="bcard">02</div><div class="bcard">03</div>
-<div class="bcard">04</div><div class="bcard">05</div><div class="bcard">06</div>
-<div class="bcard">07</div><div class="bcard">08</div><div class="bcard">09</div>
+<div class="bcard">פריט</div><div class="bcard">פריט</div><div class="bcard">פריט</div>
+<div class="bcard">פריט</div><div class="bcard">פריט</div><div class="bcard">פריט</div>
+<div class="bcard">פריט</div><div class="bcard">פריט</div><div class="bcard">פריט</div>
 </div></div>`,
   js:`(function(){
   if(typeof gsap==="undefined")return;      // בלי GSAP הכרטיסים גלויים מההתחלה

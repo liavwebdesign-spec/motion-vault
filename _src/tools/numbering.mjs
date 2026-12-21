@@ -96,6 +96,6 @@ try {
     }
   }));
   console.log(`\nnumbering: ${ids.length} נבדקו, ${hits.length} עם מספור דקורטיבי או כרטיס תבנית${hits.length ? ": " + hits.sort().join(" ") : ""}`);
-  if (hits.length) console.log("תיקון: מורידים את המספר, או מסמנים סדר אמיתי ב-<ol> או ב-data-order על הקבוצה (qa-checklist 11ב).");
+  if (hits.length) console.log("תיקון: מורידים את המספר, או מסמנים סדר אמיתי ב-data-order על הקבוצה (<ol> לבד כבר לא מספיק, מ-21.12.2026) (qa-checklist 11ב).");
 } catch (e) { console.error(e.message); code = 2; }
 finally { try { ws?.close(); } catch {} chrome.kill(); process.exit(code); }
