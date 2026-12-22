@@ -8,8 +8,8 @@
 // שימוש:
 //   node _src/tools/inspo.mjs check <url> --id w03     בדיקה שהאתר חי ועובד בטלפון + צילומים מתוארכים
 //   node _src/tools/inspo.mjs frames <id> [d|m]        מצלם מחדש עמוד מלא כרצף פריימים מגלילה אמיתית, לאתר שהצילום הרגיל שלו יצא עם פס ריק
-//   node _src/tools/inspo.mjs pick --field <תחום> --mood quiet|wow [--level classic|high|premium|jaw] [--style <s>] [--strength <s>] [--n 5]   רק מאושרים
-//   node _src/tools/inspo.mjs status                   כמה ממתינים, ואילו כתובות כבר נבחנו
+//   node _src/tools/inspo-pick.mjs --field <תחום> --mood quiet|wow [--level classic|high|premium|jaw] [--style <s>] [--strength <s>] [--n 5]   רק מאושרים
+//   node _src/tools/inspo-pick.mjs status                   כמה ממתינים, ואילו כתובות כבר נבחנו
 //   node _src/tools/inspo.mjs add <file.json> [--batch] מוסיף מועמד אחרי בדיקת שדות וכפילות (ממתין לליאב). --batch רק כשליאב ביקש אצווה גדולה; הסריקה השבועית נשארת עם תקרה של 5
 //   node _src/tools/inspo.mjs sync '<json>'            {"w01":{"s":"ok","note":"","t":123}} לתוך baseline.js, רק מזהי אתרים
 //   node _src/tools/inspo.mjs shots [--push]           עותקים דחוסים לריפו התמונות (רק מה שחדש), ועם --push גם דוחף
@@ -24,13 +24,10 @@ import { createServer } from "node:net";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import vm from "node:vm";
 import { FIELDS, LEVELS, MOODS, STRENGTHS, STYLES } from "../inspo-pages.mjs";
+import { BASE, DATA, PASSED, baseline, norm, pick, sites, stateOf, status } from "./inspo-pick.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const DATA = join(ROOT, "_src", "inspo", "sites.json");
-const PASSED = join(ROOT, "_src", "inspo", "passed.txt"); // אתרים שהסריקה פסלה בעצמה: "<דומיין> <סיבה>" בכל שורה, כדי לא לבדוק שוב
-const BASE = join(ROOT, "assets", "baseline.js");
 const SHOTS = join(ROOT, "assets", "inspo-internal");
 const LOOK = join(ROOT, "_src", "tools", "out", "inspo");
 const SHOTS_REPO = join(ROOT, "..", "motion-vault-shots");
@@ -52,14 +49,6 @@ const HIDE = args.includes("--popups") ? HIDE_COOKIES.replace("if(hit){", POPUP_
 const cmd = args[0];
 const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
 const today = () => new Date().toLocaleDateString("sv-SE");
-const sites = () => JSON.parse(readFileSync(DATA, "utf8"));
-function baseline() {
-  const ctx = { window: {} };
-  vm.runInNewContext(readFileSync(BASE, "utf8"), ctx);
-  return ctx.window.MV_BASELINE || {};
-}
-const stateOf = (b, id) => (b[id] && b[id].s) || "pending";
-const norm = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/[/#?].*$/, "").toLowerCase();
 
 if (cmd === "pick") pick();
 else if (cmd === "status") status();
@@ -70,27 +59,6 @@ else if (cmd === "shots") await shots();
 else if (cmd === "frames") await framesCmd();
 else if (cmd === "crm") await crm();
 else { console.error("שימוש: check | frames | pick | status | add | sync | shots | crm"); process.exit(1); }
-
-function pick() {
-  const b = baseline(), n = Number(flag("--n") || 5), field = flag("--field"), mood = flag("--mood"), strength = flag("--strength"), level = flag("--level"), style = flag("--style");
-  const ok = sites().filter(s => stateOf(b, s.id) === "ok" && (!strength || s.strengths.includes(strength)));
-  // קודם התחום, אחריו רמת הגימור, אחריה הסגנון והאווירה. אתר שלא עונה על אף אחד לא נשלף.
-  const rank = s => (field && s.field === field ? 8 : 0) + (level && s.level === level ? 4 : 0) + (style && s.style === style ? 2 : 0) + (mood && s.mood === mood ? 1 : 0);
-  const out = ok.map(s => ({ s, r: rank(s) })).filter(x => x.r > 0 || (!field && !mood && !level && !style)).sort((x, y) => y.r - x.r).slice(0, n).map(x => x.s);
-  if (!out.length) console.log("אין עדיין אתר מאושר שמתאים. ממשיכים בלי השראה מהרשימה, ולא משתמשים במועמד שלא אושר.");
-  out.forEach(s => console.log(`MV:${s.id} ${s.name} · ${s.url}\n  תחום: ${s.field} · ${LEVELS[s.level] || "בלי רמת גימור"} · ${STYLES[s.style] || ""} · ${MOODS[s.mood]} · חזק ב: ${s.strengths.map(k => STRENGTHS[k]).join(", ")}\n  למה: ${s.why}\n  מה לוקחים מחליטים בפרויקט. בלי להעתיק קוד, טקסטים ותמונות.`));
-}
-
-function status() {
-  const b = baseline(), all = sites();
-  const by = s => all.filter(x => stateOf(b, x.id) === s);
-  console.log(`מאושרים ${by("ok").length} · ממתינים ${by("pending").length} · לא אושרו ${by("no").length}`);
-  by("pending").forEach(s => console.log(`ממתין: ${s.id} ${s.url}`));
-  // אתר שליאב דחה לא מוצע שוב: הרשימה כוללת גם אותו
-  const passed = existsSync(PASSED) ? readFileSync(PASSED, "utf8").split("\n").map(l => l.split(" ")[0]).filter(Boolean) : [];
-  console.log("כבר נבחנו: " + [...all.map(s => norm(s.url)), ...passed].join(" "));
-  console.log("המזהה הפנוי הבא: w" + String(Math.max(0, ...all.map(s => Number(s.id.slice(1)))) + 1).padStart(2, "0"));
-}
 
 function add() {
   const c = JSON.parse(readFileSync(args[1], "utf8")), all = sites(), bad = [];
