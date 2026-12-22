@@ -184,12 +184,12 @@ export function stylesMarkdown(entries) {
   out.push("");
   // the map (22.12.2026): the file is over 100KB and a build needs two or three languages in full, not fourteen
   const at = out.indexOf(MAP_SLOT);
-  const map = [`## מפה: כל השפות בשורה`, "", `| # | שפה | MV | מתי | שורות בקובץ |`, `|---|---|---|---|---|`, ...styles.map(() => ""), ""];
+  const map = [`## מפה: כל השפות בשורה`, "", `**איך קוראים (ליאב, 22.12.2026):** עוברים על כל שורות המפה, ואז קוראים במלואן רק את 2-3 השפות שמתאימות לעסק, לפי טווח השורות, ואת הסעיף האחרון. התלבטות בין שורות: קוראים גם את השפה הנוספת.`, "", `| # | שפה | MV | מתי | שורות בקובץ |`, `|---|---|---|---|---|`, ...styles.map(() => ""), ""];
   out.splice(at, 1, ...map);
   const lines = out.join("\n").split("\n");
   const heads = lines.map((l, i) => (/^### \d+\. /.test(l) ? i + 1 : 0)).filter(Boolean);
   const endOf = i => { let j = i; while (j < lines.length && !/^(### |---$)/.test(lines[j])) j++; return j; };
-  styles.forEach((e, i) => { out[at + 4 + i] = `| ${i + 1} | ${e.name} | \`${e.id}\` | ${String(e.when).split(/(?<=\.)\s/)[0]} | ${heads[i]} עד ${endOf(heads[i])} |`; });
+  styles.forEach((e, i) => { out[at + 6 + i] = `| ${i + 1} | ${e.name} | \`${e.id}\` | ${String(e.when).split(/(?<=\.)\s/)[0]} | ${heads[i]} עד ${endOf(heads[i])} |`; });
   const md = out.join("\n");
   if (md.includes(EM_DASH)) throw new Error("em dash in generated languages markdown");
   return md;
