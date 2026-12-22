@@ -32,7 +32,7 @@ export default [
 .h9-c{display:inline-block}
 .h9-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-block:.04em}
 .h9-w>span{display:inline-block;transition:transform .7s ${E}}
-.open-anim .h9-w>span{transform:translateY(110%);animation:rv-fs 0s 2.5s forwards}
+.open-anim .h9-w>span{transform:translateY(18%);animation:rv-fs 0s 2.5s forwards}
 .is-in .h9-w>span{transform:none;transition-delay:calc(var(--t0,0s) + var(--i) * 60ms)}
 .rv-on .h9-w>span{animation:none}
 /* the pill is sized in em, so it follows the heading at every width; it opens from its centre with clip-path, not width (no layout) */
@@ -170,7 +170,7 @@ enter(document.getElementById("h11"));`,
 .h12-l1{grid-area:l1;align-self:end}
 .h12-l2{grid-area:l2;text-align:end}
 .h12-l>span{display:block;padding-block:.06em;transition:transform .8s ${E}}
-.open-anim .h12-l>span{transform:translateY(110%);animation:rv-fs 0s 2.5s forwards}
+.open-anim .h12-l>span{transform:translateY(18%);animation:rv-fs 0s 2.5s forwards}
 .is-in .h12-l>span{transform:none;transition-delay:var(--t0,0s)}
 .is-in .h12-l2>span{transition-delay:calc(var(--t0,0s) + .25s)}
 .rv-on .h12-l>span{animation:none}

@@ -218,7 +218,9 @@ for (const d of CAT_DIRS) {
     if (!html.includes("assets/status.js")) problems.push(`${id}: approval layer missing`);
     if (!html.includes("assets/vault.css")) problems.push(`${id}: stylesheet missing`);
     if (!html.includes("data-mvid")) problems.push(`${id}: MV-ID button missing`);
+    const arch = entries.find(e => e.id === id && e.archived && e.cat !== "style"); // archived moves are not exported (build.mjs), only their old page stays
     for (const m of html.matchAll(/(?:src|href)="(\.\.\/[^"]+)"/g)) {
+      if (arch && m[1].startsWith("../export/")) continue;
       if (!existsSync(join(ROOT, d, m[1].split(/[?#]/)[0]))) problems.push(`${id}: missing asset ${m[1]}`); // ?v= cache-busting is not part of the file name
     }
   }
@@ -244,3 +246,4 @@ const noChange = Object.keys(BASE).filter(id => BASE[id] && BASE[id].s === null 
 if (noChange.length) problems.push("pending in baseline without a changes.js entry (run _src/tools/changed.mjs): " + noChange.join(","));
 
 console.log(JSON.stringify({ entries: entries.length, pages, problemCount: problems.length, problems }, null, 1));
+process.exitCode = problems.length ? 1 : 0; // 22.12.2026: it printed problems and still said success

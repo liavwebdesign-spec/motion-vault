@@ -52,6 +52,8 @@ img{max-width:100%}
 /* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */
 .rv{opacity:1;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
 .open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}
+/* the heading and the lead are visible from the first frame and only move (library/heroes.md, 20.12.2026) */
+.open-anim :is(h1,h2,h3,p).rv{opacity:1}
 /* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */
 .is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
 .rv-on .rv{animation:none}
@@ -62,7 +64,7 @@ img{max-width:100%}
 .h5h h3{margin:0;font-size:clamp(44px,9vw,150px);line-height:.94;font-weight:700;letter-spacing:-.01em}
 .h5-w{display:inline-block;overflow:hidden;vertical-align:bottom}
 .h5-w span{display:inline-block;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
-.open-anim .h5-w span{transform:translateY(110%);animation:rv-fs 0s 2.5s forwards}
+.open-anim .h5-w span{transform:translateY(18%);animation:rv-fs 0s 2.5s forwards}
 .is-in .h5-w span{transform:none;transition-delay:calc(var(--t0,0s) + var(--i) * 70ms)}
 /* no rule between the headline and the action row (Liav, review 4.10.2026: "המפרידון זה סימן היכר של AI"); the gap does it */
 .rv-on .h5-w span{animation:none}

@@ -140,6 +140,7 @@ function styleItem(e, n, hasDetail) {
   return L.join("\n");
 }
 
+const MAP_SLOT = "@@map@@";
 export function stylesMarkdown(entries) {
   const all = entries.filter(e => e.cat === "style" && !e.sub).sort((a, b) => a.id.localeCompare(b.id));
   // archived languages are not offered in the intake (Liav, 6.10.2026: "שיפוץ רציני לעורות", direction B): one line each at the end
@@ -154,11 +155,12 @@ export function stylesMarkdown(entries) {
   out.push(`2. **שפות (blueprints)**, הקובץ הזה: מתכון התחלה קונקרטי לכל שפה. בפרויקט אמיתי ראשון בשפה, מלטשים אותה לעור מלא דרך \`_skin-crafting.md\` (רצוי עם רפרנס).`);
   out.push("");
   out.push(`בכל שפה: המהות ${DOT} מתי כן/לא ${DOT} **מתכון טוקנים** (ערכי פתיחה אמיתיים) ${DOT} **מפת יישום** (איך השפה מתנהגת בכל אלמנט) ${DOT} **חתימה** (המהלכים שגורמים לה להרגיש אותנטית) ${DOT} **קריקטורה** (הטעויות שהופכות אותה לפלסטיק) ${DOT} **QA** ייעודי ${DOT} אילוצי מנוע ${DOT} המשפט לסוכן (לפרומפטי Lovable) ${DOT} **דמו חי**.`);
-  out.push(`**פונטים:** הפונטים שבמתכונים ובדמואים (Suez One, Frank Ruhl Libre, Rubik, Secular One, Varela Round, Karantina, Inter ועוד) הם פונטי גוגל שמשמשים **רק כמחליף ציבורי בדמו**, כי המאגר ציבורי ואסור להטמיע בו פונטים ברישיון. **בפרויקט אמיתי לא משתמשים בהם**: הצימוד נבחר מ-\`library/fonts.md\` לפי אופי העסק, ולכל אופי שם רשימת השפות שמתאימות לו.`);
+  out.push(`**פונטים:** הפונטים שבמתכונים ובדמואים (Suez One, Frank Ruhl Libre, Rubik, Secular One, Varela Round, Karantina, Inter ועוד) הם פונטי גוגל שמשמשים **רק כמחליף ציבורי בדמו**, כי המאגר ציבורי ואסור להטמיע בו פונטים ברישיון. **בפרויקט אמיתי לא משתמשים בהם**: הצימוד מ-\`library/fonts.md\` (ברירת המחדל D1).`);
   out.push(`**כלל הדיוק: שפה מדברים, לא לובשים.** מתכון הטוקנים לבד = תחפושת; מפת היישום + מהלכי החתימה = השפה עצמה.`);
   out.push(`**הדמו החי**: כל שפה מרונדרת במאגר על אותו עמוד ייחוס בדיוק (הדר, הירו, שלושה יתרונות, שלוש חבילות, טופס, פוטר), עם מתג רוחב. ההשוואה בין שפות היא תפוחים לתפוחים, וכל הצעה לליאב מצרפת את הקישור. הכפתור "העתק הנחיה מלאה" בעמוד נותן לסוכן את המתכון, החתימה, הקריקטורה, ה-QA וה-CSS של עמוד הייחוס כנקודת פתיחה לעור.`);
   out.push(`מקור הטקסונומיה: המדריך לשפות עיצוב (design-guide-site.vercel.app) + trends שנכרו קודם. המתכונים והדיוקים שלנו.`);
   out.push("");
+  out.push(MAP_SLOT);
   let n = 0, group = null;
   for (const e of styles) {
     if (e.group !== group) {
@@ -179,6 +181,14 @@ export function stylesMarkdown(entries) {
   out.push("## איך זה עובד בשלב ההצעה (חיבור ל-SKILL)");
   out.push(`בכל פרויקט חדש, ההצעה בשלב 2 שולפת מכאן: סוג העסק + קהל + מסר, ומהם 1-2 שפות מומלצות עם נימוק **וקישור לדמו החי**. אם נבחרה שפה בלי עור מלא, המתכון + מפת היישום הם הבסיס, וטובעים עור דרך \`_skin-crafting.md\` (רצוי עם רפרנס). אחרי פרויקט מוצלח ראשון, השפה מקודמת לעור מלא עם הערכים שנלטשו, והדיוקים שנלמדו מהפידבק של ליאב נכתבים חזרה לקטלוג המאגר (לא לכאן) ובונים מחדש.`);
   out.push("");
+  // the map (22.12.2026): the file is over 100KB and a build needs two or three languages in full, not fourteen
+  const at = out.indexOf(MAP_SLOT);
+  const map = [`## מפה: כל השפות בשורה`, "", `| # | שפה | MV | מתי | שורות בקובץ |`, `|---|---|---|---|---|`, ...styles.map(() => ""), ""];
+  out.splice(at, 1, ...map);
+  const lines = out.join("\n").split("\n");
+  const heads = lines.map((l, i) => (/^### \d+\. /.test(l) ? i + 1 : 0)).filter(Boolean);
+  const endOf = i => { let j = i; while (j < lines.length && !/^(### |---$)/.test(lines[j])) j++; return j; };
+  styles.forEach((e, i) => { out[at + 4 + i] = `| ${i + 1} | ${e.name} | \`${e.id}\` | ${String(e.when).split(/(?<=\.)\s/)[0]} | ${heads[i]} עד ${endOf(heads[i])} |`; });
   const md = out.join("\n");
   if (md.includes(EM_DASH)) throw new Error("em dash in generated languages markdown");
   return md;
@@ -258,6 +268,8 @@ export function archMarkdown(entries) {
   out.push(`ארכיטיפ הוא הרמה שמעל המקצב: **איזה סקשנים, באיזה סדר, ולמה**, עם קומפוזיציה מומלצת (C) לכל סקשן ומקצב (P) לעמוד. בשלב האפיון (site-planning.md) בוחרים ארכיטיפ לכל עמוד, ואז מתאימים: סקשן שאין לו תוכן אמיתי יורד, סקשן שהתוכן שלו שונה מטבעו מחליף קומפוזיציה. הסדר עצמו משתנה רק עם סיבה שמדווחת.`);
   out.push("");
   out.push(`**הטור "חלופה, ומתי"** נותן לסקשן קומפוזיציה שנייה עם התנאי שבו היא עדיפה. בודקים את התנאי מול התוכן האמיתי של הלקוח: מתקיים, לוקחים את החלופה; לא מתקיים או לא ברור, נשארים בברירת המחדל. החלופה לא משנה את הסדר, וחוק הגיוון חל עליה כמו על ברירת המחדל.`);
+  out.push("");
+  out.push(`**שורת ההירו (C9) היא מקום בעמוד, לא קומפוזיציה.** ההירו נבנה לפי \`library/heroes.md\` "ההשקעה", משלושה קונספטים, ולא ככותרת ליד תמונה (ליאב, 30.11.2026).`);
   out.push("");
   out.push(`**כל ארכיטיפ הוא שלד חי במאגר** עם מתג רוחב, וכל סקשן בו מתויג במספר, תפקיד וקומפוזיציה. ההצעה לליאב מצרפת את הקישור. כפתור ההעתקה נותן שלד CSS+HTML ניטרלי כנקודת פתיחה למבנה.`);
   out.push("");

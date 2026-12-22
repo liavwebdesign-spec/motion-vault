@@ -30,14 +30,14 @@ export default [
 .tg-t h2{margin:0;font-size:var(--fs-demo);font-weight:800;line-height:1.1;max-width:18ch}
 .tg-t p{margin:0;max-width:46ch;opacity:.75}
 /* ההטיה על עוטף רחב מהמסך, כך שהפינות המוטות לא חושפות את הקצה */
-.tg-tilt{min-width:0;transform:rotate(-4deg);width:calc(100% + 160px);margin-inline:-80px;padding-block:24px}
+.tg-tilt{min-width:0;transform:rotate(-4deg);width:calc(100% + 192px);margin-inline:-96px;padding-block:24px}
 .tg-view{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .tg-view.is-drag{cursor:grabbing}
 /* ltr על המסילה: בעמוד עברי רצועה ברוחב max-content מתיישרת לימין והלולאה פותחת חור */
 .tg-track{direction:ltr;display:flex;width:max-content;will-change:transform}
 .tg-set{display:flex;gap:clamp(12px,1.6vw,24px);padding-inline-end:clamp(12px,1.6vw,24px)}
 .tg-i{margin:0;width:clamp(170px,22vw,320px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-.tg-i img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .9s cubic-bezier(.22,1,.36,1)}
+.tg-i img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
 .tg-i img.ok{opacity:1}`,
   html:`<section class="stage full tg" data-tg>
   <div class="tg-t">

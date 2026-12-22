@@ -17,6 +17,8 @@ const REVEAL_CSS = `
 /* the resting state is the visible one. opacity:1 on .rv also keeps the no-JS look identical to the look after the entrance */
 .rv{opacity:1;transition:opacity .5s ${E},transform .5s ${E}}
 .open-anim .rv{opacity:0;transform:translateY(18px);animation:rv-fs 0s 2.5s forwards}
+/* the heading and the lead are visible from the first frame and only move (library/heroes.md, 20.12.2026) */
+.open-anim :is(h1,h2,h3,p).rv{opacity:1}
 /* --t0: on a page with a header, 0.2s so the header comes down first (motion.md 2) */
 .is-in .rv{opacity:1;transform:none;transition-duration:.7s;transition-delay:calc(var(--t0,0s) + var(--i,0) * 90ms)}
 .rv-on .rv{animation:none}
@@ -151,7 +153,7 @@ enter(document.getElementById("h2"));`,
 },
 {
   id:"h3", cat:"hero", name:"הירו מדיה מלאה עם שכבת קריאות", tech:"CSS · JS · video", status:"ממתין", runway:false,
-  desc:"וידאו או צילום שממלא את המסך, שכבת גרדיאנט שמבטיחה שהטקסט קריא, וכותרת שעולה מתוך חיתוך. הווידאו מתחיל רק כשהוא על המסך, מתנגן לכולם, והעצירה היא המתג בסרגל הנגישות.",
+  desc:"וידאו או צילום שממלא את המסך, שכבת גרדיאנט שמבטיחה שהטקסט קריא, וכותרת שעולה מעט לתוך המקום. הווידאו מתחיל רק כשהוא על המסך, מתנגן לכולם, והעצירה היא המתג בסרגל הנגישות.",
   when:"עסק שמוכר חוויה, מקום או חומר: מסעדה, מלון, אולם אירועים, סטודיו, תיירות, קבלן. דורש צילום אמיתי וטוב. לא לאתר שירות עם תמונות סטוק.",
   libs:[],
   css:`${FRAME_CSS}
@@ -165,7 +167,7 @@ enter(document.getElementById("h2"));`,
 .h3h h3{margin:0;max-width:15ch;font-size:clamp(38px,min(5.4vw,7.8vh),84px);line-height:1;font-weight:700}
 .h3-line{overflow:hidden}
 .h3-line span{display:block;transition:transform .8s ${E}}
-.open-anim .h3-line span{transform:translateY(105%);animation:rv-fs 0s 2.5s forwards}
+.open-anim .h3-line span{transform:translateY(18%);animation:rv-fs 0s 2.5s forwards}
 .is-in .h3-line span{transform:none;transition-delay:var(--t0,0s)}
 .is-in .h3-line:nth-of-type(2) span{transition-delay:calc(var(--t0,0s) + .1s)}
 .rv-on .h3-line span{animation:none}
@@ -197,7 +199,7 @@ enter(document.getElementById("h2"));`,
   });
   function on(){v.classList.add("on");}
 })();`,
-  note:"שכבת הקריאות היא חובה ולא קישוט: גרדיאנט מכיוון הטקסט (כאן מלמטה), שמגיע ל-88% מעל האזור שבו יושבות המילים, ועוד צל קצר מלמעלה (50% שדועך ב-150 פיקסל) מתחת לתפריט. בלעדיה הכותרת תיפול על אזור בהיר בצילום ותיעלם, וזה נראה רק בצילום מסך אמיתי. הכותרת עולה מתוך חיתוך (overflow hidden על השורה, translateY 105% על הפנים), שתי שורות בהפרש של 100 מילישניות. הווידאו נטען ב-data-src רק כשהוא על המסך, מתחיל שקוף ומתמזג מעל הפוסטר, ומתנגן גם בהפחתת תנועה, בלי כפתור עצירה בעמוד: WCAG 2.2.2 מתקיים במתג עצירת האנימציות בסרגל הנגישות של האתר (motion.md 2א). הכותרת לפי min של רוחב וגובה, כדי שבמסך נמוך היא לא תעבור 8% מגובה המסך. אם הדפדפן חוסם הפעלה אוטומטית (קורה בחלונית של קלוד קוד ובחלק מהמובייל), המחלקה לא נוספת והפוסטר פשוט נשאר, וההירו עדיין שלם: זו הסיבה שהפוסטר חייב להיות פריים אמיתי מהסרטון ולא תמונה אחרת." + NOTE_TAIL
+  note:"שכבת הקריאות היא חובה ולא קישוט: גרדיאנט מכיוון הטקסט (כאן מלמטה), שמגיע ל-88% מעל האזור שבו יושבות המילים, ועוד צל קצר מלמעלה (50% שדועך ב-150 פיקסל) מתחת לתפריט. בלעדיה הכותרת תיפול על אזור בהיר בצילום ותיעלם, וזה נראה רק בצילום מסך אמיתי. הכותרת גלויה מהפריים הראשון ורק עולה מעט (translateY 18%), שתי שורות בהפרש של 100 מילישניות. הווידאו נטען ב-data-src רק כשהוא על המסך, מתחיל שקוף ומתמזג מעל הפוסטר, ומתנגן גם בהפחתת תנועה, בלי כפתור עצירה בעמוד: WCAG 2.2.2 מתקיים במתג עצירת האנימציות בסרגל הנגישות של האתר (motion.md 2א). הכותרת לפי min של רוחב וגובה, כדי שבמסך נמוך היא לא תעבור 8% מגובה המסך. אם הדפדפן חוסם הפעלה אוטומטית (קורה בחלונית של קלוד קוד ובחלק מהמובייל), המחלקה לא נוספת והפוסטר פשוט נשאר, וההירו עדיין שלם: זו הסיבה שהפוסטר חייב להיות פריים אמיתי מהסרטון ולא תמונה אחרת." + NOTE_TAIL
 },
 {
   id:"h4", cat:"hero", name:"הירו חצי חצי עם הפרדה חדה", tech:"CSS · JS", status:"ממתין", runway:false,
@@ -253,7 +255,7 @@ enter(document.getElementById("h4"));`,
 .h5h h3{margin:0;font-size:clamp(44px,9vw,150px);line-height:.94;font-weight:700;letter-spacing:-.01em}
 .h5-w{display:inline-block;overflow:hidden;vertical-align:bottom}
 .h5-w span{display:inline-block;transition:transform .8s ${E}}
-.open-anim .h5-w span{transform:translateY(110%);animation:rv-fs 0s 2.5s forwards}
+.open-anim .h5-w span{transform:translateY(18%);animation:rv-fs 0s 2.5s forwards}
 .is-in .h5-w span{transform:none;transition-delay:calc(var(--t0,0s) + var(--i) * 70ms)}
 /* no rule between the headline and the action row (Liav, review 4.10.2026: "המפרידון זה סימן היכר של AI"); the gap does it */
 .rv-on .h5-w span{animation:none}
@@ -272,7 +274,7 @@ enter(document.getElementById("h4"));`,
 </div>`,
   js:`${REVEAL_JS}
 enter(document.getElementById("h5"));`,
-  note:"כל מילה עטופה בחלון עם overflow:hidden ונוסעת מ-110% למטה, ולכן היא נחשפת ולא מופיעה. 70 מילישניות בין מילה למילה, מהירות קריאה ולא מצגת. העמעום בשורת הפעולה יושב על הפרטים בלבד, כדי שהכפתור הראשי יישאר בצבע מלא. בלי קו מפריד בין הכותרת לשורת הפעולה (ליאב, דוח הסקירה 4.10.2026: \"המפרידון זה סימן היכר של AI\"): הרווח מפריד. בעברית גובה השורה בכותרת ענקית חייב לרדת מתחת ל-1 (כאן .94) כי הבלוק הגליפי גבוה, אחרת נפער רווח בין השורות." + NOTE_TAIL
+  note:"כל מילה עטופה בחלון ועולה מ-18% למטה, גלויה כבר מהפריים הראשון (library/heroes.md, 20.12.2026). 70 מילישניות בין מילה למילה, מהירות קריאה ולא מצגת. העמעום בשורת הפעולה יושב על הפרטים בלבד, כדי שהכפתור הראשי יישאר בצבע מלא. בלי קו מפריד בין הכותרת לשורת הפעולה (ליאב, דוח הסקירה 4.10.2026: \"המפרידון זה סימן היכר של AI\"): הרווח מפריד. בעברית גובה השורה בכותרת ענקית חייב לרדת מתחת ל-1 (כאן .94) כי הבלוק הגליפי גבוה, אחרת נפער רווח בין השורות." + NOTE_TAIL
 },
 {
   id:"h6", cat:"hero", name:"הירו בנטו", tech:"CSS · JS", status:"ממתין", runway:false,
@@ -327,6 +329,7 @@ enter(document.getElementById("h6"));`,
 .h7-swap{display:grid;gap:16px;max-width:52ch}
 .h7-swap>*{transition:opacity .25s ${E},transform .25s ${E}}
 .h7h.swapping .h7-swap>*{opacity:0;transform:translateY(8px)}
+.open-anim .h7-swap.rv{opacity:1} /* the lead lives inside it: visible from the first frame */
 /* reduced motion: the swap is a plain fade, no slide */
 @media (prefers-reduced-motion:reduce){.h7h.swapping .h7-swap>*{transform:none}}
 .h7-list{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
