@@ -126,7 +126,7 @@ doc({
   <div class="cell tall ph ph-c">תא גבוה</div>
   <div class="cell"><div class="tx l"></div><div class="tx s"></div></div>
   <div class="cell"><span class="num">7</span><div class="tx m"></div></div>
-  <div class="cell cta"><b>נשאר חור בגריד?</b><span class="btn">תא CTA ממלא אותו</span></div>
+  <div class="cell cta"><b>תא סיום</b><span class="btn">כפתור</span></div>
 </div></div>`
 }),
 doc({
