@@ -101,11 +101,11 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;border:0;border-radius:12px;background:var(--cob);color:var(--on-cob);font-size:16px;font-weight:700;line-height:1;cursor:pointer;transition:background .18s var(--ease),transform .18s var(--ease);-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .q .btn:active{transform:scale(.98);transition-duration:.12s}
 .q .btn.sm{min-height:44px;padding:10px 20px;font-size:15px}
-.q .lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 0;background:none;border:0;font-size:16px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--ink);text-underline-offset:6px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+.q .lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 0;background:none;border:0;font-size:16px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer;text-decoration:none;transition:color .15s var(--ease)}
 .q .lnk .ico{transition:transform .18s var(--ease)}
 @media (hover:hover) and (pointer:fine){
 .q .btn:hover{background:var(--cob-d);transform:translateY(-2px)}
-.q .lnk:hover{color:var(--cob);text-decoration-color:var(--cob)}
+.q .lnk:hover{color:var(--cob)}
 .q .lnk:hover .ico{transform:translateX(-4px)}
 }
 /* שדות: חמישה מצבים */

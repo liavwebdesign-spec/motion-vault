@@ -97,7 +97,7 @@ const REVIEW_CSS = `
 .ir-txt span{display:block;font-size:13px;color:var(--muted);font-weight:500}
 .ir-foot{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:10px}
 .ir-link{color:var(--accent);font-size:14.5px;font-weight:500;text-decoration:none;padding:8px 2px;margin-inline-end:auto}
-.ir-link:hover{text-decoration:underline}
+.ir-link:hover{opacity:.7}
 .ir-vote{min-width:64px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:none;font-weight:700;font-size:15px}
 .ir-vote[data-v="ok"][aria-pressed="true"]{background:var(--yes-bg);color:var(--yes);border-color:var(--yes)}
 .ir-vote[data-v="no"][aria-pressed="true"]{background:var(--no-bg);color:var(--no);border-color:var(--no)}

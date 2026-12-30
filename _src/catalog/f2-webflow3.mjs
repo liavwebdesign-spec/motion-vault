@@ -17,7 +17,7 @@ export default [
 .ck-btn{font-family:inherit;font-size:14px;min-height:44px;padding:11px 18px;border-radius:999px;cursor:pointer;border:1px solid var(--line);
   background:var(--bg);color:var(--ink)}
 .ck-btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.ck-btn.link{border-color:transparent;background:none;color:var(--muted);text-decoration:underline;padding-inline:8px}
+.ck-btn.link{border-color:transparent;background:none;color:var(--muted);padding-inline:8px}
 .ck-prefs{margin:4px 0 16px;display:grid;gap:2px}
 /* display:grid גובר על התכונה hidden, ובלי השורה הזאת הפאנל פתוח כבר בהופעה הראשונה */
 .ck-prefs[hidden]{display:none}

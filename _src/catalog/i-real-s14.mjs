@@ -120,12 +120,12 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .btn:focus-visible{border-radius:999px}
 .q .btn.sm{min-height:44px;padding:10px 20px;font-size:15px}
 .q .btn.b2{background:var(--sand-2);color:var(--ink)}
-.q .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:12px 0;background:none;border:0;font-size:15px;font-weight:500;line-height:1;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+.q .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:12px 0;background:none;border:0;font-size:15px;font-weight:500;line-height:1;color:var(--ink);cursor:pointer;text-decoration:none;transition:color .15s var(--ease)}
 .q .lnk .ico{transition:transform .18s var(--ease)}
 @media (hover:hover) and (pointer:fine){
 .q .btn:hover{background:var(--terra-d);transform:translateY(-2px)}
 .q .btn.b2:hover{background:#DCCDB5}
-.q .lnk:hover{color:var(--terra-t);text-decoration-color:var(--terra-t)}
+.q .lnk:hover{color:var(--terra-t)}
 .q .lnk:hover .ico{transform:translateX(-4px)}
 }
 /* שדות: חמישה מצבים */

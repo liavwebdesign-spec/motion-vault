@@ -46,9 +46,9 @@ const TOKENS = `/* Google Sans בגודל האמיתי שלו. המאגר מגי
 .q .btn.sm{font-size:13px;padding:9px 18px 10px;min-height:38px}
 .q .btn.b2{background:var(--surface);color:var(--ink);border-color:var(--border-2)}
 .q .btn.b2:hover,.q .btn.b2.is-hover{background:#f9fafb;border-color:#d1d5db}
-.q .lnk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);padding:4px 0;border-bottom:1px solid transparent;transition:color .18s var(--ease),border-color .18s var(--ease),gap .18s var(--ease)}
+.q .lnk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ink);padding:4px 0;transition:color .18s var(--ease),gap .18s var(--ease)}
 .q .lnk .ico{color:var(--accent);width:20px;height:20px;transition:transform .18s var(--ease)}
-.q .lnk:hover,.q .lnk.is-hover{color:var(--accent-text);border-color:var(--accent-text)}
+.q .lnk:hover,.q .lnk.is-hover{color:var(--accent-text)}
 .q .lnk:hover .ico,.q .lnk.is-hover .ico{transform:translateX(-3px)}
 .q .lnk:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);border-radius:4px}
 /* על רצועת ה-CTA (ברקע btn-solid: לבן על accent נותן 4.3 ונופל מ-AA) */
@@ -296,7 +296,7 @@ const DET_HTML = `<div class="cwrap sk-s05"><div class="q"><div class="det">
 <div class="rowx">${cell("ראשי · רגיל", `<a class="btn">להתחיל בחינם</a>`)}${cell("hover", `<a class="btn is-hover">להתחיל בחינם</a>`)}${cell("active (לחיצה)", `<a class="btn is-active">להתחיל בחינם</a>`)}${cell("focus-visible", `<a class="btn is-focus">להתחיל בחינם</a>`)}${cell("מושבת", `<a class="btn is-disabled">להתחיל בחינם</a>`)}</div>
 <div class="rowx">${cell("משני · רגיל", `<a class="btn b2">לראות דוגמאות</a>`)}${cell("hover", `<a class="btn b2 is-hover">לראות דוגמאות</a>`)}${cell("שלישי · טקסט + חץ", `<a class="lnk">לקרוא את הסיפור${I.arrow}</a>`)}${cell("hover", `<a class="lnk is-hover">לקרוא את הסיפור${I.arrow}</a>`)}${cell("גדלים", `<a class="btn lg">הירו 16px</a>`)}${cell("", `<a class="btn sm">הדר 13px</a>`)}</div>
 <div class="band-x"><a class="btn">ראשי הפוך על accent</a><a class="btn b2">משני שקוף</a></div>
-<p class="micro">הרמה השלישית (טקסט + חץ) היא מה שתבניות שוכחות. hover מזיז את החץ 3px ומוסיף קו תחתון. active מכווץ ל-.98. focus הוא טבעת accent ב-35%, לא הכחול של הדפדפן.</p></div>
+<p class="micro">הרמה השלישית (טקסט + חץ) היא מה שתבניות שוכחות. hover מזיז את החץ 3px ומחליף צבע, בלי קו תחתון. active מכווץ ל-.98. focus הוא טבעת accent ב-35%, לא הכחול של הדפדפן.</p></div>
 
 <div class="blk"><h3>שדות · חמישה מצבים</h3>
 <div class="rowx">${cell("רגיל", `<div class="fld"><label for="d-tel-1">טלפון</label><input id="d-tel-1" class="in" type="tel" placeholder="050-0000000"></div>`)}${cell("focus", `<div class="fld"><label for="d-tel-2">טלפון</label><input id="d-tel-2" class="in is-focus" type="tel" placeholder="050-0000000"></div>`)}${cell("מלא", `<div class="fld"><label for="d-tel-3">טלפון</label><input id="d-tel-3" class="in" type="tel" value="052-1234567"></div>`)}${cell("שגיאה", `<div class="fld err"><label for="d-tel-4">טלפון</label><input id="d-tel-4" class="in" type="tel" value="052-12" aria-invalid="true" aria-describedby="d-tel-4-msg"><span class="msg" id="d-tel-4-msg">${I.alert}מספר קצר מדי</span></div>`)}${cell("מושבת", `<div class="fld"><label for="d-tel-5">טלפון</label><input id="d-tel-5" class="in is-disabled" type="tel" placeholder="לא זמין" disabled></div>`)}</div>

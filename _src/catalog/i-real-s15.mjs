@@ -125,12 +125,12 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .btn:focus-visible{border-radius:999px}
 .q .btn.sm{min-height:44px;padding:10px 24px;font-size:15px}
 .q .btn.b2{background:var(--ivory-2);color:var(--ink)}
-.q .lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 0;background:none;border:0;font-size:15px;font-weight:600;line-height:1;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+.q .lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 0;background:none;border:0;font-size:15px;font-weight:600;line-height:1;color:var(--ink);cursor:pointer;text-decoration:none;transition:color .15s var(--ease)}
 .q .lnk .ico{transition:transform .18s var(--ease)}
 @media (hover:hover) and (pointer:fine){
 .q .btn:hover{background:var(--ox-d);transform:translateY(-2px);box-shadow:0 8px 20px rgba(71,18,26,.24)}
 .q .btn.b2:hover{background:var(--ivory-3);box-shadow:none}
-.q .lnk:hover{color:var(--copper-t);text-decoration-color:var(--copper-t)}
+.q .lnk:hover{color:var(--copper-t)}
 .q .lnk:hover .ico{transform:translateX(-4px)}
 }
 /* שדות: חמישה מצבים */
@@ -239,7 +239,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .mn-foot{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 32px;margin-top:56px}
 .q .mn-foot .micro{color:var(--mut-d)}
 .q .mn-foot .lnk{color:var(--on-ox)}
-@media (hover:hover) and (pointer:fine){.q .mn-foot .lnk:hover{color:var(--copper-l);text-decoration-color:var(--copper-l)}}
+@media (hover:hover) and (pointer:fine){.q .mn-foot .lnk:hover{color:var(--copper-l)}}
 .q .mn-foot .lnk .ico{color:var(--copper-l)}
 /* הערב בשלושה מספרים */
 .q .evening{padding:var(--sec) var(--gut) var(--sec)}

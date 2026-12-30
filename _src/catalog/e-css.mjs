@@ -18,11 +18,11 @@ transition:border-color .3s cubic-bezier(.2,.6,.2,1),box-shadow .3s cubic-bezier
 </div></div>`, js:``, runway:false
 },
 {
-  id:"css02", cat:"css", name:"קו תחתון שנמתח (RTL-נכון)", tech:"CSS scaleX + transform-origin", status:"מאושר",
-  desc:"קו שנמתח מתחת ללינק מכיוון הקריאה. הסוד: transform-origin לוגי שמתהפך נכון בעברית.",
-  when:"לינקים בניווט ובטקסט רץ. הקו נמתח גם בפוקוס מקלדת, וההובר רק במכשיר עם עכבר (בטלפון נגיעה בקישור עוגן לא משאירה קו תקוע). 0.16 שנייה, כי מרחפים על ניווט עשרות פעמים.",
-  css:`.ul-row{display:flex;gap:40px;justify-content:center;font-weight:500;font-size:18px}
-.ulink{position:relative;padding-bottom:4px;cursor:pointer;color:inherit;text-decoration:none}
+  id:"css02", cat:"css", name:"קישור בתוך מאמר: קו שנמתח (RTL-נכון)", tech:"CSS scaleX + transform-origin", status:"מאושר",
+  desc:"בטקסט של מאמר בלבד: קו שנמתח מתחת לקישור מכיוון הקריאה. הסוד: transform-origin לוגי שמתהפך נכון בעברית.",
+  when:"רק קישור בתוך פסקה של מאמר, בלוג או תקנון. לא בתפריט, בפוטר, בכותרת, במוצר או בכפתור: שם אין קו תחתון בכלל, גם לא במעבר עכבר (ליאב, 30.12.2026, library/behaviors.md B24). קו דק קבוע מסמן את הקישור, כי הנגישות דורשת סימן מעבר לצבע, והקו המלא נמתח מעליו גם בפוקוס מקלדת. ההובר רק במכשיר עם עכבר.",
+  css:`.ul-row{max-width:34em;margin-inline:auto;font-size:18px;line-height:1.8}
+.ulink{position:relative;display:inline-block;line-height:1.4;cursor:pointer;color:inherit;font-weight:500;text-decoration:none;box-shadow:inset 0 -1px color-mix(in srgb,currentColor 45%,transparent)}
 .ulink::before{content:"";position:absolute;inset:-8px -4px} /* שטח לחיצה של 44 פיקסלים בטלפון, בלי לשנות את המראה */
 .ulink::after{content:"";position:absolute;bottom:0;inset-inline:0;height:2px;background:var(--accent);
 transform:scaleX(0);transform-origin:right;transition:transform .16s cubic-bezier(.2,.6,.2,1)}
@@ -30,7 +30,7 @@ html[dir="ltr"] .ulink::after{transform-origin:left}
 .ulink:focus-visible::after{transform:scaleX(1)}
 @media (hover:hover) and (pointer:fine){.ulink:hover::after{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.ulink::after{transition:none}}`,
-  html:`<div class="stage tight"><nav class="ul-row" aria-label="ניווט לדוגמה"><a class="ulink" href="#">אודות</a><a class="ulink" href="#">שירותים</a><a class="ulink" href="#">פרויקטים</a><a class="ulink" href="#">צור קשר</a></nav></div>`,
+  html:`<div class="stage tight"><article class="ul-row"><p>לפני שבוחרים עץ למטבח כדאי להבין איך הוא מגיב ללחות. כתבנו על זה <a class="ulink" href="#">מדריך קצר</a>, ובו גם טבלה של <a class="ulink" href="#">סוגי הציפוי</a> ומה מתאים לאיזה משטח.</p></article></div>`,
   js:``, runway:false
 },
 {

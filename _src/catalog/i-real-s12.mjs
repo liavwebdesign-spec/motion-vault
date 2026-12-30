@@ -117,12 +117,12 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .btn:focus-visible{border-radius:999px}
 .q .btn.sm{min-height:44px;padding:10px 20px;font-size:15px}
 .q .btn.dk{background:var(--choc);color:var(--paper)}
-.q .lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 0;background:none;border:0;font-size:15px;font-weight:500;line-height:1;color:var(--choc);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+.q .lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 0;background:none;border:0;font-size:15px;font-weight:500;line-height:1;color:var(--choc);cursor:pointer;text-decoration:none;transition:color .15s var(--ease)}
 .q .lnk .ico{transition:transform .18s var(--ease);color:currentColor}
 @media (hover:hover) and (pointer:fine){
 .q .btn:hover{background:var(--cta-d);transform:translateY(-2px)}
 .q .btn.dk:hover{background:var(--choc-2)}
-.q .lnk:hover{color:var(--cta);text-decoration-color:var(--cta)}
+.q .lnk:hover{color:var(--cta)}
 .q .lnk:hover .ico{transform:translateX(-4px)}
 }
 /* שדות: חמישה מצבים */
@@ -304,7 +304,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .ft-bot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;max-width:1240px;margin:56px auto 0;font-size:14px}
 .q .ft-bot nav{display:flex;gap:24px;flex-wrap:wrap}
 .q .ft .lnk{color:var(--on-dark);font-size:14px;padding:12px 0}
-@media (hover:hover) and (pointer:fine){.q .ft .lnk:hover{color:var(--mus-l);text-decoration-color:var(--mus-l)}}
+@media (hover:hover) and (pointer:fine){.q .ft .lnk:hover{color:var(--mus-l)}}
 .q .sunset{display:block;width:min(560px,100%);height:auto;margin:48px auto 0}
 /* מובייל וטאבלט */
 @container (max-width:1023px){

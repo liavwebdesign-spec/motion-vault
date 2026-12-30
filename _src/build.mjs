@@ -78,7 +78,7 @@ const USES = {
   b01: ["ambient", "nav"], b02: ["numbers"], b02b: ["media", "hover"], b03: ["nav"],
   b10: ["nav", "ambient"],
   b11: ["feedback", "ambient"], b15: ["feedback"], b16: ["feedback"],
-  css01: ["cards", "hover"], css02: ["nav", "hover", "text"], css03: ["hover"],
+  css01: ["cards", "hover"], css02: ["text"], css03: ["hover"],
   css05: ["media", "text"], css06: ["nav"], css07: ["feedback"],
   css08: ["text", "hero"], css09: ["feedback"], css12: ["cards", "ambient"],
   lm1: ["ambient", "hero"], lm3: ["cards", "process"], lm4: ["cards", "process"],
@@ -298,7 +298,7 @@ const ELEMS = {
   b32: ["form"],
   b33: ["img","over","list"],
   css01: ["card","cursor"],
-  css02: ["nav","head"],
+  css02: ["head"],
   css03: ["btn"],
   
   css05: ["sect","head"],

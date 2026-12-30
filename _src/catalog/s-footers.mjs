@@ -371,7 +371,7 @@ inView(document.getElementById("ft1"),function(){document.getElementById("ft1").
 .ft7-ok a{text-decoration:underline!important;text-underline-offset:3px}
 .ft7-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .ft7-acts .ft-btn{min-width:180px}
-.ft7-back,.ft7-wa{background:none;border:0;padding:8px 0;color:inherit;font:inherit;font-size:14px;opacity:.75;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ft7-back,.ft7-wa{background:none;border:0;padding:8px 0;color:inherit;font:inherit;font-size:14px;opacity:.85;font-weight:600;cursor:pointer}
 .ft7-chosen{font-size:14px;opacity:.85;margin:0}
 /* the ring is a masked conic gradient, not a border: a border-top reads as a separator line to the vault qa */
 .ft7-spin{width:18px;height:18px;border-radius:50%;display:inline-block;background:conic-gradient(var(--accent-ink) 0 28%,color-mix(in srgb,var(--accent-ink) 30%,transparent) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));animation:ft7spin .7s linear infinite}
@@ -545,7 +545,7 @@ inView(document.getElementById("ft1"),function(){document.getElementById("ft1").
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M12 1l3 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.2 5.8 19.6l1.4-6.8L2.1 8.1 9 7.3z'/%3E%3C/svg%3E") 0 0/24px 20px repeat-x;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M12 1l3 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.2 5.8 19.6l1.4-6.8L2.1 8.1 9 7.3z'/%3E%3C/svg%3E") 0 0/24px 20px repeat-x}
 [dir="rtl"] .ft10-stars{transform:scaleX(-1)}
-.ft10-rate a{font-size:14px;opacity:.78;text-decoration:underline!important;text-underline-offset:3px}
+.ft10-rate a{font-size:14px;opacity:.85;font-weight:600}
 .ft10-side{display:grid;gap:20px}
 .ft10-badges{display:flex;flex-wrap:wrap;gap:8px}
 .ft10-badges span{padding:8px 14px;border-radius:10px;background:color-mix(in srgb,var(--bg) 9%,transparent);font-size:14px;font-weight:600}

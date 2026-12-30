@@ -161,7 +161,7 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .btn.b2{background:var(--soft);color:var(--ink)}
 .q .btn.inv{background:#fff;color:var(--ink)}
 .q .btn.on-acc{background:#fff;color:var(--acc-t)}
-.q .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:12px 0;background:none;border:0;font-size:16px;font-weight:500;line-height:1;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+.q .lnk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:12px 0;background:none;border:0;font-size:16px;font-weight:500;line-height:1;color:var(--ink);cursor:pointer;text-decoration:none;transition:color .15s var(--ease)}
 .q .lnk .ico{transition:transform .18s var(--ease)}
 .q .ink .lnk{color:#fff}
 @media (hover:hover) and (pointer:fine){
@@ -169,8 +169,8 @@ const CSS = `@font-face{font-family:"MV Google Sans";src:url("../assets/fonts/go
 .q .btn.b2:hover{background:var(--soft-d)}
 .q .btn.inv:hover{background:#E8E8E8}
 .q .btn.on-acc:hover{background:#EDEAFF}
-.q .lnk:hover{color:var(--acc-t);text-decoration-color:var(--acc-t)}
-.q .ink .lnk:hover{color:#fff;text-decoration-color:#fff}
+.q .lnk:hover{color:var(--acc-t)}
+.q .ink .lnk:hover{color:#fff}
 .q .lnk:hover .ico{transform:translateX(-4px)}
 }
 /* שדות: חמישה מצבים */
